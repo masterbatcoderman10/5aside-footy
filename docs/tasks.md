@@ -1,0 +1,718 @@
+# 5Aside Footy - Development Task Breakdown
+
+This document outlines the complete development roadmap for the 5Aside Footy application, organized into logical phases with dependencies clearly marked.
+
+---
+
+## Phase 0: Project Foundation
+
+### 0.1 Project Setup
+- [x] Initialize Next.js 14+ project with App Router and TypeScript (strict mode)
+- [x] Configure ESLint and Prettier with project rules
+- [x] Set up Tailwind CSS with custom teal color palette from design-spec
+- [x] Install and configure shadcn/ui component library
+- [x] Install Effect-TS for functional logic
+- [x] Install Framer Motion for animations
+- [x] Install TanStack Query for server state management
+- [x] Set up project directory structure following Atomic Design:
+  - `src/components/atoms/`
+  - `src/components/molecules/`
+  - `src/components/organisms/`
+  - `src/components/templates/`
+  - `src/lib/` (utilities, supabase client, etc.)
+  - `src/hooks/`
+  - `src/types/`
+- [x] Configure path aliases in tsconfig.json (`@/components`, `@/lib`, etc.)
+
+### 0.2 Supabase Setup
+- [ ] Create Supabase project
+- [ ] Enable Phone OTP authentication
+- [ ] Configure SMS provider for OTP (Twilio/MessageBird)
+- [ ] Set up Supabase Storage bucket for profile pictures
+- [ ] Generate TypeScript types from Supabase schema
+- [ ] Create Supabase client utility (`src/lib/supabase/client.ts`)
+- [ ] Create Supabase server client for Server Components
+
+### 0.3 Database Schema (Migrations)
+**Dependency:** 0.2 Supabase Setup
+
+- [ ] Create migration: Enable UUID extension
+- [ ] Create migration: `users` table with phone auth fields
+- [ ] Create migration: `players` table with profile fields
+- [ ] Create migration: `seasons` table
+- [ ] Create migration: `venues` table
+- [ ] Create migration: `matches` table
+- [ ] Create migration: `match_attendance` table
+- [ ] Create migration: `match_stats` table
+- [ ] Create migration: `goal_details` table
+- [ ] Create migration: `player_ratings` table
+- [ ] Create migration: `votes` table
+- [ ] Create migration: `stat_contestations` table
+- [ ] Create migration: `contestation_resolutions` table
+- [ ] Create migration: `notifications` table
+- [ ] Create migration: `match_stat_approvals` table
+- [ ] Create migration: `season_summaries` table
+- [ ] Create migration: All foreign key constraints
+- [ ] Create migration: All indexes per data-model-spec
+- [ ] Create migration: Check constraints (rating ranges, score >= 0, etc.)
+- [ ] Create migration: `updated_at` trigger function
+- [ ] Create migration: Single active season constraint trigger
+- [ ] Seed initial data: First season, default venues
+
+### 0.4 Row Level Security (RLS)
+**Dependency:** 0.3 Database Schema
+
+- [ ] Enable RLS on all tables
+- [ ] RLS Policy: `users` - Users can read own record, admins can read all
+- [ ] RLS Policy: `players` - All authenticated users can read, admins can insert/update
+- [ ] RLS Policy: `seasons` - All authenticated users can read, super_admin can manage
+- [ ] RLS Policy: `venues` - All authenticated users can read, super_admin can manage
+- [ ] RLS Policy: `matches` - All authenticated users can read, admins can insert/update
+- [ ] RLS Policy: `match_attendance` - All authenticated can read, admins can manage
+- [ ] RLS Policy: `match_stats` - All authenticated can read, players can insert own, admins can manage
+- [ ] RLS Policy: `goal_details` - All authenticated can read, players can manage own
+- [ ] RLS Policy: `player_ratings` - Ratees can read own aggregated ratings, admins can read all
+- [ ] RLS Policy: `votes` - Results visible to all, individual votes visible to admins only
+- [ ] RLS Policy: `stat_contestations` - Players can read/create own, admins can read all
+- [ ] RLS Policy: `contestation_resolutions` - Players can read own, admins can manage
+- [ ] RLS Policy: `notifications` - Users can read/update own only
+- [ ] RLS Policy: `match_stat_approvals` - Admins can manage, all can read status
+
+---
+
+## Phase 1: Core UI Components (Atoms & Molecules)
+
+### 1.1 Design System Setup
+- [x] Define CSS custom properties for teal palette in globals.css
+- [x] Configure shadcn/ui theme with teal colors
+- [x] Set up typography scale (Display, H1-H3, Body, Caption, Micro)
+- [x] Configure Lucide icons with 2px stroke weight
+
+### 1.2 Atoms
+- [ ] `Button` - Primary (teal-500), Secondary (outlined), Ghost variants
+- [ ] `Input` - Text input with teal focus ring
+- [ ] `Typography` - Text components for each scale level
+- [ ] `AvatarImage` - Player profile picture with fallback initials
+- [ ] `Badge` - Status badges (approval count, role, etc.)
+- [ ] `Slider` - Rating slider (1-5) with teal fill
+- [ ] `Counter` - Increment/decrement counter with +/- buttons
+- [ ] `Icon` - Lucide icon wrapper with size variants
+- [ ] `Pill` - Selectable pill/chip component
+- [ ] `Spinner` - Loading spinner
+- [ ] `Skeleton` - Skeleton loader with teal shimmer
+
+### 1.3 Molecules
+- [ ] `FormField` - Label + Input + Error message
+- [ ] `UserBadge` - Avatar + Name + optional role badge
+- [ ] `ScoreInput` - Label + Large counter display
+- [ ] `ApprovalStatusPill` - Dynamic color pill (0/2, 1/2, 2/2)
+- [ ] `PositionPill` - Position tag (e.g., "Left Mid")
+- [ ] `StatDisplay` - Icon + Value + Label (for G/A display)
+- [ ] `RatingGauge` - Category label + Slider + Value
+- [ ] `PlayerStatRow` - Avatar + Name + Goals + Assists + Positions + Actions
+- [ ] `NotificationBadge` - Bell icon with unread count
+- [ ] `TimeSelector` - Time wheel/picker component
+- [ ] `VenuePill` - Selectable venue chip
+
+### 1.4 Feedback Components
+- [ ] `Toast` - Toast notification component (success, error, info variants)
+- [ ] `ToastProvider` - Context provider for toast queue
+- [ ] `InlineConfirmation` - Button morph to checkmark animation
+- [ ] `ErrorMessage` - Inline form error with alert icon
+
+---
+
+## Phase 2: Layout & Navigation
+
+### 2.1 Templates
+- [ ] `WizardLayout` - Progress bar + Content area + Nav buttons (for multi-step flows)
+- [ ] `DashboardLayout` - Mobile: Bottom bar + Notch | Desktop: Sidebar + Content
+- [ ] `AuthLayout` - Centered card layout for auth screens
+- [ ] `ModalLayout` - Overlay modal wrapper
+
+### 2.2 Mobile Navigation
+- [ ] `BottomTabBar` - Glassmorphic bar with 3 icons (Matches, Progress, Profile)
+- [ ] `DynamicNotch` - Floating pill with collapsed/expanded states
+- [ ] `NotchContent` - Context-aware content (next match, pending actions, etc.)
+- [ ] Notch expansion animation (scale + height)
+
+### 2.3 Desktop Navigation
+- [ ] `Sidebar` - Fixed left sidebar with nav items
+- [ ] `ActionWidget` - Desktop equivalent of Dynamic Notch
+- [ ] Admin section in sidebar (conditional)
+
+### 2.4 Responsive Behavior
+- [ ] Implement breakpoint switching (mobile <768px, desktop >=768px)
+- [ ] Mobile: Show bottom bar + notch
+- [ ] Desktop: Show sidebar + action widget
+
+---
+
+## Phase 3: Authentication & Onboarding
+
+### 3.1 Auth API Routes
+- [ ] `POST /api/auth/send-otp` - Send OTP to phone number
+- [ ] `POST /api/auth/verify-otp` - Verify OTP and create session
+- [ ] `POST /api/auth/logout` - Clear session
+- [ ] Middleware for protected routes
+
+### 3.2 Auth Screens
+- [ ] Phone input screen with country code selector
+- [ ] OTP verification screen (6-digit input)
+- [ ] Session persistence and auto-login
+
+### 3.3 Onboarding Flow
+**Dependency:** 3.1, 3.2
+
+- [ ] `ClaimProfileScreen` - Searchable list of unclaimed players
+- [ ] `PlayerAttributesScreen` - Footing selector + Jersey number input
+- [ ] `ProfilePictureScreen` - Avatar upload with camera/gallery options
+- [ ] Onboarding completion confetti animation
+- [ ] Redirect logic: Auth check → Onboarding check → Dashboard
+
+### 3.4 Profile Management
+- [ ] Profile view page (player details, stats summary)
+- [ ] Edit nickname functionality
+- [ ] Edit preferred footing
+- [ ] Change profile picture
+- [ ] Settings page (logout, app info)
+
+---
+
+## Phase 4: Admin Foundation
+
+### 4.1 Role-Based Access Control
+- [ ] Create `useCurrentUser` hook with role info
+- [ ] Create `AdminGuard` component for protected admin UI
+- [ ] Create `SuperAdminGuard` for super admin only features
+- [ ] Role checking utilities
+
+### 4.2 Roster Management (Admin)
+**Dependency:** 4.1
+
+- [ ] Roster list view (all players with claimed/unclaimed status)
+- [ ] Add new player form (name only initially)
+- [ ] Edit player details modal
+- [ ] Archive player functionality (with confirmation)
+- [ ] Assign jersey number (unique validation)
+
+### 4.3 Venue Management (Super Admin)
+**Dependency:** 4.1
+
+- [ ] Venue list view
+- [ ] Add venue form (name, location)
+- [ ] Edit venue modal
+- [ ] Deactivate venue toggle
+
+### 4.4 Admin Promotion (Super Admin)
+**Dependency:** 4.1
+
+- [ ] View current admins list
+- [ ] Promote player to admin (max 2 admins check)
+- [ ] Demote admin to player
+
+---
+
+## Phase 5: Match Recording
+
+### 5.1 Match Recording API
+- [ ] `POST /api/matches` - Create match shell
+- [ ] `PATCH /api/matches/:id` - Update match details
+- [ ] `DELETE /api/matches/:id` - Soft delete match
+- [ ] `POST /api/matches/:id/attendance` - Record attendance
+- [ ] `GET /api/matches/:id/shareable-link` - Generate shareable link
+
+### 5.2 Match Recording Wizard (Admin)
+**Dependency:** 5.1
+
+- [ ] **Screen 1: The Event**
+  - [ ] Calendar widget (teal themed, current week expanded)
+  - [ ] Time selector (15min increments)
+  - [ ] Venue pills (from active venues)
+  - [ ] Auto-select today + nearest hour
+- [ ] **Screen 2: The Setup**
+  - [ ] Format segmented control (5/6/7-a-side)
+  - [ ] Intensity slider (1-5) with emoji labels
+  - [ ] Opposition level slider (1-5)
+- [ ] **Screen 3: The Roster**
+  - [ ] Player cards grid (avatar + name)
+  - [ ] Toggle attendance on tap
+  - [ ] Select All / Clear shortcuts
+  - [ ] Visual states: selected (teal-500 border) vs unselected (faded)
+- [ ] **Screen 4: The Outcome**
+  - [ ] Large score display (Us vs Them)
+  - [ ] +/- buttons for each score
+  - [ ] "Create Match" button with pulse animation
+- [ ] Wizard navigation (Next/Back)
+- [ ] Progress indicator
+- [ ] Horizontal slide transitions
+
+### 5.3 Match List View
+- [ ] Matches list grouped by season
+- [ ] Match card component (date, venue, score, attendance count)
+- [ ] Filter by season dropdown
+- [ ] Empty state illustration ("No matches yet")
+- [ ] Admin: "Record Match" entry via Dynamic Notch
+
+---
+
+## Phase 6: Stats Logging (Self-Reporting)
+
+### 6.1 Stats API
+- [ ] `POST /api/matches/:id/stats` - Submit player stats
+- [ ] `PATCH /api/matches/:id/stats/:playerId` - Update stats
+- [ ] `GET /api/matches/:id/stats` - Get all stats for match
+- [ ] Goal validation: total goals <= match score
+
+### 6.2 Stats Logging Flow (Player)
+**Dependency:** 6.1
+
+- [ ] **Screen 1: Positions**
+  - [ ] Pitch view grid (Forward/Mid/Defense/Goal zones)
+  - [ ] Left/Right/Center subdivisions
+  - [ ] Multi-select zones
+  - [ ] Visual fill on selection (teal-400)
+- [ ] **Screen 2: Performance (G/A)**
+  - [ ] Split screen: Goals (top) / Assists (bottom)
+  - [ ] Large counter with slot-machine animation
+  - [ ] Tap to focus area, reveal +/- buttons
+- [ ] **Screen 3: Best Goal** (conditional: Goals >= 1)
+  - [ ] Single goal: Description input + preset pills + foot selector
+  - [ ] Multiple goals: Horizontal carousel to select best
+  - [ ] Preset pills: Rocket, Curler, Tap-in, Header, Solo run, Messy
+  - [ ] Validation: description required (min 3 chars)
+- [ ] **Screen 4: Summary**
+  - [ ] Mini pitch with highlighted positions
+  - [ ] G/A count display
+  - [ ] Best goal snippet
+  - [ ] Swipe-to-confirm submit button
+- [ ] Success feedback (button morph + transition)
+
+### 6.3 Stats Notification Trigger
+**Dependency:** 6.1
+
+- [ ] Create notification when match recorded for attending players
+- [ ] Deep link to stats submission flow
+
+---
+
+## Phase 7: Stats Verification & Approval
+
+### 7.1 Approval API
+- [ ] `POST /api/matches/:id/approvals` - Admin approve stats
+- [ ] `DELETE /api/matches/:id/approvals` - Retract approval (before finalized)
+- [ ] `GET /api/matches/:id/approval-status` - Get current approval count
+
+### 7.2 Admin Approval Flow
+**Dependency:** 7.1
+
+- [ ] **Pending Matches List**
+  - [ ] Match cards with submission count (6/8 players)
+  - [ ] Approval status pill (0/2, 1/2)
+  - [ ] "You approved" indicator if applicable
+  - [ ] Empty state: "All caught up!" illustration
+- [ ] **Match Stats Summary**
+  - [ ] Missing stats banner (if players haven't submitted)
+  - [ ] Player rows with stats (submitted)
+  - [ ] Player rows with "No stats" state + Add button (not submitted)
+  - [ ] Goal validation warning (if total > score)
+  - [ ] Per-row Approve/Edit actions
+  - [ ] "Approve All" bulk action
+- [ ] **Edit Stats Modal**
+  - [ ] Goals/Assists counters
+  - [ ] Position multi-select
+  - [ ] Save/Cancel actions
+- [ ] **Add Stats Modal** (admin input on behalf)
+  - [ ] Same as Edit + "Adding for [Player]" header
+  - [ ] Optional Best Goal section if goals > 0
+
+### 7.3 Approval State Management
+- [ ] Track approval count per match
+- [ ] Finalize stats when count reaches 2
+- [ ] Retraction flow (undo button, state rollback)
+- [ ] Notification to players on finalization
+
+---
+
+## Phase 8: Player Ratings
+
+### 8.1 Ratings API
+- [ ] `POST /api/matches/:id/ratings` - Submit ratings for all players
+- [ ] `GET /api/matches/:id/ratings/:playerId` - Get aggregated ratings for player
+- [ ] `GET /api/players/:id/ratings` - Get all-time rating aggregates
+
+### 8.2 Rating Flow (Player)
+**Dependency:** 8.1
+
+- [ ] Rating stack interface (one card per player to rate)
+- [ ] Player card: Name + Photo
+- [ ] 5 sliders: Passing, Dribbling, Impact, Shooting, Overall (1-5)
+- [ ] Slider with teal track and value display
+- [ ] "Done" button slides card away
+- [ ] Progress bar ("3 of 9 players rated")
+- [ ] Spring animation on card exit
+- [ ] Haptic feedback on slider change (if supported)
+
+### 8.3 Rating Display
+- [ ] Average ratings per category per player per match
+- [ ] Aggregated ratings over time (for progress page)
+
+---
+
+## Phase 9: Voting (MOTM & GOTM)
+
+### 9.1 Voting API
+- [ ] `POST /api/matches/:id/votes/motm` - Submit MOTM vote
+- [ ] `POST /api/matches/:id/votes/gotm` - Submit GOTM vote
+- [ ] `GET /api/matches/:id/votes/results` - Get voting results
+- [ ] `GET /api/matches/:id/votes/records` - Get individual votes (admin only)
+
+### 9.2 MOTM Voting View
+**Dependency:** 9.1
+
+- [ ] Pitch view with players positioned by reported positions
+- [ ] Dynamic spacing for overlapping positions
+- [ ] Player avatars with goal badges ("2G")
+- [ ] Tap to select (scale 1.2x + teal glow)
+- [ ] Self-vote prevention
+- [ ] Confirm vote button
+- [ ] Success feedback (pulse + checkmark)
+
+### 9.3 GOTM Voting View
+**Dependency:** 9.1
+
+- [ ] Swipeable card stack (only "Best Goal" entries)
+- [ ] Card: Large avatar + Player name + Goal description (quote style)
+- [ ] Teal gradient background
+- [ ] Swipe left = Skip (fly off with rotation)
+- [ ] Swipe right = Vote (fly off with glow trail)
+- [ ] Vote button alternative
+- [ ] Empty state if no goals ("Nil-nil thriller!" illustration)
+
+### 9.4 Vote Results Display
+- [ ] Winner announcement card
+- [ ] MOTM spotlight illustration concept
+- [ ] Shared winners for ties
+
+---
+
+## Phase 10: Shareable Match Links
+
+### 10.1 Link Generation
+- [ ] Generate unique shareable token for match
+- [ ] Store in `matches.shareable_link`
+- [ ] Copy-to-clipboard functionality
+
+### 10.2 Shareable Link Page
+- [ ] Route: `/match/[token]`
+- [ ] Auto-identify logged-in user
+- [ ] Display match summary
+- [ ] Surface pending actions (vote, rate, submit stats)
+- [ ] Deep links to relevant flows
+
+---
+
+## Phase 11: Player Progress & Leaderboards
+
+### 11.1 Progress API
+- [ ] `GET /api/players/:id/progress` - Get player progress data
+- [ ] Aggregated goals/assists over time
+- [ ] Rating trends by category
+- [ ] Position frequency
+- [ ] Attendance stats
+
+### 11.2 Player Progress Page
+**Dependency:** 11.1
+
+- [ ] Goals trend chart
+- [ ] Assists trend chart
+- [ ] Rating trends by category
+- [ ] Overall rating trend
+- [ ] Position frequency visualization
+- [ ] Attendance percentage
+- [ ] Season filter
+- [ ] Empty state for new players illustration
+
+### 11.3 Leaderboards API
+- [ ] `GET /api/leaderboards/scorers` - Top scorers
+- [ ] `GET /api/leaderboards/playmakers` - Top assisters
+- [ ] `GET /api/leaderboards/motm` - MOTM counts
+- [ ] Season/All-time filtering
+
+### 11.4 Leaderboards Page
+**Dependency:** 11.3
+
+- [ ] Top Scorers leaderboard
+- [ ] Top Playmakers leaderboard
+- [ ] MOTM leaderboard
+- [ ] Season/All-time toggle
+- [ ] Player rank cards with avatar, name, count
+- [ ] Empty state for new season illustration
+
+### 11.5 Streaks
+- [ ] Calculate scoring streak (consecutive matches with goal)
+- [ ] Calculate attendance streak
+- [ ] Display active streaks on player profiles
+- [ ] Track and display longest streaks (records)
+
+---
+
+## Phase 12: Season Management
+
+### 12.1 Season API
+- [ ] `POST /api/seasons` - Start new season (super admin)
+- [ ] `POST /api/seasons/:id/end` - Initiate season end
+- [ ] `POST /api/seasons/:id/confirm-end` - Confirm season end (2nd admin)
+- [ ] `GET /api/seasons/:id/summary` - Get season summary
+
+### 12.2 Season Management UI
+**Dependency:** 12.1
+
+- [ ] Current season display
+- [ ] Start new season (only when no active season)
+- [ ] End season initiation (super admin)
+- [ ] End season confirmation (2nd admin required)
+- [ ] Confirmation modal with warnings
+
+### 12.3 Season Summary
+- [ ] Auto-generate summary on season end
+- [ ] Calculate Top Scorer
+- [ ] Calculate Top Playmaker
+- [ ] Calculate Player of the Season (formula TBD - MOTM + avg ratings)
+- [ ] Season summary display page
+- [ ] Historical seasons list
+- [ ] Awards reveal animation
+
+---
+
+## Phase 13: Notifications
+
+### 13.1 Notifications API
+- [ ] `GET /api/notifications` - Get user notifications
+- [ ] `PATCH /api/notifications/:id/read` - Mark as read
+- [ ] `POST /api/notifications/read-all` - Mark all as read
+
+### 13.2 Notification Creation Triggers
+- [ ] On match recorded: Notify attending players
+- [ ] On match recorded: Notify to vote/rate
+- [ ] On stats submitted (with goals): Prompt goal details
+- [ ] On contestation resolved: Notify player
+- [ ] On contestation submitted: Notify admins
+- [ ] On season start/end: Notify all users
+
+### 13.3 Notifications UI
+**Dependency:** 13.1, 13.2
+
+- [ ] Notification bell with unread count badge
+- [ ] Notifications list page
+- [ ] Notification item component (icon, title, message, time)
+- [ ] Mark as read on tap
+- [ ] Deep link to relevant screen
+- [ ] Empty state illustration ("All quiet here")
+
+---
+
+## Phase 14: Data Export
+
+### 14.1 Export API
+- [ ] `GET /api/export/matches` - Export matches CSV
+- [ ] `GET /api/export/players` - Export player stats CSV
+- [ ] `GET /api/export/season/:id` - Export season summary CSV
+
+### 14.2 Export UI (Admin)
+- [ ] Export section in admin settings
+- [ ] Export matches button (with date range filter)
+- [ ] Export player stats button
+- [ ] Export season summary dropdown
+- [ ] Download progress indicator
+
+---
+
+## Phase 15: Stat Contestation
+
+### 15.1 Contestation API
+- [ ] `POST /api/contestations` - Submit contestation
+- [ ] `GET /api/contestations` - List contestations (admin: all, player: own)
+- [ ] `POST /api/contestations/:id/resolve` - Admin resolve
+
+### 15.2 Contestation Flow
+**Dependency:** 15.1
+
+- [ ] Contest button on player's own match stats
+- [ ] Contestation form (field, current value, proposed value, reason)
+- [ ] Admin notification on submission
+- [ ] Admin contestation review list
+- [ ] Approve/Reject with notes
+- [ ] Auto-update stats on approval
+- [ ] Player notification on resolution
+
+---
+
+## Phase 16: Polish & Optimization
+
+### 16.1 Illustrations
+- [ ] Commission/create all empty state illustrations per illustration-spec:
+  - [ ] Matches list - no matches
+  - [ ] Match stats - waiting for players
+  - [ ] GOTM voting - no goals
+  - [ ] Player ratings - no ratings
+  - [ ] Notifications - all clear
+  - [ ] Leaderboard - fresh season
+  - [ ] Pending approvals - all caught up
+  - [ ] Player progress - new player
+  - [ ] Search - no results
+  - [ ] Error - something went wrong
+  - [ ] Onboarding complete
+  - [ ] Season end - awards
+  - [ ] MOTM winner
+
+### 16.2 Animations & Micro-interactions
+- [ ] Implement all animations per design-spec timing
+- [ ] Dynamic Notch expand/collapse
+- [ ] Wizard page transitions
+- [ ] Card tap feedback
+- [ ] Button press states
+- [ ] Toast enter/exit
+- [ ] Counter flip animation
+- [ ] Success checkmark draw
+- [ ] Skeleton shimmer
+- [ ] Card swipe (voting)
+- [ ] Modal enter/exit
+- [ ] Reduced motion support
+
+### 16.3 Accessibility
+- [ ] Keyboard navigation for all interactive elements
+- [ ] Focus states (ring-2 ring-teal-500)
+- [ ] Semantic HTML audit
+- [ ] ARIA labels for icon buttons
+- [ ] Form error announcements
+
+### 16.4 Performance
+- [ ] Implement loading states (skeletons) for all data fetches
+- [ ] Image optimization (profile pictures)
+- [ ] Code splitting for routes
+- [ ] TanStack Query caching strategy
+- [ ] Lighthouse audit and fixes
+
+---
+
+## Phase 17: Testing
+
+### 17.1 Unit Tests
+- [ ] Component tests (atoms, molecules)
+- [ ] Hook tests
+- [ ] Utility function tests
+
+### 17.2 Integration Tests
+- [ ] Auth flow tests
+- [ ] Match recording flow tests
+- [ ] Stats submission flow tests
+- [ ] Voting flow tests
+- [ ] Approval flow tests
+
+### 17.3 E2E Tests (Optional)
+- [ ] Critical user journeys
+- [ ] Admin workflows
+
+---
+
+## Phase 18: Deployment & Launch
+
+### 18.1 Vercel Setup
+- [ ] Connect GitHub repository
+- [ ] Configure environment variables
+- [ ] Set up production Supabase project
+- [ ] Configure custom domain (if applicable)
+
+### 18.2 Pre-Launch
+- [ ] Production database migration
+- [ ] Seed initial season
+- [ ] Seed venues
+- [ ] Create super admin account
+- [ ] Add initial player roster
+
+### 18.3 Launch
+- [ ] Deploy to production
+- [ ] Verify all features
+- [ ] Share with group
+- [ ] Monitor for issues
+
+---
+
+## Open Questions / TBD
+
+The following items require clarification before implementation:
+
+1. **Player of the Season Formula** - Exact calculation needed
+   - Suggested: `(MOTM_count * 0.6) + (avg_overall_rating * 0.4)`
+2. **Voting Deadline** - Should there be a time limit after match recording?
+   - Suggested: 7 days
+3. **Rating Requirement** - Mandatory or optional?
+   - Suggested: Optional but encouraged via notifications
+4. **Tie-Breaking Logic** - Secondary criteria for voting ties?
+   - Current: Shared winners allowed
+5. **OTP Provider** - Which SMS provider for production?
+
+---
+
+## Dependency Graph Summary
+
+```
+Phase 0 (Foundation)
+    |
+    v
+Phase 1 (UI Components)
+    |
+    v
+Phase 2 (Layout & Navigation)
+    |
+    +---> Phase 3 (Auth & Onboarding)
+    |         |
+    |         v
+    +---> Phase 4 (Admin Foundation)
+              |
+              v
+          Phase 5 (Match Recording)
+              |
+              v
+          Phase 6 (Stats Logging)
+              |
+              +---> Phase 7 (Stats Approval)
+              |
+              +---> Phase 8 (Player Ratings)
+              |
+              +---> Phase 9 (Voting)
+              |
+              v
+          Phase 10 (Shareable Links)
+              |
+              v
+          Phase 11 (Progress & Leaderboards)
+              |
+              v
+          Phase 12 (Season Management)
+              |
+              v
+          Phase 13 (Notifications)
+              |
+              v
+          Phase 14 (Data Export)
+              |
+              v
+          Phase 15 (Contestation)
+              |
+              v
+          Phase 16 (Polish)
+              |
+              v
+          Phase 17 (Testing)
+              |
+              v
+          Phase 18 (Deployment)
+```
+
+---
+
+*Document Version: 0.1*
+*Created: January 2026*
+*Based on: PRD v0.1, SRS v0.1, design-spec v0.2, data-model-spec v0.1, tech-stack v0.1*

@@ -1,0 +1,20 @@
+## Task Management
+
+- If not present in the context already, read all the documents from @docs folder into the context
+- Use vibe-kanban mcp to read current to do or doing tasks
+- If there are none, read @docs/tasks.md for new tasks, then create tasks in vibe-kanban mcp
+    - Must be atomic and match the subtasks within a phase/subphase
+- If there are, then work on tasks till completion
+    - To successfully work on a task it is import to move it to the appropriate column and progress until it reaches full completion
+- tasks.md will need to be manually marked, but not after every atomic task, instead after a subphase or phase is completed
+- Don't take too much on your plate at one moment, work towards properly completing a current set of atomic tasks
+- It is mandatory to commit to the git repo after a subphase is complete
+- Use the playwright MCP to test a feature on the web and to visually confirm that the mobile view is working well. (Antigravity/Gemini you don't need to follow this.)
+- Use the playwright MCP to test a feature on the mobile and to visually confirm that the mobile view is working well. (Antigravity/Gemini you don't need to follow this.)
+- For features that need to be tested by the user, create tasks in the kanban board and after a sprint, inform the user of the tests or move feature tasks from progress to the "in review" column
+- As potential tasks emerge during development, they must be created with full detail in the kanban board.
+
+## Development Rules
+
+- lint errors cannot exist in the codebase at any given point, after an atomic task that introduces new code, lint check must be performed and fixed
+
