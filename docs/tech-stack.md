@@ -39,7 +39,7 @@ This document defines the technology stack for the "5Aside Footy" application. T
 ### 3.2 Authentication
 - **Provider**: **Supabase Auth**
 - **Method**: **Phone Number (OTP)**
-- **Integration**: `@supabase/auth-helpers-nextjs` for secure server-side session management and middleware protection.
+- **Integration**: `@supabase/ssr` for server/client auth helpers and session management.
 
 ---
 
