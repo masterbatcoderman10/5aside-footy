@@ -36,28 +36,28 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 ### 0.3 Database Schema (Migrations)
 **Dependency:** 0.2 Supabase Setup
 
-- [ ] Create migration: Enable UUID extension
-- [ ] Create migration: `users` table with phone auth fields
-- [ ] Create migration: `players` table with profile fields
-- [ ] Create migration: `seasons` table
-- [ ] Create migration: `venues` table
-- [ ] Create migration: `matches` table
-- [ ] Create migration: `match_attendance` table
-- [ ] Create migration: `match_stats` table
-- [ ] Create migration: `goal_details` table
-- [ ] Create migration: `player_ratings` table
-- [ ] Create migration: `votes` table
-- [ ] Create migration: `stat_contestations` table
-- [ ] Create migration: `contestation_resolutions` table
-- [ ] Create migration: `notifications` table
-- [ ] Create migration: `match_stat_approvals` table
-- [ ] Create migration: `season_summaries` table
-- [ ] Create migration: All foreign key constraints
-- [ ] Create migration: All indexes per data-model-spec
-- [ ] Create migration: Check constraints (rating ranges, score >= 0, etc.)
-- [ ] Create migration: `updated_at` trigger function
-- [ ] Create migration: Single active season constraint trigger
-- [ ] Seed initial data: First season, default venues
+- [x] Create migration: Enable UUID extension
+- [x] Create migration: `users` table with phone auth fields
+- [x] Create migration: `players` table with profile fields
+- [x] Create migration: `seasons` table
+- [x] Create migration: `venues` table
+- [x] Create migration: `matches` table
+- [x] Create migration: `match_attendance` table
+- [x] Create migration: `match_stats` table
+- [x] Create migration: `goal_details` table
+- [x] Create migration: `player_ratings` table
+- [x] Create migration: `votes` table
+- [x] Create migration: `stat_contestations` table
+- [x] Create migration: `contestation_resolutions` table
+- [x] Create migration: `notifications` table
+- [x] Create migration: `match_stat_approvals` table
+- [x] Create migration: `season_summaries` table
+- [x] Create migration: All foreign key constraints
+- [x] Create migration: All indexes per data-model-spec
+- [x] Create migration: Check constraints (rating ranges, score >= 0, etc.)
+- [x] Create migration: `updated_at` trigger function
+- [x] Create migration: Single active season constraint trigger
+- [x] Seed initial data: First season, default venues
 
 ### 0.4 Row Level Security (RLS)
 **Dependency:** 0.3 Database Schema
