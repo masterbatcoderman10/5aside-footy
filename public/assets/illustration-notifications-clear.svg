@@ -1,0 +1,33 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="No notifications illustration">
+  <!-- Background -->
+  <rect width="200" height="200" fill="#CCFBF1" rx="16"/>
+
+  <!-- Bell Icon -->
+  <g transform="translate(100, 100)">
+    <path d="M0 -40 Q 30 -40 30 0 L 40 10 L -40 10 L -30 0 Q -30 -40 0 -40" fill="#99F6E4" stroke="#134E4A" stroke-width="2"/>
+    <circle cx="0" cy="-45" r="5" fill="#134E4A"/>
+    <path d="M-10 10 Q 0 20 10 10" fill="#134E4A"/>
+  </g>
+
+  <!-- Sleeping Character -->
+  <g transform="translate(140, 110)">
+    <!-- Body Leaning -->
+    <rect x="-10" y="0" width="20" height="25" rx="10" fill="#2DD4BF" stroke="#134E4A" stroke-width="2" transform="rotate(20)"/>
+    <!-- Head -->
+    <circle cx="5" cy="-5" r="8" fill="#2DD4BF" stroke="#134E4A" stroke-width="2" transform="rotate(20)"/>
+    <!-- Closed Eyes -->
+    <path d="M2 -6 L8 -6" stroke="#134E4A" stroke-width="1"/>
+  </g>
+
+  <!-- Football Pillow -->
+  <circle cx="150" cy="125" r="10" fill="#FFFFFF" stroke="#134E4A" stroke-width="1.5"/>
+  <path d="M150 119 L150 131 M145 122 L155 128 M155 122 L145 128" stroke="#134E4A" stroke-width="1"/>
+
+  <!-- Zzz -->
+  <text x="160" y="90" font-family="sans-serif" font-size="14" fill="#134E4A">Z</text>
+  <text x="170" y="80" font-family="sans-serif" font-size="10" fill="#134E4A">z</text>
+  <text x="178" y="75" font-family="sans-serif" font-size="8" fill="#134E4A">z</text>
+
+  <!-- Soft Glow -->
+  <circle cx="100" cy="100" r="60" fill="#99F6E4" fill-opacity="0.2"/>
+</svg>

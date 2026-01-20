@@ -1,0 +1,46 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="All approvals caught up illustration">
+  <!-- Background -->
+  <rect width="200" height="200" fill="#CCFBF1" rx="16"/>
+
+  <!-- Celebration Rays -->
+  <path d="M100 100 L100 20 M100 100 L160 40 M100 100 L180 100 M100 100 L160 160 M100 100 L100 180 M100 100 L40 160 M100 100 L20 100 M100 100 L40 40" stroke="#99F6E4" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <!-- Checkmark Formation -->
+  <g transform="translate(100, 100)">
+    <!-- Character 1 (Short part of check) -->
+    <g transform="translate(-40, 10)">
+      <rect x="-8" y="0" width="16" height="25" rx="8" fill="#2DD4BF" stroke="#134E4A" stroke-width="2"/>
+      <circle cx="0" cy="-4" r="6" fill="#2DD4BF" stroke="#134E4A" stroke-width="2"/>
+      <path d="M-5 10 L-10 0" stroke="#134E4A" stroke-width="2" stroke-linecap="round"/> <!-- Waving -->
+    </g>
+    <!-- Character 2 (Corner) -->
+    <g transform="translate(-10, 40)">
+      <rect x="-8" y="0" width="16" height="25" rx="8" fill="#2DD4BF" stroke="#134E4A" stroke-width="2"/>
+      <circle cx="0" cy="-4" r="6" fill="#2DD4BF" stroke="#134E4A" stroke-width="2"/>
+    </g>
+    <!-- Character 3 (Long part) -->
+    <g transform="translate(20, 10)">
+      <rect x="-8" y="0" width="16" height="25" rx="8" fill="#2DD4BF" stroke="#134E4A" stroke-width="2"/>
+      <circle cx="0" cy="-4" r="6" fill="#2DD4BF" stroke="#134E4A" stroke-width="2"/>
+    </g>
+    <!-- Character 4 (Tip) -->
+    <g transform="translate(50, -20)">
+      <rect x="-8" y="0" width="16" height="25" rx="8" fill="#2DD4BF" stroke="#134E4A" stroke-width="2"/>
+      <circle cx="0" cy="-4" r="6" fill="#2DD4BF" stroke="#134E4A" stroke-width="2"/>
+      <path d="M5 10 L10 0" stroke="#134E4A" stroke-width="2" stroke-linecap="round"/> <!-- Thumbs upish -->
+    </g>
+  </g>
+
+  <!-- Clipboard -->
+  <g transform="translate(150, 140) rotate(15)">
+    <rect x="0" y="0" width="30" height="40" fill="#FFFFFF" stroke="#134E4A" stroke-width="1.5"/>
+    <rect x="10" y="-5" width="10" height="5" fill="#134E4A"/>
+    <path d="M5 10 L10 15 L25 5" stroke="#2DD4BF" stroke-width="2" fill="none"/>
+    <path d="M5 25 L10 30 L25 20" stroke="#2DD4BF" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- Confetti -->
+  <circle cx="50" cy="50" r="3" fill="#FBBF24"/>
+  <rect x="150" y="50" width="5" height="5" fill="#FB7185" transform="rotate(45)"/>
+  <path d="M80 160 L85 165 L80 170" stroke="#2DD4BF" stroke-width="2" fill="none"/>
+</svg>

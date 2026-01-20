@@ -25,13 +25,13 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 - [x] Configure path aliases in tsconfig.json (`@/components`, `@/lib`, etc.)
 
 ### 0.2 Supabase Setup
-- [ ] Create Supabase project
-- [ ] Enable Phone OTP authentication
-- [ ] Configure SMS provider for OTP (Twilio/MessageBird)
-- [ ] Set up Supabase Storage bucket for profile pictures
-- [ ] Generate TypeScript types from Supabase schema
-- [ ] Create Supabase client utility (`src/lib/supabase/client.ts`)
-- [ ] Create Supabase server client for Server Components
+- [x] Create Supabase project
+- [x] Enable Google OAuth authentication
+- [x] Configure Google OAuth client (redirect URI, client ID/secret)
+- [x] Set up Supabase Storage bucket for profile pictures
+- [x] Generate TypeScript types from Supabase schema
+- [x] Create Supabase client utility (`src/lib/supabase/client.ts`)
+- [x] Create Supabase server client for Server Components
 
 ### 0.3 Database Schema (Migrations)
 **Dependency:** 0.2 Supabase Setup
@@ -652,6 +652,7 @@ The following items require clarification before implementation:
 4. **Tie-Breaking Logic** - Secondary criteria for voting ties?
    - Current: Shared winners allowed
 5. **OTP Provider** - Which SMS provider for production?
+6. **Phone OTP Authentication** - Deferred to a future update (Google OAuth is the current auth method).
 
 ---
 

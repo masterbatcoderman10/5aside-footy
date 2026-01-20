@@ -1,0 +1,38 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Player progress start illustration">
+  <!-- Background -->
+  <rect width="200" height="200" fill="#CCFBF1" rx="16"/>
+
+  <!-- Chart Frame -->
+  <path d="M40 160 L180 160" stroke="#134E4A" stroke-width="2"/> <!-- X Axis -->
+  <path d="M40 160 L40 40" stroke="#134E4A" stroke-width="2"/> <!-- Y Axis -->
+  
+  <!-- Dotted Placeholder Line -->
+  <path d="M40 140 Q 80 130 110 100 T 180 60" stroke="#99F6E4" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+
+  <!-- Starting Line/Flag -->
+  <line x1="40" y1="160" x2="40" y2="40" stroke="#FBBF24" stroke-width="2"/>
+  <path d="M40 40 L60 50 L40 60 Z" fill="#FBBF24"/>
+
+  <!-- Character Running -->
+  <g transform="translate(60, 130)">
+    <!-- Body Leaning Forward -->
+    <rect x="-8" y="0" width="16" height="25" rx="8" fill="#2DD4BF" stroke="#134E4A" stroke-width="2" transform="rotate(15)"/>
+    <!-- Head -->
+    <circle cx="5" cy="-5" r="6" fill="#2DD4BF" stroke="#134E4A" stroke-width="2" transform="rotate(15)"/>
+    <!-- Legs Running -->
+    <path d="M-5 20 L-15 25" stroke="#134E4A" stroke-width="2" stroke-linecap="round"/>
+    <path d="M5 20 L15 15" stroke="#134E4A" stroke-width="2" stroke-linecap="round"/>
+    <!-- Arms -->
+    <path d="M0 10 L10 5" stroke="#134E4A" stroke-width="2" stroke-linecap="round"/>
+    <path d="M0 10 L-10 15" stroke="#134E4A" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Football Data Points -->
+  <circle cx="110" cy="100" r="4" fill="#FFFFFF" stroke="#134E4A" stroke-width="1"/>
+  <circle cx="145" cy="80" r="4" fill="#FFFFFF" stroke="#134E4A" stroke-width="1"/>
+  <circle cx="180" cy="60" r="4" fill="#FFFFFF" stroke="#134E4A" stroke-width="1"/>
+
+  <!-- Finish Flag Distance -->
+  <path d="M180 60 L180 40" stroke="#FB7185" stroke-width="1.5"/>
+  <path d="M180 40 L190 45 L180 50 Z" fill="#FB7185"/>
+</svg>

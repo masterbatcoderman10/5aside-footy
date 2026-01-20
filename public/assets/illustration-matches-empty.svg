@@ -1,0 +1,38 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="No matches yet illustration">
+  <!-- Background -->
+  <rect width="200" height="200" fill="#CCFBF1" rx="16"/>
+  
+  <!-- Isometric Pitch -->
+  <g transform="translate(100, 100) scale(1, 0.6) rotate(45)">
+    <rect x="-60" y="-80" width="120" height="160" fill="#2DD4BF" stroke="#134E4A" stroke-width="2"/>
+    <circle cx="0" cy="0" r="20" stroke="#99F6E4" stroke-width="2" fill="none"/>
+    <line x1="-60" y1="0" x2="60" y2="0" stroke="#99F6E4" stroke-width="2"/>
+    <rect x="-20" y="-80" width="40" height="20" stroke="#99F6E4" stroke-width="2" fill="none"/>
+    <rect x="-20" y="60" width="40" height="20" stroke="#99F6E4" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- Blob Person -->
+  <g transform="translate(100, 90)">
+    <!-- Body -->
+    <rect x="-10" y="0" width="20" height="30" rx="10" fill="#2DD4BF" stroke="#134E4A" stroke-width="2"/>
+    <!-- Head -->
+    <circle cx="0" cy="-5" r="8" fill="#2DD4BF" stroke="#134E4A" stroke-width="2"/>
+    <!-- Eyes -->
+    <circle cx="2" cy="-5" r="1" fill="#134E4A"/>
+    <circle cx="5" cy="-5" r="1" fill="#134E4A"/>
+    <!-- Legs -->
+    <path d="M-5 30 L-5 40" stroke="#134E4A" stroke-width="2" stroke-linecap="round"/>
+    <path d="M5 30 L5 40" stroke="#134E4A" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Football -->
+  <circle cx="115" cy="125" r="6" fill="#FFFFFF" stroke="#134E4A" stroke-width="1.5"/>
+  <path d="M115 119 L115 131 M110 122 L120 128 M120 122 L110 128" stroke="#134E4A" stroke-width="1"/>
+
+  <!-- Dotted Arc -->
+  <path d="M110 80 Q 140 70 150 100" stroke="#134E4A" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+
+  <!-- Amber Sparkles -->
+  <path d="M150 80 L152 85 L157 87 L152 89 L150 94 L148 89 L143 87 L148 85 Z" fill="#FBBF24"/>
+  <path d="M130 60 L131 63 L134 64 L131 65 L130 68 L129 65 L126 64 L129 63 Z" fill="#FBBF24"/>
+</svg>

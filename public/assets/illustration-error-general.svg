@@ -1,0 +1,47 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Error illustration">
+  <!-- Background -->
+  <rect width="200" height="200" fill="#CCFBF1" rx="16"/>
+
+  <!-- Deflated Soccer Ball -->
+  <g transform="translate(100, 130)">
+    <!-- Main deflated shape (flattened circle) -->
+    <path d="M-15 -10 C-20 -10 -25 -5 -25 5 C-25 15 -15 20 0 20 C15 20 25 15 25 5 C25 -5 20 -10 15 -10 C10 -15 -10 -15 -15 -10 Z" fill="#FFFFFF" stroke="#134E4A" stroke-width="2"/>
+    <!-- Hexagon/Pentagon details -->
+    <path d="M-10 0 L0 -5 L10 0 L5 10 L-5 10 Z" fill="none" stroke="#134E4A" stroke-width="1"/>
+    <path d="M-10 0 L-20 5" stroke="#134E4A" stroke-width="1"/>
+    <path d="M10 0 L20 5" stroke="#134E4A" stroke-width="1"/>
+    <path d="M0 -5 L0 -12" stroke="#134E4A" stroke-width="1"/>
+    <path d="M-5 10 L-10 18" stroke="#134E4A" stroke-width="1"/>
+    <path d="M5 10 L10 18" stroke="#134E4A" stroke-width="1"/>
+    
+    <!-- Bandage -->
+    <rect x="-5" y="-15" width="10" height="4" fill="#FB7185" transform="rotate(-15)"/>
+    <rect x="-5" y="-15" width="10" height="4" fill="#FB7185" transform="rotate(75)"/>
+  </g>
+
+  <!-- Puzzled Character -->
+  <g transform="translate(60, 120)">
+    <rect x="-10" y="0" width="20" height="30" rx="10" fill="#2DD4BF" stroke="#134E4A" stroke-width="2"/>
+    <circle cx="0" cy="-5" r="8" fill="#2DD4BF" stroke="#134E4A" stroke-width="2"/>
+    <!-- Arm Scratching Head -->
+    <path d="M-5 10 L-12 0 L-5 -10" stroke="#134E4A" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Tools -->
+  <g transform="translate(140, 140)">
+    <!-- Wrench -->
+    <path d="M0 0 L10 10" stroke="#134E4A" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" stroke="#134E4A" stroke-width="1" fill="none"/>
+    <!-- Screwdriver -->
+    <path d="M15 0 L20 15" stroke="#134E4A" stroke-width="2" stroke-linecap="round"/>
+    <rect x="19" y="15" width="4" height="6" fill="#FB7185"/>
+  </g>
+
+  <!-- Exclamation Bubble -->
+  <path d="M40 90 Q 30 90 30 100 L 40 110 L 50 100 Q 50 90 40 90" fill="#FFFFFF" stroke="#134E4A" stroke-width="1.5"/>
+  <text x="38" y="105" font-family="sans-serif" font-size="14" fill="#FB7185" font-weight="bold">!</text>
+
+  <!-- Warning Triangle -->
+  <path d="M160 80 L170 100 L150 100 Z" fill="#FB7185" stroke="#134E4A" stroke-width="1"/>
+  <text x="158" y="96" font-family="sans-serif" font-size="10" fill="#FFFFFF" font-weight="bold">!</text>
+</svg>

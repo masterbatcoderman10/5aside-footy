@@ -4,6 +4,7 @@
 - Use vibe-kanban mcp to read current to do or doing tasks
 - If there are none, read @docs/tasks.md for new tasks, then create tasks in vibe-kanban mcp
     - Must be atomic and match the subtasks within a phase/subphase
+    - While being atomic, must be descriptive and human readable for optimum collaboration. Brevity is not accepted here!
 - If there are, then work on tasks till completion
     - To successfully work on a task it is import to move it to the appropriate column and progress until it reaches full completion
 - tasks.md will need to be manually marked, but not after every atomic task, instead after a subphase or phase is completed

@@ -1,0 +1,37 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Man of the match illustration">
+  <!-- Background -->
+  <rect width="200" height="200" fill="#CCFBF1" rx="16"/>
+  
+  <!-- Spotlight Cone -->
+  <path d="M100 0 L40 200 L160 200 Z" fill="#FBBF24" fill-opacity="0.2"/>
+
+  <!-- Character in Spotlight -->
+  <g transform="translate(100, 120)">
+    <rect x="-12" y="0" width="24" height="35" rx="12" fill="#2DD4BF" stroke="#134E4A" stroke-width="2"/>
+    <circle cx="0" cy="-6" r="9" fill="#2DD4BF" stroke="#134E4A" stroke-width="2"/>
+    <!-- Waving Arm -->
+    <path d="M12 10 L20 0 L25 5" stroke="#134E4A" stroke-width="2" stroke-linecap="round"/>
+    <!-- Other Arm -->
+    <path d="M-12 10 L-12 25" stroke="#134E4A" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- MOTM Badge -->
+  <g transform="translate(100, 60)">
+    <path d="M0 -20 L12 -5 L5 15 L-5 15 L-12 -5 Z" fill="#FBBF24" stroke="#134E4A" stroke-width="2"/>
+    <text x="0" y="5" font-family="sans-serif" font-size="8" fill="#134E4A" text-anchor="middle" font-weight="bold">MOTM</text>
+  </g>
+
+  <!-- Clapping Hands (Edges) -->
+  <g transform="translate(30, 150)">
+    <circle cx="0" cy="0" r="5" fill="#2DD4BF" stroke="#134E4A" stroke-width="1"/>
+    <circle cx="5" cy="5" r="5" fill="#2DD4BF" stroke="#134E4A" stroke-width="1"/>
+  </g>
+  <g transform="translate(170, 150)">
+    <circle cx="0" cy="0" r="5" fill="#2DD4BF" stroke="#134E4A" stroke-width="1"/>
+    <circle cx="-5" cy="5" r="5" fill="#2DD4BF" stroke="#134E4A" stroke-width="1"/>
+  </g>
+
+  <!-- Star Particles -->
+  <path d="M80 80 L82 85 L87 85 L83 88 L84 93 L80 90 L76 93 L77 88 L73 85 L78 85 Z" fill="#FBBF24"/>
+  <path d="M120 90 L122 95 L127 95 L123 98 L124 103 L120 100 L116 103 L117 98 L113 95 L118 95 Z" fill="#FBBF24"/>
+</svg>

@@ -13,7 +13,7 @@ This Software Requirements Specification (SRS) document describes the functional
 |------|------------|
 | MOTM | Man of the Match - award voted by players for best performer |
 | GOTM | Goal of the Match - award voted by players for best goal |
-| OTP | One-Time Password - used for phone authentication |
+| OAuth | Open Authorization - external provider authentication |
 | Admin | User with elevated permissions to manage matches and stats |
 | Super Admin | Primary administrator with full system access |
 | Season | A defined period of matches with cumulative standings |
@@ -33,7 +33,7 @@ Section 2 provides an overall description of the product. Section 3 details the 
 
 ### 2.1 Product Perspective
 5Aside Footy is a serverless web application built on the **Next.js** framework. It interfaces with:
-- **Supabase Auth** for phone OTP authentication
+- **Supabase Auth** for Google OAuth authentication
 - **Supabase (PostgreSQL)** for data persistence
 - **Vercel** for hosting and serverless API execution
 - Web browsers on mobile and desktop devices
@@ -65,12 +65,12 @@ The system provides the following high-level functions:
 
 ### 2.5 Design and Implementation Constraints
 - Must function as a progressive web application (PWA)
-- Must support phone OTP authentication
+- Must support Google OAuth authentication
 - Must be responsive across mobile and desktop viewports
 - Limited to a closed user group (no public registration)
 
 ### 2.6 Assumptions and Dependencies
-- Users have access to smartphones with SMS capability
+- Users have access to Google accounts for authentication
 - Users have stable internet connectivity during use
 - Third-party authentication service remains available
 - Group size remains under 20 active players
@@ -83,9 +83,9 @@ The system provides the following high-level functions:
 
 | ID | Requirement | Priority |
 |----|-------------|----------|
-| FR-AUTH-01 | The system shall allow users to sign up using a phone number | High |
-| FR-AUTH-02 | The system shall send an OTP to the provided phone number for verification | High |
-| FR-AUTH-03 | The system shall verify the OTP entered by the user | High |
+| FR-AUTH-01 | The system shall allow users to sign in using Google OAuth | High |
+| FR-AUTH-02 | The system shall verify the Google OAuth callback before creating a session | High |
+| FR-AUTH-03 | The system shall store the user email and provider ID on first sign-in | High |
 | FR-AUTH-04 | Upon successful verification, the system shall prompt first-time users to claim an existing player profile from the roster | High |
 | FR-AUTH-05 | The system shall only display unclaimed player profiles for selection | High |
 | FR-AUTH-06 | The system shall prevent users from claiming already-claimed profiles | High |
@@ -322,7 +322,7 @@ The system provides the following high-level functions:
 |----|-------------|----------|
 | NFR-SEC-01 | All data transmission shall be encrypted using HTTPS/TLS | High |
 | NFR-SEC-02 | Authentication tokens shall be securely stored on client devices | High |
-| NFR-SEC-03 | OTP codes shall expire after 5 minutes | High |
+| NFR-SEC-03 | OAuth sessions shall follow provider expiration and be revocable | High |
 | NFR-SEC-04 | The system shall enforce role-based access control | High |
 | NFR-SEC-05 | Vote records shall be access-controlled to admins only | High |
 | NFR-SEC-06 | The system shall log authentication attempts | Medium |

@@ -1,0 +1,39 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="No search results illustration">
+  <!-- Background -->
+  <rect width="200" height="200" fill="#CCFBF1" rx="16"/>
+
+  <!-- Magnifying Glass -->
+  <g transform="translate(100, 100)">
+    <!-- Handle -->
+    <path d="M40 40 L70 70" stroke="#134E4A" stroke-width="8" stroke-linecap="round"/>
+    <!-- Glass Rim -->
+    <circle cx="0" cy="0" r="50" stroke="#134E4A" stroke-width="4" fill="#FFFFFF" fill-opacity="0.5"/>
+    
+    <!-- Inside Glass Content (Empty Pitch) -->
+    <clipPath id="glassClip">
+      <circle cx="0" cy="0" r="48"/>
+    </clipPath>
+    <g clip-path="url(#glassClip)">
+      <rect x="-40" y="-30" width="80" height="60" fill="#99F6E4" fill-opacity="0.3"/>
+      <rect x="-40" y="-30" width="80" height="60" stroke="#134E4A" stroke-width="1" fill="none"/>
+      <circle cx="0" cy="0" r="10" stroke="#134E4A" stroke-width="1" fill="none"/>
+      <text x="0" y="5" font-family="sans-serif" font-size="20" fill="#134E4A" text-anchor="middle" font-weight="bold">?</text>
+    </g>
+  </g>
+
+  <!-- Character Peering -->
+  <g transform="translate(40, 140)">
+    <rect x="-10" y="0" width="20" height="30" rx="10" fill="#2DD4BF" stroke="#134E4A" stroke-width="2"/>
+    <circle cx="0" cy="-5" r="8" fill="#2DD4BF" stroke="#134E4A" stroke-width="2"/>
+    <!-- Arms holding glass (implied) -->
+    <path d="M5 10 L20 0" stroke="#134E4A" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Scattered Footballs -->
+  <circle cx="160" cy="40" r="5" fill="#FFFFFF" stroke="#134E4A" stroke-width="1"/>
+  <circle cx="30" cy="50" r="5" fill="#FFFFFF" stroke="#134E4A" stroke-width="1"/>
+
+  <!-- Floating Question Marks -->
+  <text x="150" y="60" font-family="sans-serif" font-size="16" fill="#2DD4BF">?</text>
+  <text x="50" y="30" font-family="sans-serif" font-size="12" fill="#2DD4BF">?</text>
+</svg>
