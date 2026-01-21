@@ -62,21 +62,21 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 ### 0.4 Row Level Security (RLS)
 **Dependency:** 0.3 Database Schema
 
-- [ ] Enable RLS on all tables
-- [ ] RLS Policy: `users` - Users can read own record, admins can read all
-- [ ] RLS Policy: `players` - All authenticated users can read, admins can insert/update
-- [ ] RLS Policy: `seasons` - All authenticated users can read, super_admin can manage
-- [ ] RLS Policy: `venues` - All authenticated users can read, super_admin can manage
-- [ ] RLS Policy: `matches` - All authenticated users can read, admins can insert/update
-- [ ] RLS Policy: `match_attendance` - All authenticated can read, admins can manage
-- [ ] RLS Policy: `match_stats` - All authenticated can read, players can insert own, admins can manage
-- [ ] RLS Policy: `goal_details` - All authenticated can read, players can manage own
-- [ ] RLS Policy: `player_ratings` - Ratees can read own aggregated ratings, admins can read all
-- [ ] RLS Policy: `votes` - Results visible to all, individual votes visible to admins only
-- [ ] RLS Policy: `stat_contestations` - Players can read/create own, admins can read all
-- [ ] RLS Policy: `contestation_resolutions` - Players can read own, admins can manage
-- [ ] RLS Policy: `notifications` - Users can read/update own only
-- [ ] RLS Policy: `match_stat_approvals` - Admins can manage, all can read status
+- [x] Enable RLS on all tables
+- [x] RLS Policy: `users` - Users can read own record, admins can read all
+- [x] RLS Policy: `players` - All authenticated users can read, admins can insert/update
+- [x] RLS Policy: `seasons` - All authenticated users can read, super_admin can manage
+- [x] RLS Policy: `venues` - All authenticated users can read, super_admin can manage
+- [x] RLS Policy: `matches` - All authenticated users can read, admins can insert/update
+- [x] RLS Policy: `match_attendance` - All authenticated can read, admins can manage
+- [x] RLS Policy: `match_stats` - All authenticated can read, players can insert own, admins can manage
+- [x] RLS Policy: `goal_details` - All authenticated can read, players can manage own
+- [x] RLS Policy: `player_ratings` - Ratees can read own aggregated ratings, admins can read all
+- [x] RLS Policy: `votes` - Results visible to all, individual votes visible to admins only
+- [x] RLS Policy: `stat_contestations` - Players can read/create own, admins can read all
+- [x] RLS Policy: `contestation_resolutions` - Players can read own, admins can manage
+- [x] RLS Policy: `notifications` - Users can read/update own only
+- [x] RLS Policy: `match_stat_approvals` - Admins can manage, all can read status
 
 ---
 
