@@ -89,30 +89,30 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 - [x] Configure Lucide icons with 2px stroke weight
 
 ### 1.2 Atoms
-- [ ] `Button` - Primary (teal-500), Secondary (outlined), Ghost variants
-- [ ] `Input` - Text input with teal focus ring
-- [ ] `Typography` - Text components for each scale level
-- [ ] `AvatarImage` - Player profile picture with fallback initials
-- [ ] `Badge` - Status badges (approval count, role, etc.)
-- [ ] `Slider` - Rating slider (1-5) with teal fill
-- [ ] `Counter` - Increment/decrement counter with +/- buttons
-- [ ] `Icon` - Lucide icon wrapper with size variants
-- [ ] `Pill` - Selectable pill/chip component
-- [ ] `Spinner` - Loading spinner
-- [ ] `Skeleton` - Skeleton loader with teal shimmer
+- [x] `Button` - Primary (teal-500), Secondary (outlined), Ghost variants
+- [x] `Input` - Text input with teal focus ring
+- [x] `Typography` - Text components for each scale level
+- [x] `AvatarImage` - Player profile picture with fallback initials
+- [x] `Badge` - Status badges (approval count, role, etc.)
+- [x] `Slider` - Rating slider (1-5) with teal fill
+- [x] `Counter` - Increment/decrement counter with +/- buttons
+- [x] `Icon` - Lucide icon wrapper with size variants
+- [x] `Pill` - Selectable pill/chip component
+- [x] `Spinner` - Loading spinner
+- [x] `Skeleton` - Skeleton loader with teal shimmer
 
 ### 1.3 Molecules
 - [x] `FormField` - Label + Input + Error message
-- [ ] `UserBadge` - Avatar + Name + optional role badge
-- [ ] `ScoreInput` - Label + Large counter display
-- [ ] `ApprovalStatusPill` - Dynamic color pill (0/2, 1/2, 2/2)
-- [ ] `PositionPill` - Position tag (e.g., "Left Mid")
-- [ ] `StatDisplay` - Icon + Value + Label (for G/A display)
-- [ ] `RatingGauge` - Category label + Slider + Value
-- [ ] `PlayerStatRow` - Avatar + Name + Goals + Assists + Positions + Actions
-- [ ] `NotificationBadge` - Bell icon with unread count
-- [ ] `TimeSelector` - Time wheel/picker component
-- [ ] `VenuePill` - Selectable venue chip
+- [x] `UserBadge` - Avatar + Name + optional role badge
+- [x] `ScoreInput` - Label + Large counter display
+- [x] `ApprovalStatusPill` - Dynamic color pill (0/2, 1/2, 2/2)
+- [x] `PositionPill` - Position tag (e.g., "Left Mid")
+- [x] `StatDisplay` - Icon + Value + Label (for G/A display)
+- [x] `RatingGauge` - Category label + Slider + Value
+- [x] `PlayerStatRow` - Avatar + Name + Goals + Assists + Positions + Actions
+- [x] `NotificationBadge` - Bell icon with unread count
+- [x] `TimeSelector` - Time wheel/picker component
+- [x] `VenuePill` - Selectable venue chip
 
 ### 1.4 Feedback Components
 - [ ] `Toast` - Toast notification component (success, error, info variants)
