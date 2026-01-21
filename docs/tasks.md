@@ -102,7 +102,7 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 - [ ] `Skeleton` - Skeleton loader with teal shimmer
 
 ### 1.3 Molecules
-- [ ] `FormField` - Label + Input + Error message
+- [x] `FormField` - Label + Input + Error message
 - [ ] `UserBadge` - Avatar + Name + optional role badge
 - [ ] `ScoreInput` - Label + Large counter display
 - [ ] `ApprovalStatusPill` - Dynamic color pill (0/2, 1/2, 2/2)
