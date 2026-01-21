@@ -15,5 +15,9 @@
   "enableAllProjectMcpServers": true,
   "enabledMcpjsonServers": [
     "supabase"
+  ],
+  "settingSources": [
+    "user",
+    "project"
   ]
 }
