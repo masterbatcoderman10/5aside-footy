@@ -15,7 +15,7 @@
     - After picking a task to work on, it is mandatory to first move it to the "In Progress" column. When doing so, you must modify it to include yourself as the author working on that task.
     - If a task is dependent on other tasks, and those tasks are also "In Progress" by authors other than yourself, then you may not undertake that task until it's dependency is met. 
     - To successfully work on a task it is import to move it to the appropriate column and progress until it reaches full completion
-    - If a task has modified or created code, it must be moved to the "In Review" column first upon completion.
+    - If a task has modified or created code, it must be moved to the "In Review" column first upon completion. The task details must mention the files modified or created.
 - Since this is a collaborative project, it is mandatory to check git diff before initializing the next phase
 - tasks.md will need to be manually marked, but not after every atomic task, instead after a subphase or phase is completed
 - Don't take too much on your plate at one moment, work towards properly completing a current set of atomic tasks
