@@ -8,8 +8,12 @@
 - If there are none, read @docs/tasks.md for new tasks, then create tasks in vibe-kanban mcp
     - Must be atomic and match the subtasks within a phase/subphase
     - While being atomic, must be descriptive and human readable for optimum collaboration. Brevity is not accepted here!
+    - Must be numbered in a detailed manner that allows tracking dependency.
+    - Must declare whether the task is independent or not.
+    - If a task is dependent then it must clearly be mentioned in the task description.
 - If there are, then work on tasks till completion
     - After picking a task to work on, it is mandatory to first move it to the "In Progress" column. When doing so, you must modify it to include yourself as the author working on that task.
+    - If a task is dependent on other tasks, and those tasks are also "In Progress" by authors other than yourself, then you may not undertake that task until it's dependency is met. 
     - To successfully work on a task it is import to move it to the appropriate column and progress until it reaches full completion
     - If a task has modified or created code, it must be moved to the "In Review" column first upon completion.
 - Since this is a collaborative project, it is mandatory to check git diff before initializing the next phase
