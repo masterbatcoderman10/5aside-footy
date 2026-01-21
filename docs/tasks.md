@@ -115,10 +115,10 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 - [x] `VenuePill` - Selectable venue chip
 
 ### 1.4 Feedback Components
-- [ ] `Toast` - Toast notification component (success, error, info variants)
-- [ ] `ToastProvider` - Context provider for toast queue
-- [ ] `InlineConfirmation` - Button morph to checkmark animation
-- [ ] `ErrorMessage` - Inline form error with alert icon
+- [x] `Toast` - Toast notification component (success, error, info variants)
+- [x] `ToastProvider` - Context provider for toast queue
+- [x] `InlineConfirmation` - Button morph to checkmark animation
+- [x] `ErrorMessage` - Inline form error with alert icon
 
 ---
 
