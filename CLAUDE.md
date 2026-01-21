@@ -8,9 +8,11 @@
 - If there are none, read @docs/tasks.md for new tasks, then create tasks in vibe-kanban mcp
     - Must be atomic and match the subtasks within a phase/subphase
     - While being atomic, must be descriptive and human readable for optimum collaboration. Brevity is not accepted here!
-- Since this is a collaborative project, it is mandatory to check git diff before initializing the next phase
 - If there are, then work on tasks till completion
+    - After picking a task to work on, it is mandatory to first move it to the "In Progress" column. When doing so, you must modify it to include yourself as the author working on that task.
     - To successfully work on a task it is import to move it to the appropriate column and progress until it reaches full completion
+    - If a task has modified or created code, it must be moved to the "In Review" column first upon completion.
+- Since this is a collaborative project, it is mandatory to check git diff before initializing the next phase
 - tasks.md will need to be manually marked, but not after every atomic task, instead after a subphase or phase is completed
 - Don't take too much on your plate at one moment, work towards properly completing a current set of atomic tasks
 - It is mandatory to commit to the git repo after a subphase is complete
