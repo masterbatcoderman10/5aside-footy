@@ -32,6 +32,7 @@
 ## Development Rules
 
 - lint errors cannot exist in the codebase at any given point, after an atomic task that introduces new code, lint check must be performed and fixed
+- while running lint tests, if the lint errors occur in files that you are not currently editting, ignore them and focus on your tasks.
 - after completing a task that modifies or creates code, a lint check must be performed.
 - Use the playwright MCP to test a feature on the web and to visually confirm that the mobile view is working well. (Antigravity/Gemini you don't need to follow this.)
 - Use the playwright MCP to test a feature on the mobile and to visually confirm that the mobile view is working well. (Antigravity/Gemini you don't need to follow this.)
