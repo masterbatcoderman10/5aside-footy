@@ -106,6 +106,13 @@ export default function OnboardingPage() {
   }, [previewUrl])
 
   const handleSelectPlayer = (player: UnclaimedPlayer) => {
+    if (user?.playerId && user.playerId !== player.id) {
+      showToast({
+        message: "You already have a player profile assigned. Please continue onboarding.",
+        variant: "error",
+      })
+      return
+    }
     setSelectedPlayer(player)
     setState((s) => ({
       ...s,
@@ -192,7 +199,41 @@ export default function OnboardingPage() {
 
     try {
       const supabase = supabaseClient()
+      const effectivePlayerId = user.playerId ?? selectedPlayer.id
       let avatarUrl: string | null = null
+
+      if (user.playerId && user.playerId !== selectedPlayer.id) {
+        showToast({
+          message: "This player profile is already claimed by your account.",
+          variant: "error",
+        })
+        setIsSubmitting(false)
+        return
+      }
+
+      const { data: claimedUser, error: claimCheckError } = await supabase
+        .from("users")
+        .select("id")
+        .eq("player_id", effectivePlayerId)
+        .maybeSingle()
+
+      if (claimCheckError) {
+        showToast({
+          message: `Unable to verify player claim: ${claimCheckError.message}`,
+          variant: "error",
+        })
+        setIsSubmitting(false)
+        return
+      }
+
+      if (claimedUser && claimedUser.id !== user.id) {
+        showToast({
+          message: "This player profile was just claimed. Please pick another.",
+          variant: "error",
+        })
+        setIsSubmitting(false)
+        return
+      }
 
       // Upload profile picture if provided
       if (!skipPicture && profileFile) {
@@ -230,13 +271,48 @@ export default function OnboardingPage() {
         playerUpdate.profile_picture = avatarUrl
       }
 
+      if (!user.playerId) {
+        const { error: claimError } = await supabase
+          .from("users")
+          .update({ player_id: effectivePlayerId })
+          .eq("id", user.id)
+
+        if (claimError) {
+          if (claimError.code === "23505") {
+            showToast({
+              message: "This player profile was just claimed. Please pick another.",
+              variant: "error",
+            })
+          } else {
+            showToast({
+              message: `Failed to claim player profile: ${claimError.message}`,
+              variant: "error",
+            })
+          }
+          setIsSubmitting(false)
+          return
+        }
+      }
+
       const { error: playerError } = await supabase
         .from("players")
         .update(playerUpdate)
-        .eq("id", selectedPlayer.id)
+        .eq("id", effectivePlayerId)
 
       if (playerError) {
-        showToast({ message: `Failed to update player: ${playerError.message}`, variant: "error" })
+        if (playerError.code === "23505" && playerError.details?.includes("jersey_number")) {
+          setErrors({ jersey: "This jersey number is already taken" })
+        } else if (playerError.message.includes("row-level security")) {
+          showToast({
+            message: "Profile update blocked by policy. Please contact an admin.",
+            variant: "error",
+          })
+        } else {
+          showToast({
+            message: `Failed to update player: ${playerError.message}`,
+            variant: "error",
+          })
+        }
         setIsSubmitting(false)
         return
       }
@@ -245,13 +321,22 @@ export default function OnboardingPage() {
       const { error: userError } = await supabase
         .from("users")
         .update({
-          player_id: selectedPlayer.id,
           onboarding_completed: true,
         })
         .eq("id", user.id)
 
       if (userError) {
-        showToast({ message: `Failed to complete onboarding: ${userError.message}`, variant: "error" })
+        if (userError.code === "23505") {
+          showToast({
+            message: "This player profile was just claimed. Please pick another.",
+            variant: "error",
+          })
+        } else {
+          showToast({
+            message: `Failed to complete onboarding: ${userError.message}`,
+            variant: "error",
+          })
+        }
         setIsSubmitting(false)
         return
       }
@@ -310,6 +395,59 @@ export default function OnboardingPage() {
       router.replace("/dashboard")
     }
   }, [userLoading, user, router])
+
+  React.useEffect(() => {
+    if (!user || user.onboardingCompleted || selectedPlayer || !user.playerId) return
+
+    const supabase = supabaseClient()
+
+    const applyPlayer = (player: UnclaimedPlayer) => {
+      setSelectedPlayer(player)
+      setState((s) => ({
+        ...s,
+        selectedPlayerId: player.id,
+        nickname: s.nickname || player.nickname || player.name,
+        step: Math.max(s.step, 2),
+      }))
+    }
+
+    if (user.playerName) {
+      applyPlayer({
+        id: user.playerId,
+        name: user.playerName,
+        nickname: user.playerNickname,
+        profilePicture: user.playerAvatarUrl,
+      })
+      return
+    }
+
+    supabase
+      .from("players")
+      .select("id, name, nickname, profile_picture")
+      .eq("id", user.playerId)
+      .single()
+      .then(({ data, error }) => {
+        if (error || !data) {
+          showToast({
+            message: error?.message ?? "Unable to load your player profile",
+            variant: "error",
+          })
+          return
+        }
+        applyPlayer({
+          id: data.id,
+          name: data.name,
+          nickname: data.nickname,
+          profilePicture: data.profile_picture,
+        })
+      })
+      .catch((error: unknown) => {
+        showToast({
+          message: error instanceof Error ? error.message : "Unable to load your player profile",
+          variant: "error",
+        })
+      })
+  }, [user, selectedPlayer, showToast])
 
   // Show completion screen
   if (isComplete && selectedPlayer) {

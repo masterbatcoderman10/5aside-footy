@@ -1,6 +1,6 @@
 import { supabaseClient } from "@/lib/supabase/client"
 
-const BUCKET_NAME = "profile-pictures"
+const BUCKET_NAME = "avatars"
 const MAX_FILE_SIZE = 5 * 1024 * 1024 // 5MB
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"]
 
@@ -36,10 +36,14 @@ export async function uploadProfilePicture(
     .from(BUCKET_NAME)
     .upload(fileName, file, {
       cacheControl: "3600",
+      contentType: file.type || "image/jpeg",
       upsert: true,
     })
 
   if (uploadError) {
+    if (uploadError.message === "Bad Request") {
+      return { error: "Upload failed. Please try a smaller image or a different file type." }
+    }
     return { error: uploadError.message }
   }
 

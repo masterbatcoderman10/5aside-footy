@@ -29,7 +29,7 @@ const footingOptions: { value: PreferredFooting; label: string }[] = [
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"]
-const BUCKET_PUBLIC_PREFIX = "/storage/v1/object/public/profile-pictures/"
+const BUCKET_PUBLIC_PREFIX = "/storage/v1/object/public/avatars/"
 
 function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/)
