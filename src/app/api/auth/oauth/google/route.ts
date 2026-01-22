@@ -1,10 +1,10 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
 
-import { supabaseServer } from '@/lib/supabase/server';
+import { createSupabaseRouteClient } from '@/lib/supabase/server';
 
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   try {
-    const supabase = supabaseServer();
+    const { supabase, applyCookies } = createSupabaseRouteClient(request);
     const { searchParams, origin } = new URL(request.url);
     const next = searchParams.get('next') ?? '/';
 
@@ -30,7 +30,8 @@ export async function GET(request: Request) {
       );
     }
 
-    return NextResponse.redirect(data.url);
+    const response = NextResponse.redirect(data.url);
+    return applyCookies(response);
   } catch (error) {
     console.error('Unexpected error in OAuth route:', error);
     return NextResponse.json(

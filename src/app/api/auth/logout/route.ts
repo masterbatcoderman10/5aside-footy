@@ -1,10 +1,10 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
 
-import { supabaseServer } from '@/lib/supabase/server';
+import { createSupabaseRouteClient } from '@/lib/supabase/server';
 
-export async function POST() {
+export async function POST(request: NextRequest) {
   try {
-    const supabase = supabaseServer();
+    const { supabase, applyCookies } = createSupabaseRouteClient(request);
 
     const { error } = await supabase.auth.signOut();
 
@@ -16,10 +16,11 @@ export async function POST() {
       );
     }
 
-    return NextResponse.json(
+    const response = NextResponse.json(
       { success: true, message: 'Successfully logged out' },
       { status: 200 },
     );
+    return applyCookies(response);
   } catch (err) {
     console.error('Unexpected logout error:', err);
     return NextResponse.json(

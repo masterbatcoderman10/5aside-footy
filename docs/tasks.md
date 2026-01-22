@@ -170,10 +170,10 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 - [x] Redirect logic: Auth check → Onboarding check → Dashboard
 
 ### 3.4 Profile Management
-- [ ] Profile view page (player details, stats summary)
-- [ ] Edit nickname functionality
-- [ ] Edit preferred footing
-- [ ] Change profile picture
+- [x] Profile view page (player details, stats summary)
+- [x] Edit nickname functionality
+- [x] Edit preferred footing
+- [x] Change profile picture
 - [ ] Settings page (logout, app info)
 
 ---

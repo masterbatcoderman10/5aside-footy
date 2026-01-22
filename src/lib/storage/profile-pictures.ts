@@ -65,3 +65,17 @@ export async function deleteProfilePicture(
 
   return { success: true }
 }
+
+export async function deleteProfilePictureByPath(
+  filePath: string
+): Promise<{ success: boolean; error?: string }> {
+  const supabase = supabaseClient()
+
+  const { error } = await supabase.storage.from(BUCKET_NAME).remove([filePath])
+
+  if (error) {
+    return { success: false, error: error.message }
+  }
+
+  return { success: true }
+}

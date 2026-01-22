@@ -1,5 +1,3 @@
-import Link from "next/link"
-
 import { AuthLayout } from "@/components/templates/auth-layout"
 import { buttonVariants } from "@/components/atoms/button"
 import { Icon } from "@/components/atoms/icon"
@@ -17,13 +15,13 @@ export default function SignInPage() {
           </Typography>
         </div>
 
-        <Link
+        <a
           href="/api/auth/oauth/google"
           className={cn(buttonVariants({ variant: "primary" }), "w-full")}
         >
           <Icon icon={LogIn} size="md" />
           Continue with Google
-        </Link>
+        </a>
 
         <div className="text-center">
           <Typography variant="micro" className="text-teal-700/70">

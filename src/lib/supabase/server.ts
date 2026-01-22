@@ -1,25 +1,37 @@
-import { createServerClient } from '@supabase/ssr';
-import { cookies } from 'next/headers';
+import { createServerClient, type CookieOptions } from '@supabase/ssr';
+import { type NextRequest, NextResponse } from 'next/server';
 
 import type { Database } from '@/types/supabase';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '';
 
-export const supabaseServer = () => {
-  const cookieStore = cookies();
+type CookieToSet = {
+  name: string;
+  value: string;
+  options: CookieOptions;
+};
 
-  return createServerClient<Database>(supabaseUrl, supabaseAnonKey, {
+export const createSupabaseRouteClient = (request: NextRequest) => {
+  const cookiesToSet: CookieToSet[] = [];
+
+  const supabase = createServerClient<Database>(supabaseUrl, supabaseAnonKey, {
     cookies: {
-      get(name) {
-        return cookieStore.get(name)?.value;
+      getAll() {
+        return request.cookies.getAll();
       },
-      set(name, value, options) {
-        cookieStore.set({ name, value, ...options });
-      },
-      remove(name, options) {
-        cookieStore.set({ name, value: '', ...options });
+      setAll(cookies) {
+        cookiesToSet.push(...cookies);
       },
     },
   });
+
+  const applyCookies = (response: NextResponse) => {
+    cookiesToSet.forEach(({ name, value, options }) => {
+      response.cookies.set(name, value, options);
+    });
+    return response;
+  };
+
+  return { supabase, applyCookies };
 };
