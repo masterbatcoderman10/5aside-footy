@@ -125,50 +125,49 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 ## Phase 2: Layout & Navigation
 
 ### 2.1 Templates
-- [ ] `WizardLayout` - Progress bar + Content area + Nav buttons (for multi-step flows)
-- [ ] `DashboardLayout` - Mobile: Bottom bar + Notch | Desktop: Sidebar + Content
-- [ ] `AuthLayout` - Centered card layout for auth screens
-- [ ] `ModalLayout` - Overlay modal wrapper
+- [x] `WizardLayout` - Progress bar + Content area + Nav buttons (for multi-step flows)
+- [x] `DashboardLayout` - Mobile: Bottom bar + Notch | Desktop: Sidebar + Content
+- [x] `AuthLayout` - Centered card layout for auth screens
+- [x] `ModalLayout` - Overlay modal wrapper
 
 ### 2.2 Mobile Navigation
-- [ ] `BottomTabBar` - Glassmorphic bar with 3 icons (Matches, Progress, Profile)
-- [ ] `DynamicNotch` - Floating pill with collapsed/expanded states
-- [ ] `NotchContent` - Context-aware content (next match, pending actions, etc.)
-- [ ] Notch expansion animation (scale + height)
+- [x] `BottomTabBar` - Glassmorphic bar with 3 icons (Matches, Progress, Profile)
+- [x] `DynamicNotch` - Floating pill with collapsed/expanded states
+- [x] `NotchContent` - Context-aware content (next match, pending actions, etc.)
+- [x] Notch expansion animation (scale + height)
 
 ### 2.3 Desktop Navigation
-- [ ] `Sidebar` - Fixed left sidebar with nav items
-- [ ] `ActionWidget` - Desktop equivalent of Dynamic Notch
-- [ ] Admin section in sidebar (conditional)
+- [x] `Sidebar` - Fixed left sidebar with nav items
+- [x] `ActionWidget` - Desktop equivalent of Dynamic Notch
+- [x] Admin section in sidebar (conditional)
 
 ### 2.4 Responsive Behavior
-- [ ] Implement breakpoint switching (mobile <768px, desktop >=768px)
-- [ ] Mobile: Show bottom bar + notch
-- [ ] Desktop: Show sidebar + action widget
+- [x] Implement breakpoint switching (mobile <768px, desktop >=768px)
+- [x] Mobile: Show bottom bar + notch
+- [x] Desktop: Show sidebar + action widget
 
 ---
 
 ## Phase 3: Authentication & Onboarding
 
 ### 3.1 Auth API Routes
-- [ ] `POST /api/auth/send-otp` - Send OTP to phone number
-- [ ] `POST /api/auth/verify-otp` - Verify OTP and create session
-- [ ] `POST /api/auth/logout` - Clear session
-- [ ] Middleware for protected routes
+- [x] `GET /api/auth/oauth/google` - Start Google OAuth flow
+- [x] `GET /api/auth/callback` - Handle Google OAuth callback and create session
+- [x] `POST /api/auth/logout` - Clear session
+- [x] Middleware for protected routes
 
 ### 3.2 Auth Screens
-- [ ] Phone input screen with country code selector
-- [ ] OTP verification screen (6-digit input)
-- [ ] Session persistence and auto-login
+- [x] Google sign-in screen with CTA
+- [x] Session persistence and auto-login
 
 ### 3.3 Onboarding Flow
 **Dependency:** 3.1, 3.2
 
-- [ ] `ClaimProfileScreen` - Searchable list of unclaimed players
-- [ ] `PlayerAttributesScreen` - Footing selector + Jersey number input
-- [ ] `ProfilePictureScreen` - Avatar upload with camera/gallery options
-- [ ] Onboarding completion confetti animation
-- [ ] Redirect logic: Auth check → Onboarding check → Dashboard
+- [x] `ClaimProfileScreen` - Searchable list of unclaimed players
+- [x] `PlayerAttributesScreen` - Footing selector + Jersey number input
+- [x] `ProfilePictureScreen` - Avatar upload with camera/gallery options
+- [x] Onboarding completion confetti animation
+- [x] Redirect logic: Auth check → Onboarding check → Dashboard
 
 ### 3.4 Profile Management
 - [ ] Profile view page (player details, stats summary)
@@ -182,7 +181,7 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 ## Phase 4: Admin Foundation
 
 ### 4.1 Role-Based Access Control
-- [ ] Create `useCurrentUser` hook with role info
+- [x] Create `useCurrentUser` hook with role info
 - [ ] Create `AdminGuard` component for protected admin UI
 - [ ] Create `SuperAdminGuard` for super admin only features
 - [ ] Role checking utilities
