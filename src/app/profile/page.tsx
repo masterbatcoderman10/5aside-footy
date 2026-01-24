@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import Link from "next/link"
-import { CalendarDays, ChartNoAxesColumn, Pencil, Settings, User } from "lucide-react"
+import { Pencil, Settings } from "lucide-react"
 
 import { DashboardLayout } from "@/components/templates/dashboard-layout"
 import { AvatarImage } from "@/components/atoms/avatar-image"
@@ -12,17 +12,11 @@ import { Icon } from "@/components/atoms/icon"
 import { Skeleton } from "@/components/atoms/skeleton"
 import { StatDisplay } from "@/components/molecules/stat-display"
 import { Typography } from "@/components/atoms/typography"
-import { EditProfileModal } from "@/components/profile/edit-profile-modal"
+import { EditProfileModal } from "@/components/organisms/edit-profile-modal"
 import { cn } from "@/lib/utils"
 import { useCurrentUser } from "@/hooks/use-current-user"
 import { usePlayerProfile } from "@/hooks/use-player-profile"
-import type { NavigationItem } from "@/types/navigation"
-
-const navItems: NavigationItem[] = [
-  { key: "matches", label: "Matches", href: "/matches", icon: CalendarDays },
-  { key: "progress", label: "Progress", href: "/progress", icon: ChartNoAxesColumn },
-  { key: "profile", label: "Profile", href: "/profile", icon: User },
-]
+import { NAV_ITEMS } from "@/lib/navigation"
 
 function formatFooting(footing: string | null) {
   if (!footing) return "Not set"
@@ -42,7 +36,7 @@ export default function ProfilePage() {
   const isLoading = userLoading || profileLoading
 
   return (
-    <DashboardLayout navItems={navItems} activeNavKey="profile">
+    <DashboardLayout navItems={NAV_ITEMS} activeNavKey="profile">
       <div className="space-y-6">
         <div className="rounded-2xl border border-teal-100/60 bg-white/80 p-6 shadow-sm">
           {isLoading ? (

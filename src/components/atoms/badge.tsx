@@ -1,30 +1,24 @@
-import * as React from 'react';
-import { cva, type VariantProps } from 'class-variance-authority';
+import * as React from "react"
+import { Badge as ShadcnBadge, badgeVariants as shadcnBadgeVariants } from "@/components/ui/badge"
+import { cn } from "@/lib/utils"
 
-import { cn } from '@/lib/utils';
-
-const badgeVariants = cva(
-  'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors',
-  {
-    variants: {
-      variant: {
-        default: 'bg-secondary text-secondary-foreground',
-        success: 'bg-primary text-primary-foreground',
-        warning: 'bg-amber-600 text-white',
-        error: 'bg-rose-700 text-white',
-        outline: 'border border-border text-foreground',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
-    },
-  },
-);
-
-type BadgeProps = React.HTMLAttributes<HTMLSpanElement> & VariantProps<typeof badgeVariants>;
-
-function Badge({ className, variant, ...props }: BadgeProps) {
-  return <span className={cn(badgeVariants({ variant }), className)} {...props} />;
+interface BadgeProps extends React.ComponentProps<typeof ShadcnBadge> {
+  size?: "sm" | "md" | "lg"
 }
 
-export { Badge, badgeVariants };
+export function Badge({ className, size = "sm", ...props }: BadgeProps) {
+  const sizeClasses = {
+    sm: "text-xs px-2 py-0.5",
+    md: "text-sm px-2.5 py-0.5",
+    lg: "text-sm px-3 py-1"
+  }
+
+  return (
+    <ShadcnBadge
+      className={cn(sizeClasses[size], className)}
+      {...props}
+    />
+  )
+}
+
+export { shadcnBadgeVariants as badgeVariants }

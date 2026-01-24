@@ -4,9 +4,10 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/atoms/button"
 import { Icon } from "@/components/atoms/icon"
+import { ProgressBar } from "@/components/atoms/progress-bar"
 import { Typography } from "@/components/atoms/typography"
 import { motion, AnimatePresence } from "framer-motion"
-import { ChevronLeft, Loader2 } from "lucide-react"
+import { ChevronLeft, Loader2 } from "@/components/atoms/icons"
 
 interface WizardLayoutProps {
   currentStep: number
@@ -68,7 +69,7 @@ export function WizardLayout({
              )}
              
              <div className="flex-1 text-center">
-                <Typography variant="h2" className="font-bold text-teal-950">
+                <Typography variant="h2" className="font-bold text-foreground">
                   {title}
                 </Typography>
              </div>
@@ -76,18 +77,14 @@ export function WizardLayout({
           </div>
 
           {showProgress && (
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-teal-100">
-              <motion.div
-                className="h-full bg-teal-500"
-                initial={{ width: 0 }}
-                animate={{ width: `${progressPercentage}%` }}
-                transition={{ duration: 0.3, ease: "easeInOut" }}
-              />
-            </div>
+            <ProgressBar
+              value={progressPercentage}
+              className="h-1.5"
+            />
           )}
           
           {description && (
-             <Typography variant="caption" className="mt-2 text-center text-sm block">
+             <Typography variant="caption" className="mt-2 text-center text-sm text-muted-foreground block">
                 {description}
              </Typography>
           )}

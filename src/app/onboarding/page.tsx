@@ -3,18 +3,18 @@
 import * as React from "react"
 import { useRouter } from "next/navigation"
 import { WizardLayout } from "@/components/templates/wizard-layout"
-import { ClaimProfileScreen } from "@/components/onboarding/claim-profile-screen"
+import { ClaimProfileScreen } from "@/components/organisms/claim-profile-screen"
 import {
   PlayerAttributesScreen,
   type PreferredFooting,
-} from "@/components/onboarding/player-attributes-screen"
-import { ProfilePictureScreen } from "@/components/onboarding/profile-picture-screen"
-import { OnboardingComplete } from "@/components/onboarding/onboarding-complete"
+} from "@/components/organisms/player-attributes-screen"
+import { ProfilePictureScreen } from "@/components/organisms/profile-picture-screen"
+import { OnboardingComplete } from "@/components/organisms/onboarding-complete"
 import { useCurrentUser } from "@/hooks/use-current-user"
 import { useUnclaimedPlayers, type UnclaimedPlayer } from "@/hooks/use-unclaimed-players"
 import { uploadProfilePicture } from "@/lib/storage/profile-pictures"
 import { supabaseClient } from "@/lib/supabase/client"
-import { useToast } from "@/components/feedback/toast-provider"
+import { useToast } from "@/components/organisms/toast-provider"
 
 const STORAGE_KEY = "5aside-onboarding-state"
 

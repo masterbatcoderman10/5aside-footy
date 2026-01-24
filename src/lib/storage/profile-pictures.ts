@@ -1,8 +1,7 @@
 import { supabaseClient } from "@/lib/supabase/client"
+import { MAX_FILE_SIZE, isValidImageType } from "@/lib/validation/file"
 
 const BUCKET_NAME = "avatars"
-const MAX_FILE_SIZE = 5 * 1024 * 1024 // 5MB
-const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"]
 
 interface UploadResult {
   url: string
@@ -24,7 +23,7 @@ export async function uploadProfilePicture(
   }
 
   // Validate file type
-  if (!ALLOWED_TYPES.includes(file.type)) {
+  if (!isValidImageType(file.type)) {
     return { error: "File must be a JPEG, PNG, or WebP image" }
   }
 

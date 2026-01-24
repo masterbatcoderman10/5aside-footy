@@ -17,6 +17,7 @@
      - Explicitly marked as "Independent" or "Dependent".
      - If dependent, the description must clearly state which specific task(s) it depends on (by number and title).
   4. Add the new tasks to the "To Do" column.
+    - You MUST add yourself as the assigned author.
 
 ### 2.3 If Tasks Exist
 - Select an appropriate task to work on, prioritizing:

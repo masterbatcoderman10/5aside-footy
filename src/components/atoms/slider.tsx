@@ -1,6 +1,8 @@
 "use client"
 
 import * as React from "react"
+
+import { Typography } from "@/components/atoms/typography"
 import { cn } from "@/lib/utils"
 
 interface SliderProps {
@@ -39,19 +41,23 @@ export function Slider({
     onChange?.(newValue)
   }
 
-  // Calculate percentage for the gradient background (teal fill)
+  // Calculate percentage for the gradient background (primary fill)
   const percentage = max > min ? ((value - min) / (max - min)) * 100 : 0
 
   return (
     <div className={cn("w-full space-y-2", className)}>
       {(label || showValueLabel) && (
-        <div className="flex justify-between items-center text-sm font-medium">
+        <div className="flex items-center justify-between">
           {label && (
-            <label htmlFor={inputId} className="text-foreground">
+            <Typography as="label" variant="label" htmlFor={inputId}>
               {label}
-            </label>
+            </Typography>
           )}
-          {showValueLabel && <span className="text-primary">{value}</span>}
+          {showValueLabel && (
+            <Typography variant="caption" className="text-primary">
+              {value}
+            </Typography>
+          )}
         </div>
       )}
       <div className="relative h-6 flex items-center">
@@ -81,9 +87,9 @@ export function Slider({
           }}
         />
       </div>
-      <div className="flex justify-between text-xs text-muted-foreground px-1">
-        <span>{min}</span>
-        <span>{max}</span>
+      <div className="flex justify-between px-1">
+        <Typography variant="micro">{min}</Typography>
+        <Typography variant="micro">{max}</Typography>
       </div>
     </div>
   )

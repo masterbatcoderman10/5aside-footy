@@ -16,9 +16,9 @@ export function ApprovalStatusPill({
   const isApproved = approvedCount >= totalCount
   const isPartial = approvedCount > 0 && approvedCount < totalCount
 
-  let variant: "error" | "success" | "warning" = "error"
-  if (isApproved) variant = "success"
-  else if (isPartial) variant = "warning"
+  let variant: "destructive" | "default" | "secondary" = "destructive"
+  if (isApproved) variant = "default" // or success if Badge supports it, but standard shadcn is default/destructive/secondary/outline
+  else if (isPartial) variant = "secondary"
 
   return (
     <Badge

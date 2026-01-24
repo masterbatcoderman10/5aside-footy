@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Counter } from "@/components/atoms/counter"
+import { Counter } from "@/components/molecules/counter"
 import { Typography } from "@/components/atoms/typography"
 import { cn } from "@/lib/utils"
 

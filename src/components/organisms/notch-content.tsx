@@ -10,7 +10,7 @@ type NotchContentProps = {
   subtitle?: string
   detail?: string
   badgeLabel?: string
-  badgeVariant?: "default" | "success" | "warning" | "error" | "outline"
+  badgeVariant?: "default" | "secondary" | "destructive" | "outline"
   actionLabel?: string
   onAction?: () => void
   className?: string
@@ -30,11 +30,11 @@ export function NotchContent({
     <div className={cn("flex flex-col gap-3 text-left", className)}>
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1">
-          <Typography variant="h3" className="text-teal-950">
+          <Typography variant="h3" className="text-foreground">
             {title}
           </Typography>
           {subtitle && (
-            <Typography variant="caption" className="text-teal-700/80">
+            <Typography variant="caption" className="text-muted-foreground">
               {subtitle}
             </Typography>
           )}
@@ -43,7 +43,7 @@ export function NotchContent({
       </div>
 
       {detail && (
-        <Typography variant="body" className="text-sm text-teal-800/80">
+        <Typography variant="body" className="text-sm text-foreground/80">
           {detail}
         </Typography>
       )}

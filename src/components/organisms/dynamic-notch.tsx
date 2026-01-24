@@ -36,8 +36,8 @@ export function DynamicNotch({
           aria-controls={contentId}
           onClick={onToggle}
           className={cn(
-            "flex items-center gap-2 rounded-full border border-teal-100/70 bg-teal-50/90 px-4 py-2 text-sm font-medium text-teal-900 shadow-md backdrop-blur-xl transition-colors",
-            isExpanded ? "bg-teal-100/90" : "hover:bg-teal-100/80",
+            "flex items-center gap-2 rounded-full border border-border/70 bg-background/90 px-4 py-2 text-sm font-medium text-foreground shadow-md backdrop-blur-xl transition-colors",
+            isExpanded ? "bg-muted/90" : "hover:bg-muted/80",
           )}
         >
           {collapsedContent}
@@ -51,7 +51,7 @@ export function DynamicNotch({
               animate={{ height: "auto", opacity: 1, scale: 1 }}
               exit={{ height: 0, opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
-              className="w-full overflow-hidden rounded-2xl border border-teal-100/60 bg-teal-50/95 shadow-xl backdrop-blur-xl"
+              className="w-full overflow-hidden rounded-2xl border border-border/60 bg-background/95 shadow-xl backdrop-blur-xl"
             >
               <div className="p-4">{expandedContent}</div>
             </motion.div>

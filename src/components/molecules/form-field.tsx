@@ -26,9 +26,11 @@ function FormField({
     id: providedId,
     "aria-describedby": providedDescribedBy,
     hasError: providedHasError,
+    error: providedError,
     ...restInputProps
   } = inputProps ?? {}
-  const resolvedHasError = Boolean(error) || Boolean(providedHasError)
+  const resolvedHasError =
+    Boolean(error) || Boolean(providedError) || Boolean(providedHasError)
   const inputId = providedId ?? `field-${autoId}`
   const descriptionId = description ? `${inputId}-description` : undefined
   const errorId = error ? `${inputId}-error` : undefined
@@ -41,7 +43,7 @@ function FormField({
           {label}
         </Typography>
         {required && (
-          <Typography as="span" variant="caption" className="text-rose-700">
+          <Typography as="span" variant="caption" className="text-destructive">
             *
           </Typography>
         )}
@@ -49,7 +51,7 @@ function FormField({
       <Input
         id={inputId}
         aria-describedby={describedBy || undefined}
-        hasError={resolvedHasError}
+        error={resolvedHasError}
         {...restInputProps}
       />
       {description && (
@@ -58,7 +60,7 @@ function FormField({
         </Typography>
       )}
       {error && (
-        <Typography id={errorId} variant="micro" className="text-rose-700">
+        <Typography id={errorId} variant="micro" className="text-destructive">
           {error}
         </Typography>
       )}

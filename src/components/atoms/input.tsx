@@ -1,30 +1,37 @@
-import * as React from 'react';
+import * as React from "react"
+import { Input as ShadcnInput } from "@/components/ui/input"
+import { cn } from "@/lib/utils"
 
-import { cn } from '@/lib/utils';
+interface InputProps extends Omit<React.ComponentProps<typeof ShadcnInput>, "size"> {
+  error?: boolean
+  hasError?: boolean
+  size?: "sm" | "md" | "lg"
+}
 
-type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
-  hasError?: boolean;
-};
+export function Input(props: InputProps) {
+  const {
+    className,
+    error,
+    hasError,
+    size = "md",
+    ...restProps
+  } = props
+  const sizeClasses = {
+    sm: "h-8 text-xs",
+    md: "h-10 text-sm",
+    lg: "h-12 text-base"
+  }
+  const resolvedError = error ?? hasError ?? false
 
-const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, type = 'text', hasError = false, ...props }, ref) => (
-    <input
-      ref={ref}
-      type={type}
-      data-error={hasError ? 'true' : 'false'}
-      aria-invalid={hasError || undefined}
+  return (
+    <ShadcnInput
       className={cn(
-        'h-11 w-full rounded-xl border border-input bg-transparent px-3 text-sm text-foreground placeholder:text-muted-foreground transition-colors',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-        'disabled:cursor-not-allowed disabled:opacity-50',
-        'data-[error=true]:border-rose-700 data-[error=true]:focus-visible:ring-rose-700',
-        className,
+        sizeClasses[size],
+        resolvedError && "border-destructive focus-visible:ring-destructive/20",
+        className
       )}
-      {...props}
+      aria-invalid={resolvedError}
+      {...restProps}
     />
-  ),
-);
-
-Input.displayName = 'Input';
-
-export { Input };
+  )
+}

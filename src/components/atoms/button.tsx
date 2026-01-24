@@ -1,53 +1,52 @@
-import * as React from 'react';
-import { cva, type VariantProps } from 'class-variance-authority';
+import * as React from "react"
 
-import { cn } from '@/lib/utils';
+import {
+  Button as ShadcnButton,
+  buttonVariants as shadcnButtonVariants,
+} from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
-const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 rounded-xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50',
-  {
-    variants: {
-      variant: {
-        primary: 'bg-primary text-primary-foreground hover:bg-primary/90',
-        secondary: 'border border-border bg-transparent text-foreground hover:bg-secondary/60',
-        ghost: 'bg-transparent text-foreground hover:bg-secondary/60',
-      },
-      size: {
-        sm: 'h-9 px-3 text-xs',
-        md: 'h-11 px-4',
-        lg: 'h-12 px-6 text-base',
-        icon: 'h-10 w-10',
-      },
-    },
-    defaultVariants: {
-      variant: 'primary',
-      size: 'md',
-    },
-  },
-);
+// Map atom sizes to shadcn sizes or custom classes
+const sizeMap = {
+  sm: "sm", // 32px
+  md: "lg", // 40px (shadcn lg is 40px)
+  icon: "icon",
+} as const
 
-type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
-  VariantProps<typeof buttonVariants> & {
-    isLoading?: boolean;
-  };
+export interface ButtonProps
+  extends Omit<React.ComponentProps<typeof ShadcnButton>, "size"> {
+  size?: "sm" | "md" | "lg" | "icon"
+  isLoading?: boolean
+}
 
-function Button({
-  className,
-  variant,
-  size,
-  isLoading = false,
-  disabled,
-  children,
-  ...props
-}: ButtonProps) {
+export function Button(props: ButtonProps) {
+  const {
+    className,
+    size = "md",
+    isLoading = false,
+    disabled,
+    asChild,
+    children,
+    ...restProps
+  } = props
+  // Handle 'lg' size manually for 48px height
+  const shadcnSize = size === "lg" ? undefined : sizeMap[size]
+  const isLarge = size === "lg"
+  
   return (
-    <button
-      className={cn(buttonVariants({ variant, size }), className)}
+    <ShadcnButton
+      className={cn(
+        isLarge && "h-12 px-8 text-base",
+        isLoading && "cursor-wait",
+        className
+      )}
+      size={shadcnSize}
       disabled={disabled || isLoading}
-      aria-busy={isLoading}
-      {...props}
+      aria-busy={isLoading || undefined}
+      asChild={asChild}
+      {...restProps}
     >
-      {isLoading ? (
+      {isLoading && !asChild ? (
         <span className="inline-flex items-center gap-2">
           <span
             aria-hidden
@@ -58,8 +57,8 @@ function Button({
       ) : (
         children
       )}
-    </button>
-  );
+    </ShadcnButton>
+  )
 }
 
-export { Button, buttonVariants };
+export { shadcnButtonVariants as buttonVariants }

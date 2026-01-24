@@ -1,0 +1,1 @@
+This document is a compact summary of the current progress of the 5Aside Footy project. 

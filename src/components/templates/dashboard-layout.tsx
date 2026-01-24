@@ -6,7 +6,7 @@ import { Sidebar, type NavItem } from "@/components/organisms/sidebar"
 import { BottomTabBar } from "@/components/organisms/bottom-tab-bar"
 import { DynamicNotch } from "@/components/organisms/dynamic-notch"
 import { DesktopOnly, MobileOnly } from "@/components/templates/responsive-only"
-import { ActionWidget, type ActionWidgetProps } from "@/components/organisms/action-widget"
+import { ActionWidgetTemplate, type ActionWidgetTemplateProps } from "@/components/templates/action-widget-template"
 
 interface DashboardLayoutProps {
   children: React.ReactNode
@@ -21,7 +21,7 @@ interface DashboardLayoutProps {
   activeNavKey?: NavItem["key"]
   showAdminSection?: boolean
   adminItems?: NavItem[]
-  actionWidgetProps?: ActionWidgetProps
+  actionWidgetProps?: ActionWidgetTemplateProps
 }
 
 export function DashboardLayout({
@@ -61,7 +61,7 @@ export function DashboardLayout({
         <div className="container mx-auto p-4 md:p-8">
           {actionWidgetProps && (
             <DesktopOnly className="mb-6">
-              <ActionWidget {...actionWidgetProps} />
+              <ActionWidgetTemplate {...actionWidgetProps} />
             </DesktopOnly>
           )}
           {children}

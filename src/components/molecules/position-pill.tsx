@@ -1,29 +1,27 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { Badge } from "@/components/atoms/badge"
 import { cn } from "@/lib/utils"
 
-const positionPillVariants = cva(
-  "inline-flex items-center justify-center rounded-full px-2 py-0.5 text-xs font-medium",
-  {
-    variants: {
-      zone: {
-        forward: "bg-primary/20 text-primary",
-        midfield: "bg-accent/30 text-foreground",
-        defense: "bg-secondary text-secondary-foreground",
-        goal: "bg-muted text-muted-foreground",
-      },
+const positionPillVariants = cva("", {
+  variants: {
+    zone: {
+      forward: "bg-primary/20 text-primary border-transparent",
+      midfield: "bg-accent/30 text-foreground border-transparent",
+      defense: "bg-secondary text-secondary-foreground border-transparent",
+      goal: "bg-muted text-muted-foreground border-transparent",
     },
-    defaultVariants: {
-      zone: "midfield",
-    },
-  }
-)
+  },
+  defaultVariants: {
+    zone: "midfield",
+  },
+})
 
 type PositionZone = "forward" | "midfield" | "defense" | "goal"
 
 interface PositionPillProps
-  extends React.HTMLAttributes<HTMLSpanElement>,
+  extends Omit<React.ComponentProps<typeof Badge>, "children">,
     VariantProps<typeof positionPillVariants> {
   position: string
 }
@@ -49,12 +47,14 @@ function PositionPill({ position, zone, className, ...props }: PositionPillProps
   const resolvedZone = zone ?? getZoneFromPosition(position)
 
   return (
-    <span
+    <Badge
+      variant="secondary"
+      size="sm"
       className={cn(positionPillVariants({ zone: resolvedZone }), className)}
       {...props}
     >
       {position}
-    </span>
+    </Badge>
   )
 }
 

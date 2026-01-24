@@ -1,13 +1,13 @@
 "use client"
 
 import * as React from "react"
-import { Goal, HandHelping, Check, Pencil, Plus } from "lucide-react"
+import { Check, Goal, HandHelping, Pencil, Plus } from "@/components/atoms/icons"
 
 import { AvatarImage } from "@/components/atoms/avatar-image"
 import { Button } from "@/components/atoms/button"
+import { Badge } from "@/components/atoms/badge"
+import { Icon } from "@/components/atoms/icon"
 import { Typography } from "@/components/atoms/typography"
-import { PositionPill } from "@/components/molecules/position-pill"
-import { StatDisplay } from "@/components/molecules/stat-display"
 import { cn } from "@/lib/utils"
 
 interface PlayerStatRowProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -48,19 +48,31 @@ function PlayerStatRow({
       {...props}
     >
       <div className="flex items-center gap-3 min-w-0 flex-1">
-        <AvatarImage src={avatarSrc} name={playerName} size="sm" />
+        <AvatarImage src={avatarSrc ?? undefined} name={playerName} size="sm" />
         <div className="flex flex-col min-w-0 flex-1">
           <Typography variant="body" className="font-medium truncate">
             {playerName}
           </Typography>
           {hasSubmitted ? (
             <div className="flex items-center gap-3 mt-1">
-              <StatDisplay icon={Goal} value={goals} size="sm" />
-              <StatDisplay icon={HandHelping} value={assists} size="sm" />
+              <div className="flex items-center gap-1.5">
+                <Icon icon={Goal} size="xs" className="text-primary" />
+                <Typography variant="micro" className="font-semibold tabular-nums">
+                  {goals}
+                </Typography>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Icon icon={HandHelping} size="xs" className="text-primary" />
+                <Typography variant="micro" className="font-semibold tabular-nums">
+                  {assists}
+                </Typography>
+              </div>
               {positions.length > 0 && (
                 <div className="hidden sm:flex items-center gap-1 flex-wrap">
                   {positions.slice(0, 2).map((pos) => (
-                    <PositionPill key={pos} position={pos} />
+                    <Badge key={pos} variant="outline" size="sm">
+                      {pos}
+                    </Badge>
                   ))}
                   {positions.length > 2 && (
                     <Typography variant="micro" className="text-muted-foreground">
@@ -89,7 +101,7 @@ function PlayerStatRow({
                 disabled={isApproved}
                 aria-label={isApproved ? "Approved" : "Approve stats"}
               >
-                <Check className="h-4 w-4" />
+                <Icon icon={Check} size="sm" />
                 <span className="sr-only sm:not-sr-only sm:ml-1">
                   {isApproved ? "Approved" : "Approve"}
                 </span>
@@ -102,7 +114,7 @@ function PlayerStatRow({
                 onClick={onEdit}
                 aria-label="Edit stats"
               >
-                <Pencil className="h-4 w-4" />
+                <Icon icon={Pencil} size="sm" />
               </Button>
             )}
           </>
@@ -114,7 +126,7 @@ function PlayerStatRow({
               onClick={onAddStats}
               aria-label="Add stats for player"
             >
-              <Plus className="h-4 w-4" />
+              <Icon icon={Plus} size="sm" />
               <span className="sr-only sm:not-sr-only sm:ml-1">Add Stats</span>
             </Button>
           )

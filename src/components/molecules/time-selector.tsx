@@ -1,10 +1,13 @@
+"use client"
+
 import * as React from "react"
 
-import { Typography } from "@/components/atoms/typography"
 import { cn } from "@/lib/utils"
+import { Select, type SelectOption } from "@/components/atoms/select"
+import { Typography } from "@/components/atoms/typography"
 
-const buildTimeOptions = (intervalMinutes: number) => {
-  const options: { value: string; label: string }[] = []
+const buildTimeOptions = (intervalMinutes: number): SelectOption[] => {
+  const options: SelectOption[] = []
   for (let minutes = 0; minutes < 24 * 60; minutes += intervalMinutes) {
     const hours = Math.floor(minutes / 60)
     const mins = minutes % 60
@@ -20,10 +23,17 @@ const buildTimeOptions = (intervalMinutes: number) => {
 const timeOptions = buildTimeOptions(15)
 
 interface TimeSelectorProps {
+  /** Optional label for the time selector */
   label?: string
+  /** Controlled value (24h format: "HH:MM") */
   value?: string
+  /** Default value for uncontrolled mode */
   defaultValue?: string
+  /** Callback when time changes */
   onChange?: (value: string) => void
+  /** Whether the selector is disabled */
+  disabled?: boolean
+  /** Additional class names */
   className?: string
 }
 
@@ -32,11 +42,11 @@ export function TimeSelector({
   value,
   defaultValue,
   onChange,
+  disabled,
   className,
 }: TimeSelectorProps) {
   const inputId = React.useId()
-  const selectValue =
-    value ?? defaultValue ?? timeOptions[0]?.value ?? "00:00"
+  const selectValue = value ?? defaultValue ?? timeOptions[0]?.value ?? "00:00"
 
   return (
     <div className={cn("space-y-2", className)}>
@@ -45,28 +55,16 @@ export function TimeSelector({
           {label}
         </Typography>
       )}
-      <div className="relative">
-        <select
-          id={inputId}
-          value={selectValue}
-          onChange={(event) => onChange?.(event.target.value)}
-          className={cn(
-            "h-11 w-full appearance-none rounded-xl border border-input bg-transparent px-3 pr-10 text-sm text-foreground",
-            "placeholder:text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2",
-            "focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-            "disabled:cursor-not-allowed disabled:opacity-50"
-          )}
-        >
-          {timeOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">
-          ▾
-        </span>
-      </div>
+      <Select
+        id={inputId}
+        options={timeOptions}
+        value={selectValue}
+        onChange={onChange}
+        disabled={disabled}
+        placeholder="Select time"
+        aria-label={label ? undefined : "Select time"}
+        aria-labelledby={label ? inputId : undefined}
+      />
     </div>
   )
 }

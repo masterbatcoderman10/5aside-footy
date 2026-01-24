@@ -1,9 +1,7 @@
-import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { CalendarDays, ChartNoAxesColumn, User } from "lucide-react"
 
-import { cn } from "@/lib/utils"
-import { Icon } from "@/components/atoms/icon"
+import { NavItem } from "@/components/molecules/nav-item"
 import { type NavigationItem } from "@/types/navigation"
 
 type TabKey = "matches" | "progress" | "profile"
@@ -45,7 +43,7 @@ export function BottomTabBar({ items = defaultTabs, activeKey }: BottomTabBarPro
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-4 bottom-3 z-40 flex items-center justify-between rounded-2xl border border-teal-100/60 bg-background/80 px-4 py-2 shadow-lg backdrop-blur-xl"
+      className="fixed inset-x-4 bottom-3 z-40 flex items-center justify-between rounded-2xl border border-border bg-background/80 px-4 py-2 shadow-lg backdrop-blur-xl"
       style={{
         paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 8px)",
       }}
@@ -54,25 +52,14 @@ export function BottomTabBar({ items = defaultTabs, activeKey }: BottomTabBarPro
         const isActive = item.key === resolvedActiveKey
 
         return (
-          <Link
+          <NavItem
             key={item.key}
+            icon={item.icon}
+            label={item.label}
             href={item.href}
-            aria-label={item.label}
-            className={cn(
-              "relative flex h-12 w-16 items-center justify-center rounded-xl transition-colors",
-              isActive ? "text-teal-500" : "text-teal-700/80 hover:text-teal-500",
-            )}
-          >
-            <span className="sr-only">{item.label}</span>
-            <Icon icon={item.icon} size="lg" />
-            <span
-              aria-hidden
-              className={cn(
-                "absolute -bottom-1 h-1 w-6 rounded-full transition-opacity",
-                isActive ? "bg-teal-500 opacity-100" : "bg-teal-100 opacity-0",
-              )}
-            />
-          </Link>
+            isActive={isActive}
+            variant="tab"
+          />
         )
       })}
     </nav>

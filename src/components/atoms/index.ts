@@ -9,11 +9,23 @@
 export { AvatarImage } from "./avatar-image"
 export { Badge, badgeVariants } from "./badge"
 export { Button, buttonVariants } from "./button"
-export { Counter } from "./counter"
+export {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "./card"
 export { Icon } from "./icon"
 export { Input } from "./input"
 export { Pill } from "./pill"
-export { Skeleton, skeletonVariants } from "./skeleton"
+export { ProgressBar } from "./progress-bar"
+export { Select } from "./select"
+export { Separator } from "./separator"
+export { Skeleton } from "./skeleton"
 export { Slider } from "./slider"
 export { Spinner, spinnerVariants } from "./spinner"
+export { Switch } from "./switch"
+export { Textarea } from "./textarea"
 export { Typography, typographyVariants } from "./typography"

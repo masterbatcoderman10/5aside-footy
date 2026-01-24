@@ -60,13 +60,14 @@
   --popover-foreground: #134e4a;
   --primary: #14b8a6;
   --primary-foreground: #f0fdfa;
-  --secondary: #99f6e4;
+  --secondary: #ccfbf1;
   --secondary-foreground: #0f766e;
-  --muted: #ccfbf1;
+  --muted: #99f6e4;
   --muted-foreground: #0f766e;
   --accent: #2dd4bf;
   --accent-foreground: #134e4a;
   --destructive: #be123c;
+  --warning: #d97706;
   --border: #99f6e4;
   --input: #99f6e4;
   --ring: #14b8a6;

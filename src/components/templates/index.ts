@@ -6,7 +6,9 @@
  * Use named exports to avoid circular dependencies.
  */
 
+export { ActionWidgetTemplate, type ActionWidgetTemplateProps } from "./action-widget-template"
 export { AuthLayout } from "./auth-layout"
 export { DashboardLayout } from "./dashboard-layout"
 export { ModalLayout } from "./modal-layout"
+export { DesktopOnly, MobileOnly } from "./responsive-only"
 export { WizardLayout } from "./wizard-layout"

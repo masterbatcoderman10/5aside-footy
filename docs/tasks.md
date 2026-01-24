@@ -174,7 +174,21 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 - [x] Edit nickname functionality
 - [x] Edit preferred footing
 - [x] Change profile picture
+- [x] Edit profile modal organism (AvatarPicker + jersey number + preferred foot select)
 - [ ] Settings page (logout, app info)
+
+---
+
+## Phase 3.5: Atomic Design Compliance
+**Dependency:** Phases 1-3
+**Reference:** `docs/atomic-design-system.md`
+
+- [ ] **3.5.1 - Audit component tree and map all non-atomic paths to target layers** (Independent)
+- [ ] **3.5.2 - Migrate feedback components into atoms/molecules/organisms and update imports** (Dependent on 3.5.1 - Audit component tree and map all non-atomic paths to target layers)
+- [ ] **3.5.3 - Refactor onboarding step components into organisms and align onboarding page composition** (Dependent on 3.5.1 - Audit component tree and map all non-atomic paths to target layers)
+- [ ] **3.5.4 - Refactor profile-related components into organisms and reduce page-level custom markup** (Dependent on 3.5.1 - Audit component tree and map all non-atomic paths to target layers)
+- [ ] **3.5.5 - Extract shared card/row UI patterns into molecules for reuse across profile/settings** (Dependent on 3.5.4 - Refactor profile-related components into organisms and reduce page-level custom markup)
+- [ ] **3.5.6 - Add atomic design compliance checks to PR checklist or lint rule** (Independent)
 
 ---
 
@@ -225,7 +239,7 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 **Dependency:** 5.1
 
 - [ ] **Screen 1: The Event**
-  - [ ] Calendar widget (teal themed, current week expanded)
+  - [x] Calendar widget (teal themed, current week expanded)
   - [ ] Time selector (15min increments)
   - [ ] Venue pills (from active venues)
   - [ ] Auto-select today + nearest hour
@@ -248,7 +262,7 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 
 ### 5.3 Match List View
 - [ ] Matches list grouped by season
-- [ ] Match card component (date, venue, score, attendance count)
+- [x] Match card component (date, venue, score, attendance count)
 - [ ] Filter by season dropdown
 - [ ] Empty state illustration ("No matches yet")
 - [ ] Admin: "Record Match" entry via Dynamic Notch
@@ -310,13 +324,13 @@ This document outlines the complete development roadmap for the 5Aside Footy app
   - [ ] Approval status pill (0/2, 1/2)
   - [ ] "You approved" indicator if applicable
   - [ ] Empty state: "All caught up!" illustration
-- [ ] **Match Stats Summary**
-  - [ ] Missing stats banner (if players haven't submitted)
-  - [ ] Player rows with stats (submitted)
-  - [ ] Player rows with "No stats" state + Add button (not submitted)
-  - [ ] Goal validation warning (if total > score)
-  - [ ] Per-row Approve/Edit actions
-  - [ ] "Approve All" bulk action
+- [x] **Match Stats Summary**
+  - [x] Missing stats banner (if players haven't submitted)
+  - [x] Player rows with stats (submitted)
+  - [x] Player rows with "No stats" state + Add button (not submitted)
+  - [x] Goal validation warning (if total > score)
+  - [x] Per-row Approve/Edit actions
+  - [x] "Approve All" bulk action
 - [ ] **Edit Stats Modal**
   - [ ] Goals/Assists counters
   - [ ] Position multi-select
@@ -369,24 +383,24 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 ### 9.2 MOTM Voting View
 **Dependency:** 9.1
 
-- [ ] Pitch view with players positioned by reported positions
-- [ ] Dynamic spacing for overlapping positions
-- [ ] Player avatars with goal badges ("2G")
-- [ ] Tap to select (scale 1.2x + teal glow)
-- [ ] Self-vote prevention
+  - [x] Pitch view with players positioned by reported positions
+  - [x] Dynamic spacing for overlapping positions
+  - [x] Player avatars with goal badges ("2G")
+  - [x] Tap to select (scale 1.2x + teal glow)
+  - [x] Self-vote prevention
 - [ ] Confirm vote button
 - [ ] Success feedback (pulse + checkmark)
 
 ### 9.3 GOTM Voting View
 **Dependency:** 9.1
 
-- [ ] Swipeable card stack (only "Best Goal" entries)
-- [ ] Card: Large avatar + Player name + Goal description (quote style)
-- [ ] Teal gradient background
-- [ ] Swipe left = Skip (fly off with rotation)
-- [ ] Swipe right = Vote (fly off with glow trail)
-- [ ] Vote button alternative
-- [ ] Empty state if no goals ("Nil-nil thriller!" illustration)
+  - [x] Swipeable card stack (only "Best Goal" entries)
+  - [x] Card: Large avatar + Player name + Goal description (quote style)
+  - [x] Teal gradient background
+  - [x] Swipe left = Skip (fly off with rotation)
+  - [ ] Swipe right = Vote (fly off with glow trail)
+  - [x] Vote button alternative
+  - [x] Empty state if no goals ("Nil-nil thriller!" illustration)
 
 ### 9.4 Vote Results Display
 - [ ] Winner announcement card
@@ -667,6 +681,9 @@ Phase 1 (UI Components)
 Phase 2 (Layout & Navigation)
     |
     +---> Phase 3 (Auth & Onboarding)
+    |         |
+    |         v
+    +---> Phase 3.5 (Atomic Design Compliance)
     |         |
     |         v
     +---> Phase 4 (Admin Foundation)
