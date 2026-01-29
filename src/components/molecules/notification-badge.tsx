@@ -30,7 +30,7 @@ export function NotificationBadge({
       <Icon icon={Bell} size={iconSizes[size]} aria-label="Notifications" />
       {shouldShowCount && (
         <Badge
-          variant="error"
+          variant="destructive"
           className="absolute -right-2 -top-2 min-w-[1.25rem] justify-center rounded-full px-1 text-[0.65rem]"
         >
           {displayCount}

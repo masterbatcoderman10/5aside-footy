@@ -1,4 +1,5 @@
 import * as React from "react"
+import { Crosshair } from "lucide-react"
 
 import {
   AvatarImage,
@@ -29,21 +30,8 @@ import {
   typographySamples,
 } from "@/lib/showcase-data"
 
-const ShowcaseIcon: React.ComponentProps<typeof Icon>["icon"] = (props) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    {...props}
-  >
-    <path d="M12 2v20" />
-    <path d="M2 12h20" />
-    <circle cx="12" cy="12" r="4" />
-  </svg>
-)
+// Use a real Lucide icon for showcase
+const ShowcaseIcon = Crosshair
 
 function Section({
   title,
@@ -95,9 +83,8 @@ export default function AtomsShowcasePage() {
         <Section title="Badge">
           <div className="flex flex-wrap gap-2">
             <Badge>Default</Badge>
-            <Badge variant="success">Success</Badge>
-            <Badge variant="warning">Warning</Badge>
-            <Badge variant="error">Error</Badge>
+            <Badge variant="secondary">Secondary</Badge>
+            <Badge variant="destructive">Destructive</Badge>
             <Badge variant="outline">Outline</Badge>
           </div>
         </Section>

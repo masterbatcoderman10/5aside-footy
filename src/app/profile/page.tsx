@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import Link from "next/link"
-import { Pencil, Settings } from "lucide-react"
+import { ChartNoAxesColumn, Pencil, Settings } from "lucide-react"
 
 import { DashboardLayout } from "@/components/templates/dashboard-layout"
 import { AvatarImage } from "@/components/atoms/avatar-image"
@@ -51,7 +51,7 @@ export default function ProfilePage() {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-4">
                 <AvatarImage
-                  src={profile.profilePicture}
+                  src={profile.profilePicture ?? undefined}
                   name={profile.name}
                   size="lg"
                   className="h-16 w-16"
@@ -83,7 +83,7 @@ export default function ProfilePage() {
                     Settings
                   </Button>
                 </Link>
-                <Badge variant="success">
+                <Badge variant="default">
                   {user?.role ?? "player"}
                 </Badge>
               </div>

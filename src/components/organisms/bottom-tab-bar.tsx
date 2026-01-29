@@ -29,8 +29,8 @@ const defaultTabs: TabItem[] = [
 ]
 
 export type BottomTabBarProps = {
-  items?: TabItem[]
-  activeKey?: TabItem["key"]
+  items?: NavigationItem[]
+  activeKey?: string
 }
 
 export function BottomTabBar({ items = defaultTabs, activeKey }: BottomTabBarProps) {

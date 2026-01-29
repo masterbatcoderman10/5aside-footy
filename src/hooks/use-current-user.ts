@@ -2,8 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query"
 import { supabaseClient } from "@/lib/supabase/client"
-
-export type UserRole = "super_admin" | "admin" | "player"
+import type { UserRole } from "@/types/roles"
 
 export interface CurrentUser {
   id: string

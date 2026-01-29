@@ -17,7 +17,7 @@ export default function SignInPage() {
 
         <a
           href="/api/auth/oauth/google"
-          className={cn(buttonVariants({ variant: "primary" }), "w-full")}
+          className={cn(buttonVariants({ variant: "default" }), "w-full")}
         >
           <Icon icon={LogIn} size="md" />
           Continue with Google

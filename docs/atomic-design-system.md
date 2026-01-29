@@ -230,12 +230,112 @@ Page-level layouts that position organisms.
 
 ---
 
+### 4.5 Phase 2 Components (Planned Additions)
+
+Phase 2 introduces new components beyond the current catalog above. These are planned items and are not yet counted in the 4.1-4.4 totals.
+
+#### New Atoms (2)
+
+| Atom | Wraps | Purpose | Status |
+|------|-------|---------|--------|
+| **Table** | `ui/table` | Table primitives (Table, Header, Body, Row, Cell) for admin data views | Planned |
+| **Tabs** | `ui/tabs` | Tab primitives for leaderboard and season filters | Planned |
+
+#### New Molecules (9)
+
+| Molecule | Composes | Purpose | Status |
+|----------|----------|---------|--------|
+| **StreakBadge** | Icon, Typography | Shows active streak count (e.g., "fire 5") | Planned |
+| **RankBadge** | Badge, Icon | Rank position with delta indicator (up/down/no change) | Planned |
+| **NotificationItem** | AvatarImage, Typography, Icon, Badge | Single notification row with icon + metadata | Planned |
+| **ContestationBadge** | Badge, Icon | "Disputed" indicator for contested stats | Planned |
+| **SeasonPicker** | Select, Typography | Season filter dropdown | Planned |
+| **FilterTabs** | Tabs, Typography | "All Time" / "This Season" switch | Planned |
+| **MatchListItem** | Card, Typography, Badge, Icon | Compact match row for lists | Planned |
+| **PlayerListItem** | AvatarImage, Typography, Badge, Icon | Roster/player list row | Planned |
+| **ExportButton** | Button, Icon, Spinner | CSV export trigger with loading state | Planned |
+
+#### New Organisms (19)
+
+##### Leaderboards & Progress
+
+| Organism | Composes | Purpose | SRS Reference | Status |
+|----------|----------|---------|---------------|--------|
+| **LeaderboardTable** | Table, AvatarImage, RankBadge, StreakBadge, Typography | Ranked player list (goals/assists/MOTM) | FR-LEADER-01-04 | Planned |
+| **StreakRecordsCard** | Card, StreakBadge, AvatarImage, Typography | All-time streak records display | FR-LEADER-08 | Planned |
+| **ActiveStreaksCard** | Card, StreakBadge, Typography | Current active streaks | FR-LEADER-05-07 | Planned |
+| **PositionFrequencyChart** | Card, Typography, ProgressBar | Position distribution visualization | FR-PROG-06 | Planned |
+| **StatTrendChart** | Card, Typography | Goals/assists/ratings trend chart | FR-PROG-02-05 | Planned |
+
+##### Match & Voting
+
+| Organism | Composes | Purpose | SRS Reference | Status |
+|----------|----------|---------|---------------|--------|
+| **MatchHistoryTable** | Table, MatchListItem, Badge | Desktop table of past matches | NFR-USE-03 | Planned |
+| **MatchDetailView** | Card, Typography, Badge, PlayerStatRow, VotingResultsDisplay | Full match detail with results | FR-LINK-03-04 | Planned |
+| **VotingResultsDisplay** | Card, AvatarImage, Typography, Badge | MOTM/GOTM winners display | FR-VOTE-07 | Planned |
+| **SharedMatchView** | MatchDetailView, Card, Button | Shareable link landing with pending actions | FR-LINK-01-05 | Planned |
+
+##### Notifications
+
+| Organism | Composes | Purpose | SRS Reference | Status |
+|----------|----------|---------|---------------|--------|
+| **NotificationPanel** | Card, NotificationItem, Button | Slide-out/dropdown notification list | FR-NOTIF-01-09 | Planned |
+| **NotificationList** | ScrollArea, NotificationItem | Scrollable notification history | FR-NOTIF-09 | Planned |
+
+##### Season & Admin Management
+
+| Organism | Composes | Purpose | SRS Reference | Status |
+|----------|----------|---------|---------------|--------|
+| **SeasonSummaryCard** | Card, AvatarImage, Typography, Badge | End-of-season awards display | FR-SEASON-05-06 | Planned |
+| **SeasonManagementPanel** | Card, Button, Typography | Start/end season controls (Super Admin) | FR-SEASON-01-04 | Planned |
+| **RosterManagementList** | Card, PlayerListItem, Button | Admin roster CRUD | FR-ROSTER-01-06 | Planned |
+| **VenueManagementList** | Card, Typography, Button, Input | Super Admin venue CRUD | FR-VENUE-01-04 | Planned |
+| **AdminPromotionDialog** | Dialog, AvatarImage, Typography, Button | Promote/demote admin confirmation | FR-ADMIN-01-02 | Planned |
+
+##### Contestations
+
+| Organism | Composes | Purpose | SRS Reference | Status |
+|----------|----------|---------|---------------|--------|
+| **ContestationForm** | Card, Input, Textarea, Button | Submit stat contestation | FR-CONTEST-01 | Planned |
+| **ContestationReviewCard** | Card, PlayerStatRow, Button, Typography | Admin view of single contestation | FR-CONTEST-03-04 | Planned |
+| **ContestationList** | Card, ContestationReviewCard | Admin queue of pending contestations | FR-CONTEST-02 | Planned |
+
+**Charting Note**: Charts should use a single charting approach (SVG or canvas) with design tokens only (no hardcoded colors).
+
+#### New Templates (1)
+
+| Template | Contains | Purpose | Status |
+|----------|----------|---------|--------|
+| **MatchDetailTemplate** | MatchDetailView, VotingResultsDisplay | Full match page layout | Planned |
+
+---
+
+### 4.6 Charting Guidelines (Phase 2)
+
+Phase 2 charts use **SVG-first** implementations (no external charting library). This keeps bundle size small and ensures strict token usage.
+
+**Rules:**
+- **SVG only** for line and bar charts (no canvas in Phase 2).
+- **Tokens only** for colors: `text-foreground` for labels, `text-muted-foreground` for secondary labels, `border-border` for axes/grid, `bg-primary/20` or `stroke-primary` for data.
+- **No gradients** unless explicitly specified in design specs.
+- **Accessibility**: include `aria-label` and visible data markers for key points.
+- **Responsive**: charts scale to container width; use `viewBox` for SVG.
+
+**Recommended Base Classes:**
+- Axes/grid: `text-border/60`
+- Primary line: `stroke-primary`
+- Secondary line: `stroke-accent`
+- Area fill: `fill-primary/15`
+
+---
+
 ## 5. shadcn/ui Integration
 
 ### 5.1 Installation Command
 
 ```bash
-npx shadcn@latest add button input textarea label badge card avatar dialog select switch slider progress skeleton calendar sonner scroll-area separator
+npx shadcn@latest add button input textarea label badge card avatar dialog select switch slider progress skeleton calendar sonner scroll-area separator table tabs
 ```
 
 ### 5.2 Wrapper Pattern
@@ -325,7 +425,7 @@ When creating a new component:
 
 1. **Install shadcn components**
    ```bash
-   npx shadcn@latest add button input textarea label badge card avatar dialog select switch slider progress skeleton calendar sonner scroll-area separator
+   npx shadcn@latest add button input textarea label badge card avatar dialog select switch slider progress skeleton calendar sonner scroll-area separator table tabs
    ```
 
 2. **Create Card atom** - Extract from 12+ repeated patterns

@@ -175,20 +175,7 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 - [x] Edit preferred footing
 - [x] Change profile picture
 - [x] Edit profile modal organism (AvatarPicker + jersey number + preferred foot select)
-- [ ] Settings page (logout, app info)
-
----
-
-## Phase 3.5: Atomic Design Compliance
-**Dependency:** Phases 1-3
-**Reference:** `docs/atomic-design-system.md`
-
-- [ ] **3.5.1 - Audit component tree and map all non-atomic paths to target layers** (Independent)
-- [ ] **3.5.2 - Migrate feedback components into atoms/molecules/organisms and update imports** (Dependent on 3.5.1 - Audit component tree and map all non-atomic paths to target layers)
-- [ ] **3.5.3 - Refactor onboarding step components into organisms and align onboarding page composition** (Dependent on 3.5.1 - Audit component tree and map all non-atomic paths to target layers)
-- [ ] **3.5.4 - Refactor profile-related components into organisms and reduce page-level custom markup** (Dependent on 3.5.1 - Audit component tree and map all non-atomic paths to target layers)
-- [ ] **3.5.5 - Extract shared card/row UI patterns into molecules for reuse across profile/settings** (Dependent on 3.5.4 - Refactor profile-related components into organisms and reduce page-level custom markup)
-- [ ] **3.5.6 - Add atomic design compliance checks to PR checklist or lint rule** (Independent)
+- [x] Settings page (logout, app info)
 
 ---
 

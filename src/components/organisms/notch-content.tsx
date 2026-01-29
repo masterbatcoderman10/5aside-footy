@@ -5,7 +5,7 @@ import { Badge } from "@/components/atoms/badge"
 import { Button } from "@/components/atoms/button"
 import { Typography } from "@/components/atoms/typography"
 
-type NotchContentProps = {
+export type NotchContentProps = {
   title: string
   subtitle?: string
   detail?: string

@@ -7,6 +7,7 @@
  */
 
 export { ActionWidgetTemplate, type ActionWidgetTemplateProps } from "./action-widget-template"
+export { AdminGuard, SuperAdminGuard } from "./role-guards"
 export { AuthLayout } from "./auth-layout"
 export { DashboardLayout } from "./dashboard-layout"
 export { ModalLayout } from "./modal-layout"

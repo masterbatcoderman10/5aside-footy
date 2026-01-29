@@ -140,7 +140,7 @@ export default function SettingsPage() {
               Cancel
             </Button>
             <Button
-              variant="primary"
+              variant="default"
               onClick={handleLogout}
               isLoading={isLoggingOut}
             >

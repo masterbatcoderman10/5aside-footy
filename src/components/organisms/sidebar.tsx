@@ -31,9 +31,9 @@ const defaultItems: SidebarNavItem[] = [
 ]
 
 export type SidebarProps = {
-  items?: SidebarNavItem[]
-  activeKey?: SidebarNavItem["key"]
-  adminItems?: SidebarNavItem[]
+  items?: NavigationItem[]
+  activeKey?: string
+  adminItems?: NavigationItem[]
   showAdminSection?: boolean
   adminLabel?: string
   className?: string

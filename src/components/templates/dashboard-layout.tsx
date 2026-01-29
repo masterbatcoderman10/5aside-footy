@@ -2,11 +2,14 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { Sidebar, type NavItem } from "@/components/organisms/sidebar"
+import { Sidebar } from "@/components/organisms/sidebar"
+import type { NavigationItem } from "@/types/navigation"
 import { BottomTabBar } from "@/components/organisms/bottom-tab-bar"
 import { DynamicNotch } from "@/components/organisms/dynamic-notch"
 import { DesktopOnly, MobileOnly } from "@/components/templates/responsive-only"
 import { ActionWidgetTemplate, type ActionWidgetTemplateProps } from "@/components/templates/action-widget-template"
+import { getAdminNavItems } from "@/lib/navigation"
+import { useCurrentUser } from "@/hooks/use-current-user"
 
 interface DashboardLayoutProps {
   children: React.ReactNode
@@ -17,10 +20,10 @@ interface DashboardLayoutProps {
   isNotchExpanded?: boolean
   onNotchToggle?: () => void
   // Nav props (optional overrides)
-  navItems?: NavItem[]
-  activeNavKey?: NavItem["key"]
+  navItems?: NavigationItem[]
+  activeNavKey?: string
   showAdminSection?: boolean
-  adminItems?: NavItem[]
+  adminItems?: NavigationItem[]
   actionWidgetProps?: ActionWidgetTemplateProps
 }
 
@@ -37,6 +40,10 @@ export function DashboardLayout({
   adminItems,
   actionWidgetProps,
 }: DashboardLayoutProps) {
+  const { user } = useCurrentUser()
+  const resolvedAdminItems = adminItems ?? getAdminNavItems(user?.role)
+  const resolvedShowAdminSection = showAdminSection ?? resolvedAdminItems.length > 0
+
   return (
     <div className={cn("min-h-screen bg-background", className)}>
       {/* Desktop Sidebar */}
@@ -45,8 +52,8 @@ export function DashboardLayout({
           className="fixed left-0 top-0 z-30"
           items={navItems}
           activeKey={activeNavKey}
-          showAdminSection={showAdminSection}
-          adminItems={adminItems}
+          showAdminSection={resolvedShowAdminSection}
+          adminItems={resolvedAdminItems}
         />
       </DesktopOnly>
 

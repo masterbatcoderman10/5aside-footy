@@ -21,7 +21,7 @@ export function UserBadge({
 }: UserBadgeProps) {
   return (
     <div className={cn("flex items-center gap-3", className)}>
-      <AvatarImage src={src} name={name} size={size} />
+      <AvatarImage src={src ?? undefined} name={name} size={size} />
       <div className="flex flex-col">
         <div className="flex items-center gap-2">
           <Typography variant={size === "sm" ? "micro" : "body"} className="font-medium">

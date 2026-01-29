@@ -100,6 +100,7 @@
   2. Fix all lint errors in the files you modified.
   3. If lint errors appear in unrelated files (not touched in this task), ignore them and proceed.
 - The codebase must always pass linting for the files you are actively working on.
+- Components must adhere to atomic design principles mentioned in @docs/atomic-design-system.md
 
 ### 4.2 Testing with Playwright MCP
 - For every new feature or UI change:

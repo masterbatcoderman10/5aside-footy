@@ -171,7 +171,7 @@ export function EditProfileModal({
           setIsSubmitting(false)
           return
         }
-        avatarUrl = result.url
+        avatarUrl = result.url ?? null
       }
 
       const updates: Record<string, unknown> = {}

@@ -1,5 +1,6 @@
 export {
   Activity,
+  AlertCircle,
   AlertTriangle,
   Calendar,
   Check,
@@ -10,11 +11,15 @@ export {
   HandHelping,
   Home,
   Loader2,
+  MapPin,
   Pencil,
   Plus,
+  Search,
   Settings,
+  Shield,
   Trophy,
   User,
+  UserPlus,
   Users,
   X
 } from "lucide-react"

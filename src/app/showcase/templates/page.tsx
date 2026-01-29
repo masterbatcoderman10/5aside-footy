@@ -73,7 +73,7 @@ export default function TemplatesShowcasePage() {
               subtitle="Sunday, 8:00 PM"
               detail="Powerleague - 5-a-side"
               badgeLabel="Pending"
-              badgeVariant="warning"
+              badgeVariant="secondary"
               actionLabel="View Details"
               onAction={() => console.log("View details clicked")}
             />

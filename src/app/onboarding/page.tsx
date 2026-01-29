@@ -243,7 +243,7 @@ export default function OnboardingPage() {
           setIsSubmitting(false)
           return
         }
-        avatarUrl = result.url
+        avatarUrl = result.url ?? null
       }
 
       // Validate jersey number if provided
@@ -411,9 +411,12 @@ export default function OnboardingPage() {
       }))
     }
 
+    // We've verified user.playerId is truthy at line 400, capture it for closure
+    const playerId = user.playerId
+
     if (user.playerName) {
       applyPlayer({
-        id: user.playerId,
+        id: playerId,
         name: user.playerName,
         nickname: user.playerNickname,
         profilePicture: user.playerAvatarUrl,
@@ -421,12 +424,14 @@ export default function OnboardingPage() {
       return
     }
 
-    supabase
-      .from("players")
-      .select("id, name, nickname, profile_picture")
-      .eq("id", user.playerId)
-      .single()
-      .then(({ data, error }) => {
+    const fetchPlayer = async () => {
+      try {
+        const { data, error } = await supabase
+          .from("players")
+          .select("id, name, nickname, profile_picture")
+          .eq("id", playerId)
+          .single()
+
         if (error || !data) {
           showToast({
             message: error?.message ?? "Unable to load your player profile",
@@ -440,13 +445,14 @@ export default function OnboardingPage() {
           nickname: data.nickname,
           profilePicture: data.profile_picture,
         })
-      })
-      .catch((error: unknown) => {
+      } catch (error: unknown) {
         showToast({
           message: error instanceof Error ? error.message : "Unable to load your player profile",
           variant: "error",
         })
-      })
+      }
+    }
+    fetchPlayer()
   }, [user, selectedPlayer, showToast])
 
   // Show completion screen

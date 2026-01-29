@@ -42,7 +42,7 @@ export function AvatarPicker({
       )}
       aria-label={`Change profile picture for ${name}`}
     >
-      <AvatarImage src={src} name={name} size={size} className="h-full w-full" />
+      <AvatarImage src={src ?? undefined} name={name} size={size} className="h-full w-full" />
       <div className="absolute inset-0 flex items-center justify-center bg-black/40 transition-opacity">
         <Icon icon={Camera} size={size === "sm" ? "sm" : size === "lg" ? "lg" : "md"} className="text-white" />
       </div>
