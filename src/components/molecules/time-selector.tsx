@@ -20,7 +20,14 @@ const buildTimeOptions = (intervalMinutes: number): SelectOption[] => {
   return options
 }
 
-const timeOptions = buildTimeOptions(15)
+function timeToMinutes(value: string): number | null {
+  const [hoursPart, minutesPart] = value.split(":")
+  const hours = Number(hoursPart)
+  const minutes = Number(minutesPart)
+  if (Number.isNaN(hours) || Number.isNaN(minutes)) return null
+  if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) return null
+  return hours * 60 + minutes
+}
 
 interface TimeSelectorProps {
   /** Optional label for the time selector */
@@ -29,6 +36,14 @@ interface TimeSelectorProps {
   value?: string
   /** Default value for uncontrolled mode */
   defaultValue?: string
+  /** Minute interval between options */
+  intervalMinutes?: number
+  /** Optional minimum time (inclusive) in "HH:MM" format */
+  minTime?: string
+  /** Optional maximum time in "HH:MM" format */
+  maxTime?: string
+  /** Whether max time is inclusive */
+  maxTimeInclusive?: boolean
   /** Callback when time changes */
   onChange?: (value: string) => void
   /** Whether the selector is disabled */
@@ -41,12 +56,37 @@ export function TimeSelector({
   label = "Time",
   value,
   defaultValue,
+  intervalMinutes = 60,
+  minTime,
+  maxTime,
+  maxTimeInclusive = true,
   onChange,
   disabled,
   className,
 }: TimeSelectorProps) {
   const inputId = React.useId()
-  const selectValue = value ?? defaultValue ?? timeOptions[0]?.value ?? "00:00"
+  const timeOptions = React.useMemo(
+    () => {
+      const options = buildTimeOptions(intervalMinutes)
+      const minMinutes = minTime ? timeToMinutes(minTime) : null
+      const maxMinutes = maxTime ? timeToMinutes(maxTime) : null
+      return options.filter((option) => {
+        const optionMinutes = timeToMinutes(option.value)
+        if (optionMinutes === null) return false
+        if (minMinutes !== null && optionMinutes < minMinutes) return false
+        if (maxMinutes !== null) {
+          return maxTimeInclusive ? optionMinutes <= maxMinutes : optionMinutes < maxMinutes
+        }
+        return true
+      })
+    },
+    [intervalMinutes, minTime, maxTime, maxTimeInclusive]
+  )
+  const rawValue = value ?? defaultValue ?? timeOptions[0]?.value ?? "00:00"
+  const selectValue =
+    timeOptions.find((option) => option.value === rawValue)?.value ??
+    timeOptions[0]?.value ??
+    "00:00"
 
   return (
     <div className={cn("space-y-2", className)}>

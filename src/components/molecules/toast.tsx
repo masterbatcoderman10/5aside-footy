@@ -14,6 +14,7 @@ const toastVariants = cva(
         success: "bg-foreground text-background",
         error: "bg-destructive text-background",
         info: "bg-muted-foreground text-background",
+        warning: "bg-warning text-background",
       },
       state: {
         enter: "translate-y-0 opacity-100",
