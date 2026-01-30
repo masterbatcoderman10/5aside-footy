@@ -183,33 +183,33 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 
 ### 4.1 Role-Based Access Control
 - [x] Create `useCurrentUser` hook with role info
-- [ ] Create `AdminGuard` component for protected admin UI
-- [ ] Create `SuperAdminGuard` for super admin only features
-- [ ] Role checking utilities
+- [x] Create `AdminGuard` component for protected admin UI
+- [x] Create `SuperAdminGuard` for super admin only features
+- [x] Role checking utilities
 
 ### 4.2 Roster Management (Admin)
 **Dependency:** 4.1
 
-- [ ] Roster list view (all players with claimed/unclaimed status)
-- [ ] Add new player form (name only initially)
-- [ ] Edit player details modal
-- [ ] Archive player functionality (with confirmation)
-- [ ] Assign jersey number (unique validation)
+- [x] Roster list view (all players with claimed/unclaimed status)
+- [x] Add new player form (name only initially)
+- [x] Edit player details modal
+- [x] Archive player functionality (with confirmation)
+- [x] Assign jersey number (unique validation)
 
 ### 4.3 Venue Management (Super Admin)
 **Dependency:** 4.1
 
-- [ ] Venue list view
-- [ ] Add venue form (name, location)
-- [ ] Edit venue modal
-- [ ] Deactivate venue toggle
+- [x] Venue list view
+- [x] Add venue form (name, location)
+- [x] Edit venue modal
+- [x] Deactivate venue toggle
 
 ### 4.4 Admin Promotion (Super Admin)
 **Dependency:** 4.1
 
-- [ ] View current admins list
-- [ ] Promote player to admin (max 2 admins check)
-- [ ] Demote admin to player
+- [x] View current admins list
+- [x] Promote player to admin (max 2 admins check)
+- [x] Demote admin to player
 
 ---
 
