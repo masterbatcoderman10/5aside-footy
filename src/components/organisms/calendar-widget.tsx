@@ -39,7 +39,6 @@ export function CalendarWidget({
       classNames={{
         day_selected: "bg-primary text-primary-foreground",
         day_today: "bg-accent text-accent-foreground",
-        day: "hover:bg-muted hover:text-foreground",
         button_previous: "text-muted-foreground hover:text-foreground",
         button_next: "text-muted-foreground hover:text-foreground",
       }}
