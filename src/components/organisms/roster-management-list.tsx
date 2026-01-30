@@ -120,8 +120,7 @@ export function RosterManagementList({
                 isClaimed={Boolean(player.claimedUserId)}
                 isArchived={player.isArchived}
                 playerRole={player.claimedRole}
-                actions={
-                  <>
+                actions={<>
                     <Button
                       variant="ghost"
                       size="sm"

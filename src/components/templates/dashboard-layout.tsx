@@ -65,7 +65,7 @@ export function DashboardLayout({
           "pb-32 md:pb-8" // Bottom padding for mobile nav/notch
         )}
       >
-        <div className="container mx-auto p-4 md:p-8">
+        <div className="mx-auto w-full max-w-5xl p-4 md:p-6 lg:p-8">
           {actionWidgetProps && (
             <DesktopOnly className="mb-6">
               <ActionWidgetTemplate {...actionWidgetProps} />

@@ -36,12 +36,13 @@ function PlayerListItem({
   return (
     <div
       className={cn(
-        "flex flex-col gap-4 rounded-xl border border-border bg-card p-4 md:flex-row md:items-center md:justify-between",
+        "flex flex-col gap-3 rounded-lg border border-border/60 bg-muted/50 p-4 transition-colors duration-150 hover:bg-muted md:flex-row md:items-center md:gap-4",
         className
       )}
       {...props}
     >
-      <div className="flex min-w-0 items-center gap-3">
+      {/* Left: Avatar + Name */}
+      <div className="flex min-w-0 items-center gap-3 md:flex-1">
         <AvatarImage src={avatarSrc ?? undefined} name={playerName} size="sm" />
         <div className="min-w-0">
           <Typography
@@ -67,7 +68,8 @@ function PlayerListItem({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      {/* Middle: Status badges */}
+      <div className="flex flex-wrap items-center gap-2 md:justify-center">
         <Badge variant={isClaimed ? "default" : "outline"} size="sm">
           {isClaimed ? "Claimed" : "Unclaimed"}
         </Badge>
@@ -83,7 +85,12 @@ function PlayerListItem({
         )}
       </div>
 
-      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+      {/* Right: Actions - full width with top border on mobile, inline on desktop */}
+      {actions ? (
+        <div className="flex items-center justify-end gap-2 pt-3 border-t border-border/50 md:pt-0 md:border-t-0 md:shrink-0">
+          {actions}
+        </div>
+      ) : null}
     </div>
   )
 }

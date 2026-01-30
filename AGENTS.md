@@ -1,5 +1,6 @@
 ## 1. Context Management
 - At the start of every interaction, if the contents of the @docs folder are not already loaded into context, read and load all documents from the @docs folder into context.
+- **CRITICAL:** Always read `@docs/project-progress.md` at the beginning of every session to understand the current project status, recent updates, completed phases, and any blockers. This document is the single source of truth for project state and should inform all task planning and execution decisions.
 
 ## 2. Task Management Workflow
 

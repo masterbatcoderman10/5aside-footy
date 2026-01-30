@@ -37,57 +37,61 @@ export function AdminListItem({
   return (
     <div
       className={cn(
-        "flex items-center gap-3 rounded-lg border border-border bg-card p-4",
+        "flex flex-col gap-3 rounded-lg border border-border/60 bg-muted/50 p-4 transition-colors duration-150 hover:bg-muted md:flex-row md:items-center md:gap-4",
         className
       )}
     >
-      <AvatarImage
-        src={admin.avatarUrl || undefined}
-        name={displayName}
-        size="md"
-      />
+      {/* Left: Avatar + Name + Badge */}
+      <div className="flex items-center gap-3 min-w-0 md:flex-1">
+        <AvatarImage
+          src={admin.avatarUrl || undefined}
+          name={displayName}
+          size="md"
+        />
 
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2">
-          <Typography variant="body" className="font-medium text-foreground truncate">
-            {displayName}
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2 flex-wrap">
+            <Typography variant="body" className="font-medium text-foreground truncate">
+              {displayName}
+            </Typography>
+
+            {admin.role === "super_admin" ? (
+              <Badge variant="default" size="sm">
+                <div className="flex items-center gap-1">
+                  <Icon icon={Shield} size="xs" />
+                  Super
+                </div>
+              </Badge>
+            ) : (
+              <Badge variant="secondary" size="sm">
+                Admin
+              </Badge>
+            )}
+          </div>
+
+          <Typography variant="caption" className="text-muted-foreground truncate">
+            {admin.name}
+            {admin.isCurrentUser && (
+              <span className="ml-2 text-muted-foreground/70">(You)</span>
+            )}
           </Typography>
-
-          {admin.role === "super_admin" ? (
-            <Badge variant="default" size="sm">
-              <div className="flex items-center gap-1">
-                <Icon icon={Shield} size="xs" />
-                Super Admin
-              </div>
-            </Badge>
-          ) : (
-            <Badge variant="secondary" size="sm">
-              Admin
-            </Badge>
-          )}
         </div>
-
-        <Typography variant="caption" className="text-muted-foreground truncate">
-          {admin.name}
-        </Typography>
       </div>
 
+      {/* Right: Actions - with top border on mobile */}
       {showActions && onDemote && admin.role !== "super_admin" && !admin.isCurrentUser && (
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => onDemote(admin.id)}
-          disabled={isDemoting}
-        >
-          <Icon icon={ShieldAlert} size="sm" />
-          <span className="hidden sm:inline">Demote</span>
-        </Button>
-      )}
-
-      {admin.isCurrentUser && (
-        <Typography variant="caption" className="text-muted-foreground">
-          You
-        </Typography>
+        <div className="flex items-center justify-end gap-2 pt-3 border-t border-border/50 md:pt-0 md:border-t-0 md:shrink-0">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => onDemote(admin.id)}
+            disabled={isDemoting}
+            className="text-destructive hover:text-destructive"
+          >
+            <Icon icon={ShieldAlert} size="sm" />
+            <span>Demote</span>
+          </Button>
+        </div>
       )}
     </div>
   )

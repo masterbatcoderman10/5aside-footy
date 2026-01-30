@@ -24,9 +24,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: Browser extensions (e.g., Grammarly) inject attributes
+    // like data-gr-ext-installed on <html>/<body>, causing harmless hydration mismatches.
+    // This suppression is scoped to layout elements only and does not mask real SSR issues.
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        suppressHydrationWarning
       >
         <Providers>{children}</Providers>
       </body>

@@ -21,14 +21,18 @@ export default function AdminRolesPage() {
   return (
     <SuperAdminGuard>
       <DashboardLayout>
-        <div className="space-y-6 p-6">
-          <AdminPromotionDialog
-            currentUserId={user?.id || ""}
-            onSuccess={() => {
-              // Refresh user data after role change
-              window.location.reload()
-            }}
-          />
+        <div className="p-4 md:p-6">
+          <div className="rounded-xl border border-border bg-card">
+            <div className="p-6">
+              <AdminPromotionDialog
+                currentUserId={user?.id || ""}
+                onSuccess={() => {
+                  // Refresh user data after role change
+                  window.location.reload()
+                }}
+              />
+            </div>
+          </div>
         </div>
       </DashboardLayout>
     </SuperAdminGuard>
