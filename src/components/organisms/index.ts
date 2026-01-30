@@ -1,4 +1,5 @@
 export * from "./admin-promotion-dialog"
+export * from "./admin-notch-content"
 export * from "./bottom-tab-bar"
 export * from "./calendar-widget"
 export * from "./claim-profile-screen"

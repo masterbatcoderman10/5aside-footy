@@ -1,4 +1,4 @@
-import { CalendarDays, ChartNoAxesColumn, MapPin, Shield, User, Users } from "lucide-react"
+import { CalendarDays, ChartNoAxesColumn, MapPin, PlusCircle, Shield, User, Users } from "lucide-react"
 import type { NavigationItem } from "@/types/navigation"
 import type { UserRole } from "@/types/roles"
 
@@ -11,6 +11,7 @@ export const NAV_ITEMS: NavigationItem[] = [
 type AdminNavItem = NavigationItem & { roles: UserRole[] }
 
 const ADMIN_NAV_ITEMS: AdminNavItem[] = [
+  { key: "record-match", label: "Record Match", href: "/admin/matches/new", icon: PlusCircle, roles: ["admin", "super_admin"] },
   { key: "roster", label: "Roster", href: "/admin/roster", icon: Users, roles: ["admin", "super_admin"] },
   { key: "venues", label: "Venues", href: "/admin/venues", icon: MapPin, roles: ["super_admin"] },
   { key: "roles", label: "Admin Roles", href: "/admin/roles", icon: Shield, roles: ["super_admin"] },

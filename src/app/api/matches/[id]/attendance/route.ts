@@ -1,0 +1,241 @@
+import { NextRequest, NextResponse } from "next/server"
+import { createSupabaseRouteClient } from "@/lib/supabase/server"
+
+interface RecordAttendanceRequest {
+  player_ids: string[]
+}
+
+interface RouteParams {
+  params: Promise<{ id: string }>
+}
+
+export async function POST(request: NextRequest, { params }: RouteParams) {
+  try {
+    const { id: matchId } = await params
+    const { supabase, applyCookies } = createSupabaseRouteClient(request)
+
+    // Get current user
+    const {
+      data: { user: authUser },
+      error: authError,
+    } = await supabase.auth.getUser()
+
+    if (authError || !authUser) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+    }
+
+    // Check if user is admin or super_admin
+    const { data: currentUser, error: userError } = await supabase
+      .from("users")
+      .select("role")
+      .eq("id", authUser.id)
+      .single()
+
+    if (userError || !currentUser) {
+      return NextResponse.json({ error: "User not found" }, { status: 404 })
+    }
+
+    if (currentUser.role !== "admin" && currentUser.role !== "super_admin") {
+      return NextResponse.json(
+        { error: "Only admins can record attendance" },
+        { status: 403 }
+      )
+    }
+
+    // Check if match exists and is not deleted
+    const { data: match, error: matchError } = await supabase
+      .from("matches")
+      .select("id")
+      .eq("id", matchId)
+      .is("deleted_at", null)
+      .single()
+
+    if (matchError || !match) {
+      return NextResponse.json({ error: "Match not found" }, { status: 404 })
+    }
+
+    // Parse request body
+    const body: RecordAttendanceRequest = await request.json()
+    const { player_ids } = body
+
+    if (!player_ids || !Array.isArray(player_ids)) {
+      return NextResponse.json(
+        { error: "player_ids must be an array" },
+        { status: 400 }
+      )
+    }
+
+    // Remove duplicates
+    const uniquePlayerIds = [...new Set(player_ids)]
+
+    // Validate all player_ids exist and are not archived (even for empty array)
+    if (uniquePlayerIds.length > 0) {
+      const { data: validPlayers, error: playersError } = await supabase
+        .from("players")
+        .select("id")
+        .in("id", uniquePlayerIds)
+        .or("is_archived.is.null,is_archived.eq.false")
+
+      if (playersError) {
+        console.error("Players validation error:", playersError)
+        return NextResponse.json(
+          { error: "Failed to validate players" },
+          { status: 500 }
+        )
+      }
+
+      const validPlayerIds = new Set(validPlayers?.map((p) => p.id) ?? [])
+      const invalidPlayerIds = uniquePlayerIds.filter((id) => !validPlayerIds.has(id))
+
+      if (invalidPlayerIds.length > 0) {
+        return NextResponse.json(
+          {
+            error: "Some player IDs are invalid or archived",
+            invalid_player_ids: invalidPlayerIds,
+          },
+          { status: 400 }
+        )
+      }
+    }
+
+    // Use upsert strategy: delete players not in the new list, upsert the rest
+    // First, get current attendance to determine what to delete
+    const { data: currentAttendance } = await supabase
+      .from("match_attendance")
+      .select("player_id")
+      .eq("match_id", matchId)
+
+    const currentPlayerIds = new Set(currentAttendance?.map((a) => a.player_id) ?? [])
+    const newPlayerIdsSet = new Set(uniquePlayerIds)
+
+    // Find players to remove (in current but not in new list)
+    const playersToRemove = [...currentPlayerIds].filter((id) => !newPlayerIdsSet.has(id))
+
+    // Remove players no longer in attendance (only if there are any)
+    if (playersToRemove.length > 0) {
+      const { error: removeError } = await supabase
+        .from("match_attendance")
+        .delete()
+        .eq("match_id", matchId)
+        .in("player_id", playersToRemove)
+
+      if (removeError) {
+        console.error("Attendance remove error:", removeError)
+        return NextResponse.json(
+          { error: "Failed to update attendance" },
+          { status: 500 }
+        )
+      }
+    }
+
+    // Upsert attendance records for the new list (using composite key conflict resolution)
+    let upsertedRecords: typeof uniquePlayerIds = []
+    if (uniquePlayerIds.length > 0) {
+      const attendanceRecords = uniquePlayerIds.map((playerId) => ({
+        match_id: matchId,
+        player_id: playerId,
+        attended: true,
+      }))
+
+      const { data: upsertData, error: upsertError } = await supabase
+        .from("match_attendance")
+        .upsert(attendanceRecords, {
+          onConflict: "match_id,player_id",
+          ignoreDuplicates: false, // Update existing records
+        })
+        .select()
+
+      if (upsertError) {
+        console.error("Attendance upsert error:", upsertError)
+        return NextResponse.json(
+          { error: "Failed to record attendance" },
+          { status: 500 }
+        )
+      }
+
+      upsertedRecords = upsertData ?? []
+    }
+
+    const response = NextResponse.json({
+      success: true,
+      message: uniquePlayerIds.length === 0 ? "Attendance cleared" : "Attendance recorded successfully",
+      data: {
+        count: upsertedRecords.length,
+        player_ids: uniquePlayerIds,
+      },
+    })
+
+    return applyCookies(response)
+  } catch (error) {
+    console.error("Record attendance error:", error)
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 }
+    )
+  }
+}
+
+export async function GET(request: NextRequest, { params }: RouteParams) {
+  try {
+    const { id: matchId } = await params
+    const { supabase, applyCookies } = createSupabaseRouteClient(request)
+
+    // Get current user (any authenticated user can view)
+    const {
+      data: { user: authUser },
+      error: authError,
+    } = await supabase.auth.getUser()
+
+    if (authError || !authUser) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+    }
+
+    // Check if match exists and is not deleted
+    const { data: match, error: matchError } = await supabase
+      .from("matches")
+      .select("id")
+      .eq("id", matchId)
+      .is("deleted_at", null)
+      .single()
+
+    if (matchError || !match) {
+      return NextResponse.json({ error: "Match not found" }, { status: 404 })
+    }
+
+    // Get attendance with player details
+    const { data: attendance, error: attendanceError } = await supabase
+      .from("match_attendance")
+      .select(`
+        id,
+        attended,
+        player:players(id, name, nickname, profile_picture)
+      `)
+      .eq("match_id", matchId)
+      .eq("attended", true)
+
+    if (attendanceError) {
+      console.error("Attendance fetch error:", attendanceError)
+      return NextResponse.json(
+        { error: "Failed to fetch attendance" },
+        { status: 500 }
+      )
+    }
+
+    const response = NextResponse.json({
+      success: true,
+      data: {
+        match_id: matchId,
+        count: attendance?.length ?? 0,
+        attendees: attendance ?? [],
+      },
+    })
+
+    return applyCookies(response)
+  } catch (error) {
+    console.error("Get attendance error:", error)
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 }
+    )
+  }
+}

@@ -13,12 +13,22 @@ interface VenueRecord {
   deactivated_at: string | null
 }
 
-async function fetchVenues(): Promise<Venue[]> {
+interface UseVenuesOptions {
+  activeOnly?: boolean
+}
+
+async function fetchVenues(options?: UseVenuesOptions): Promise<Venue[]> {
   const supabase = supabaseClient()
 
-  const { data, error } = await supabase
+  let query = supabase
     .from("venues")
     .select("id, name, location, is_active, deactivated_at")
+
+  if (options?.activeOnly) {
+    query = query.eq("is_active", true)
+  }
+
+  const { data, error } = await query
     .order("is_active", { ascending: false })
     .order("name")
 
@@ -35,10 +45,17 @@ async function fetchVenues(): Promise<Venue[]> {
   })) ?? []
 }
 
-export function useVenues() {
+interface UseVenuesReturn {
+  venues: Venue[]
+  isLoading: boolean
+  error: Error | null
+  refetch: () => void
+}
+
+export function useVenues(options?: UseVenuesOptions): UseVenuesReturn {
   const query = useQuery({
-    queryKey: ["venues"],
-    queryFn: fetchVenues,
+    queryKey: ["venues", options?.activeOnly],
+    queryFn: () => fetchVenues(options),
     staleTime: 1000 * 60,
   })
 

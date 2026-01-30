@@ -216,43 +216,44 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 ## Phase 5: Match Recording
 
 ### 5.1 Match Recording API
-- [ ] `POST /api/matches` - Create match shell
-- [ ] `PATCH /api/matches/:id` - Update match details
-- [ ] `DELETE /api/matches/:id` - Soft delete match
-- [ ] `POST /api/matches/:id/attendance` - Record attendance
-- [ ] `GET /api/matches/:id/shareable-link` - Generate shareable link
+- [x] `POST /api/matches` - Create match shell
+- [x] `PATCH /api/matches/:id` - Update match details
+- [x] `DELETE /api/matches/:id` - Soft delete match
+- [x] `POST /api/matches/:id/attendance` - Record attendance
+- [x] `GET /api/matches/:id/shareable-link` - Generate shareable link
 
 ### 5.2 Match Recording Wizard (Admin)
 **Dependency:** 5.1
 
-- [ ] **Screen 1: The Event**
+- [x] **Screen 1: The Event**
   - [x] Calendar widget (teal themed, current week expanded)
-  - [ ] Time selector (15min increments)
-  - [ ] Venue pills (from active venues)
-  - [ ] Auto-select today + nearest hour
-- [ ] **Screen 2: The Setup**
-  - [ ] Format segmented control (5/6/7-a-side)
-  - [ ] Intensity slider (1-5) with emoji labels
-  - [ ] Opposition level slider (1-5)
-- [ ] **Screen 3: The Roster**
-  - [ ] Player cards grid (avatar + name)
-  - [ ] Toggle attendance on tap
-  - [ ] Select All / Clear shortcuts
-  - [ ] Visual states: selected (teal-500 border) vs unselected (faded)
-- [ ] **Screen 4: The Outcome**
-  - [ ] Large score display (Us vs Them)
-  - [ ] +/- buttons for each score
-  - [ ] "Create Match" button with pulse animation
-- [ ] Wizard navigation (Next/Back)
-- [ ] Progress indicator
-- [ ] Horizontal slide transitions
+  - [x] Start/end time selectors (hourly)
+  - [x] Venue pills (from active venues)
+  - [x] Auto-select today + nearest hour
+- [x] **Screen 2: The Setup**
+  - [x] Format segmented control (5/6/7-a-side)
+  - [x] Intensity slider (1-5) with emoji labels
+  - [x] Opposition level slider (1-5)
+- [x] **Screen 3: The Roster**
+  - [x] Player cards grid (avatar + name)
+  - [x] Toggle attendance on tap
+  - [x] Select All / Clear shortcuts
+  - [x] Visual states: selected (teal-500 border) vs unselected (faded)
+- [x] **Screen 4: The Outcome**
+  - [x] Large score display (Us vs Them)
+  - [x] +/- buttons for each score
+  - [x] "Create Match" button with pulse animation
+- [x] Wizard navigation (Next/Back)
+- [x] Progress indicator
+- [x] Horizontal slide transitions
 
 ### 5.3 Match List View
-- [ ] Matches list grouped by season
+- [x] Matches list grouped by season
 - [x] Match card component (date, venue, score, attendance count)
-- [ ] Filter by season dropdown
-- [ ] Empty state illustration ("No matches yet")
-- [ ] Admin: "Record Match" entry via Dynamic Notch
+- [x] Filter by season dropdown
+- [x] Empty state illustration ("No matches yet")
+- [x] Loading skeleton state
+- [x] Admin: "Record Match" entry via Dynamic Notch
 
 ---
 

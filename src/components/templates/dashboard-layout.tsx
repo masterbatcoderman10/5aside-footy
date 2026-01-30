@@ -1,24 +1,33 @@
 "use client"
 
 import * as React from "react"
+import { useRouter } from "next/navigation"
+import { PlusCircle, CalendarDays } from "lucide-react"
+
 import { cn } from "@/lib/utils"
 import { Sidebar } from "@/components/organisms/sidebar"
 import type { NavigationItem } from "@/types/navigation"
 import { BottomTabBar } from "@/components/organisms/bottom-tab-bar"
 import { DynamicNotch } from "@/components/organisms/dynamic-notch"
+import { RoleAwareNotchContent, type NotchActionItem } from "@/components/organisms/notch-content"
 import { DesktopOnly, MobileOnly } from "@/components/templates/responsive-only"
 import { ActionWidgetTemplate, type ActionWidgetTemplateProps } from "@/components/templates/action-widget-template"
 import { getAdminNavItems } from "@/lib/navigation"
 import { useCurrentUser } from "@/hooks/use-current-user"
+import { isAdmin } from "@/lib/roles"
+import { Icon } from "@/components/atoms/icon"
 
 interface DashboardLayoutProps {
   children: React.ReactNode
   className?: string
-  // Notch props
+  // Notch props - can be overridden by page components
   notchCollapsedContent?: React.ReactNode
   notchExpandedContent?: React.ReactNode
   isNotchExpanded?: boolean
   onNotchToggle?: () => void
+  // Notch action items for extensible content
+  adminNotchActions?: NotchActionItem[]
+  playerNotchActions?: NotchActionItem[]
   // Nav props (optional overrides)
   navItems?: NavigationItem[]
   activeNavKey?: string
@@ -34,15 +43,64 @@ export function DashboardLayout({
   notchExpandedContent,
   isNotchExpanded,
   onNotchToggle,
+  adminNotchActions,
+  playerNotchActions,
   navItems,
   activeNavKey,
   showAdminSection,
   adminItems,
   actionWidgetProps,
 }: DashboardLayoutProps) {
+  const router = useRouter()
   const { user } = useCurrentUser()
+  const [internalNotchExpanded, setInternalNotchExpanded] = React.useState(false)
+  
   const resolvedAdminItems = adminItems ?? getAdminNavItems(user?.role)
   const resolvedShowAdminSection = showAdminSection ?? resolvedAdminItems.length > 0
+  const userIsAdmin = isAdmin(user)
+  
+  // Default admin actions for the notch
+  const defaultAdminActions: NotchActionItem[] = React.useMemo(() => [
+    {
+      id: "record-match",
+      label: "Record Match",
+      icon: PlusCircle,
+      onClick: () => router.push("/admin/matches/new"),
+      priority: 10,
+      variant: "primary",
+      role: "admin",
+    },
+  ], [router])
+  
+  // Default player actions (empty - shows "no pending actions" state)
+  const defaultPlayerActions: NotchActionItem[] = React.useMemo(() => [], [])
+  
+  // Use provided actions or fall back to defaults
+  const resolvedAdminActions = adminNotchActions ?? defaultAdminActions
+  const resolvedPlayerActions = playerNotchActions ?? defaultPlayerActions
+  
+  // Default collapsed content with Icon atom instead of emoji
+  const defaultCollapsedContent = (
+    <span className="flex items-center gap-1.5">
+      <Icon icon={userIsAdmin ? PlusCircle : CalendarDays} size="sm" />
+      {userIsAdmin ? "Quick Actions" : "Quick Actions"}
+    </span>
+  )
+  
+  // Default expanded content using the new role-aware component
+  const defaultExpandedContent = (
+    <RoleAwareNotchContent
+      userRole={user?.role}
+      adminActions={resolvedAdminActions}
+      playerActions={resolvedPlayerActions}
+    />
+  )
+  
+  // Use provided content or fall back to defaults
+  const resolvedCollapsedContent = notchCollapsedContent ?? defaultCollapsedContent
+  const resolvedExpandedContent = notchExpandedContent ?? defaultExpandedContent
+  const resolvedIsExpanded = isNotchExpanded ?? internalNotchExpanded
+  const resolvedOnToggle = onNotchToggle ?? (() => setInternalNotchExpanded(prev => !prev))
 
   return (
     <div className={cn("min-h-screen bg-background", className)}>
@@ -77,15 +135,13 @@ export function DashboardLayout({
 
       {/* Mobile Navigation & Notch */}
       <MobileOnly>
-        {/* Dynamic Notch */}
-        {notchCollapsedContent && (
-          <DynamicNotch
-            isExpanded={isNotchExpanded}
-            onToggle={onNotchToggle}
-            collapsedContent={notchCollapsedContent}
-            expandedContent={notchExpandedContent}
-          />
-        )}
+        {/* Dynamic Notch - shows role-aware quick actions by default */}
+        <DynamicNotch
+          isExpanded={resolvedIsExpanded}
+          onToggle={resolvedOnToggle}
+          collapsedContent={resolvedCollapsedContent}
+          expandedContent={resolvedExpandedContent}
+        />
 
         {/* Bottom Tab Bar */}
         <BottomTabBar items={navItems} activeKey={activeNavKey} />

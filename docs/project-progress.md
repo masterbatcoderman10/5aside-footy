@@ -7,15 +7,54 @@
 ## Current Status
 
 **Date:** 2026-01-30
-**Current Phase:** Phase 4 - Admin Foundation (Complete)
+**Current Phase:** Phase 6 - Stats Logging (Not Started)
 **Blockers:** None
 
 ### Next Up
-- Begin next phase planning and execution (Phase 5+)
+- Phase 6: Stats Logging (API + Player Flow)
 
 ---
 
 ## Recent Updates
+
+### 2026-01-30 - Phase 5 Complete - Match Recording
+- Stream C Dynamic Notch integration completed (admin quick action to record match)
+- Step 1 event validation now shows warning toast when required fields are missing
+- Start/end time selectors are hourly with end time constrained after start
+- Roster grid capped at 4 columns for readability
+- Phase 5 marked complete
+
+### 2026-01-30 - Phase 5 Stream A & B Review Complete
+- Re-reviewed all fix tasks (A-FIX-1 through A-FIX-8) - all issues addressed
+- Verified fixes:
+  - Admin navigation includes "Record Match" entry
+  - Calendar grid alignment fixed with `table-fixed` class
+  - Slider component polished with gradient track and tick marks
+  - Roster grid uses 3-column base layout
+  - Async state race condition resolved
+  - Success toast on match creation working
+  - All 5 intermediate labels for intensity/opposition sliders
+- Stream A (Wizard UI) marked Done
+- Stream B (Match List) marked Done
+- Only Stream C (Dynamic Notch Integration) remains for Phase 5
+
+### 2026-01-30 - Phase 5 Stream A Complete - Match Recording Wizard
+- Created `useMatchWizard` hook with full state management for 4-step wizard
+- Implemented wizard page at `/admin/matches/new` with AdminGuard protection
+- Created reusable components:
+  - `VenuePillGroup` - Horizontal scrollable venue selection
+  - `FormatSegmentedControl` - 5/6/7-a-side format selector
+  - `LabeledSlider` - Slider with dynamic emoji/label indicators
+  - `PlayerSelectCard` - Selectable player card with avatar
+  - `PlayerSelectGrid` - Grid layout with Select All/Clear actions
+  - `ScoreDisplay` - Large "Us vs Them" score with +/- controls
+- Implemented all 4 wizard steps:
+  - Step 1: The Event (Calendar + TimeSelector + Venue selection)
+  - Step 2: The Setup (Format + Intensity + Opposition sliders)
+  - Step 3: The Roster (Player selection grid)
+  - Step 4: The Outcome (Score display + submission)
+- Integrated submission flow with POST /api/matches and attendance API
+- Stream A (Wizard UI) is now complete
 
 ### 2026-01-30 - Admin Foundation Polish + Hydration Fix
 - Suppressed benign hydration warning on layout root
@@ -72,6 +111,15 @@
 | 3.3 | Onboarding Flow | Done |
 | 3.4 | Profile Management | Partial (settings page pending) |
 | 4 | Admin Foundation | Done |
+| 5 | Match Recording | Done |
+
+### Phase 5 Breakdown
+| Stream | Name | Status |
+|--------|------|--------|
+| Gate 5.0 | API Endpoints | Done |
+| Stream A | Wizard UI | Done |
+| Stream B | Match List | Done |
+| Stream C | Notch Integration | Done |
 
 ### Design System Remediation (project-plan.md)
 
@@ -94,4 +142,4 @@
 
 ---
 
-*Last Updated: 2026-01-30*
+*Last Updated: 2026-01-30 22:13*

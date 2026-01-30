@@ -44,8 +44,12 @@ export function Slider({
   // Calculate percentage for the gradient background (primary fill)
   const percentage = max > min ? ((value - min) / (max - min)) * 100 : 0
 
+  // Generate tick positions
+  const tickCount = Math.floor((max - min) / step) + 1
+  const ticks = Array.from({ length: tickCount }, (_, i) => min + i * step)
+
   return (
-    <div className={cn("w-full space-y-2", className)}>
+    <div className={cn("w-full space-y-3", className)}>
       {(label || showValueLabel) && (
         <div className="flex items-center justify-between">
           {label && (
@@ -54,13 +58,15 @@ export function Slider({
             </Typography>
           )}
           {showValueLabel && (
-            <Typography variant="caption" className="text-primary">
+            <Typography variant="caption" className="text-primary font-semibold">
               {value}
             </Typography>
           )}
         </div>
       )}
-      <div className="relative h-6 flex items-center">
+      
+      {/* Slider Track Container */}
+      <div className="relative h-8 flex items-center px-3">
         <input
           id={inputId}
           type="range"
@@ -70,26 +76,48 @@ export function Slider({
           value={value}
           onChange={handleInputChange}
           aria-label={label ? undefined : "Slider"}
-          className="w-full absolute z-20 opacity-0 cursor-pointer h-full"
+          className="w-full absolute inset-0 z-20 opacity-0 cursor-pointer"
         />
+        
         {/* Custom Track */}
-        <div className="w-full h-2 bg-muted rounded-full overflow-hidden relative z-10">
+        <div className="w-full h-3 bg-muted rounded-full overflow-hidden relative z-10 shadow-inner">
+          {/* Gradient filled portion */}
           <div
-            className="h-full bg-primary transition-all duration-150 ease-out"
+            className="h-full bg-gradient-to-r from-primary/80 to-primary transition-all duration-150 ease-out"
             style={{ width: `${percentage}%` }}
           />
         </div>
-        {/* Custom Thumb (Visual only, positioned by percentage) */}
+        
+        {/* Custom Thumb */}
         <div
-          className="absolute h-5 w-5 bg-background border-2 border-primary rounded-full shadow-md z-10 pointer-events-none transition-all duration-150 ease-out"
+          className="absolute h-6 w-6 bg-background border-3 border-primary rounded-full shadow-lg z-10 pointer-events-none transition-all duration-150 ease-out hover:scale-110"
           style={{
-            left: `calc(${percentage}% - 10px)`, // -10px is half the thumb width
+            left: `calc(${percentage}% - 12px + 12px - ${percentage * 0.24}px)`, // Account for padding and thumb size
           }}
         />
       </div>
-      <div className="flex justify-between px-1">
-        <Typography variant="micro">{min}</Typography>
-        <Typography variant="micro">{max}</Typography>
+      
+      {/* Tick Marks */}
+      <div className="flex justify-between px-3">
+        {ticks.map((tick) => (
+          <div key={tick} className="flex flex-col items-center">
+            <div 
+              className={cn(
+                "w-1 h-1 rounded-full transition-colors",
+                tick <= value ? "bg-primary" : "bg-muted-foreground/40"
+              )} 
+            />
+            <Typography 
+              variant="micro" 
+              className={cn(
+                "mt-1 transition-colors",
+                tick === value ? "text-primary font-semibold" : "text-muted-foreground"
+              )}
+            >
+              {tick}
+            </Typography>
+          </div>
+        ))}
       </div>
     </div>
   )
