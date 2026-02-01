@@ -6,11 +6,23 @@ export interface ParsedPosition {
   vertical: VerticalZone;
 }
 
+export const PITCH_VIEWBOX = {
+  width: 100,
+  height: 150,
+  insetX: 2,
+  insetY: 2,
+};
+
+export const PITCH_OVERLAY_INSET_PCT = {
+  x: (PITCH_VIEWBOX.insetX / PITCH_VIEWBOX.width) * 100,
+  y: (PITCH_VIEWBOX.insetY / PITCH_VIEWBOX.height) * 100,
+};
+
 export const ZONE_Y: Record<VerticalZone, number> = {
-  forward: 18,
-  mid: 45,
-  defense: 72,
-  goalie: 92,
+  forward: 15,
+  mid: 38,
+  defense: 61,
+  goalie: 85,
 };
 
 export const ZONE_X: Record<HorizontalZone, number> = {
@@ -62,7 +74,7 @@ export function getZoneBounds(position: string): { x: number; y: number; width: 
     x: ZONE_X[horizontal],
     y: ZONE_Y[vertical],
     width: 25,
-    height: 20,
+    height: 18,
   };
 }
 
