@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { PitchBackground } from "./pitch-background"
-import { HeatmapZone } from "./heatmap-zone"
+import { PitchBackground } from "@/components/molecules/pitch-background"
+import { HeatmapZone } from "@/components/molecules/heatmap-zone"
 import { PITCH_OVERLAY_INSET_PCT } from "@/lib/pitch-utils"
 
 interface MiniPitchDisplayProps {
@@ -15,9 +15,6 @@ interface MiniPitchDisplayProps {
 /**
  * Small read-only pitch display with highlighted zones.
  * Used in StatsSummaryCard to show selected positions.
- *
- * Part of the pitch-view organism ecosystem, sharing internal
- * components with PitchView.
  */
 function MiniPitchDisplay({ highlightedPositions, className }: MiniPitchDisplayProps) {
   return (
@@ -36,8 +33,8 @@ function MiniPitchDisplay({ highlightedPositions, className }: MiniPitchDisplayP
             0deg,
             transparent,
             transparent 8px,
-            rgba(20, 184, 166, 0.03) 8px,
-            rgba(20, 184, 166, 0.03) 16px
+            hsl(var(--primary) / 0.06) 8px,
+            hsl(var(--primary) / 0.06) 16px
           )`,
         }}
         aria-hidden="true"

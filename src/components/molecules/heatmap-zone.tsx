@@ -12,7 +12,7 @@ interface HeatmapZoneProps {
 
 /**
  * Transparent pulsing overlay for secondary positions in Focus Mode.
- * Internal component used by PitchView.
+ * Shared by pitch view and mini pitch components.
  */
 function HeatmapZone({ position, className }: HeatmapZoneProps) {
   const bounds = getZoneBounds(position)
@@ -36,3 +36,4 @@ function HeatmapZone({ position, className }: HeatmapZoneProps) {
 }
 
 export { HeatmapZone }
+export type { HeatmapZoneProps }

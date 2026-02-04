@@ -22,3 +22,43 @@ export function Icon({ icon: IconComponent, size = "md", className }: IconProps)
     />
   )
 }
+
+export type { LucideIcon }
+export {
+  Activity,
+  AlertCircle,
+  AlertTriangle,
+  ArrowRight,
+  Calendar,
+  CalendarDays,
+  ChartNoAxesColumn,
+  Check,
+  CheckCircle2,
+  ChevronLeft,
+  ClipboardList,
+  Clock,
+  Crosshair,
+  ExternalLink,
+  Goal,
+  HandHelping,
+  Home,
+  Loader2,
+  LogIn,
+  LogOut,
+  Minus,
+  Pencil,
+  Plus,
+  Search,
+  Settings,
+  Shield,
+  ShieldAlert,
+  Star,
+  Target,
+  TrendingUp,
+  Trophy,
+  User,
+  UserPlus,
+  Users,
+  X,
+  Zap,
+} from "lucide-react"

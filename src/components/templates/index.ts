@@ -12,4 +12,10 @@ export { AuthLayout } from "./auth-layout"
 export { DashboardLayout } from "./dashboard-layout"
 export { ModalLayout } from "./modal-layout"
 export { DesktopOnly, MobileOnly } from "./responsive-only"
+export {
+  BestGoalStep,
+  PerformanceStep,
+  PositionsStep,
+  SummaryStep,
+} from "./stats-wizard"
 export { WizardLayout } from "./wizard-layout"

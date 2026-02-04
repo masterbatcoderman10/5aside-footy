@@ -9,7 +9,7 @@ interface PitchBackgroundProps {
 
 /**
  * SVG rendering of football pitch markings (lines, center circle, goal boxes).
- * Internal component used by PitchView.
+ * Shared by pitch view and mini pitch components.
  */
 function PitchBackground({ className }: PitchBackgroundProps) {
   return (
@@ -106,3 +106,4 @@ function PitchBackground({ className }: PitchBackgroundProps) {
 }
 
 export { PitchBackground }
+export type { PitchBackgroundProps }

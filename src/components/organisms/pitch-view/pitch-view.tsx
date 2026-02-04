@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { SelectorCell } from "@/components/molecules/selector-cell"
+import { Button } from "@/components/atoms/button"
 import {
   parsePosition,
   ZONE_X,
@@ -11,8 +12,8 @@ import {
 } from "@/lib/pitch-utils"
 import type { PlayerWithPosition, MatchStats } from "@/types/voting"
 import { cn } from "@/lib/utils"
-import { PitchBackground } from "./pitch-background"
-import { HeatmapZone } from "./heatmap-zone"
+import { PitchBackground } from "@/components/molecules/pitch-background"
+import { HeatmapZone } from "@/components/molecules/heatmap-zone"
 
 const ZONE_GRID_ROWS: Array<Array<string | null>> = [
   ["Left Forward", "Center Forward", "Right Forward"],
@@ -47,20 +48,22 @@ function ZoneGridButton({
   onToggle: (position: string) => void
 }) {
   return (
-    <button
+    <Button
       type="button"
+      variant="ghost"
+      size="icon"
       onClick={(event) => {
         event.stopPropagation()
         onToggle(position)
       }}
       className={cn(
-        "mx-auto my-auto flex h-[78%] w-[78%] items-center justify-center rounded-xl transition-colors duration-200 ease-out",
-        "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+        "mx-auto my-auto flex h-[78%] w-[78%] items-center justify-center rounded-xl transition-colors duration-200 ease-out p-0",
+        "focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
         "touch-action-manipulation select-none",
         !selected &&
           "bg-muted/30 border-2 border-dashed border-muted-foreground/30 hover:bg-muted/40 hover:border-muted-foreground/50",
         selected &&
-          "bg-primary/40 border-2 border-solid border-primary shadow-[0_0_20px_rgba(20,184,166,0.3)]"
+          "bg-primary/40 border-2 border-solid border-primary ring-2 ring-primary/30"
       )}
       aria-pressed={selected}
       aria-label={`${position} position${selected ? ", selected" : ""}`}
@@ -73,7 +76,7 @@ function ZoneGridButton({
       >
         {getZoneLabel(position)}
       </span>
-    </button>
+    </Button>
   )
 }
 
