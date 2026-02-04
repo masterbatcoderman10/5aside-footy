@@ -260,10 +260,10 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 ## Phase 6: Stats Logging (Self-Reporting)
 
 ### 6.1 Stats API
-- [ ] `POST /api/matches/:id/stats` - Submit player stats
-- [ ] `PATCH /api/matches/:id/stats/:playerId` - Update stats
-- [ ] `GET /api/matches/:id/stats` - Get all stats for match
-- [ ] Goal validation: total goals <= match score
+- [x] `POST /api/matches/:id/stats` - Submit player stats
+- [x] `PATCH /api/matches/:id/stats/:playerId` - Update stats
+- [x] `GET /api/matches/:id/stats` - Get all stats for match
+- [x] Goal validation: total goals <= match score
 
 ### 6.2 Stats Logging Flow (Player)
 **Dependency:** 6.1
@@ -294,6 +294,52 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 
 - [ ] Create notification when match recorded for attending players
 - [ ] Deep link to stats submission flow
+
+---
+
+## Phase 6.5: UI & Quality of Life Improvements
+
+### 6.5.0 Foundation (Theme + DB)
+- [ ] Add bronze color palette to Tailwind config
+- [ ] Add bronze CSS custom properties to globals.css
+- [ ] DB migration: Add `team` column to `match_attendance` ('home' | 'away' | null)
+- [ ] Update attendance API to accept team assignment
+- [ ] Update goal validation logic per team (home goals <= home_score, away goals <= away_score)
+
+### 6.5.1 Squad Allocation UI
+**Dependency:** 6.5.0
+
+- [ ] Update `PlayerSelectCard` with team color variants (teal=Home, bronze=Away)
+- [ ] Implement tap-cycle logic (Home -> Away -> Not attending -> Home)
+- [ ] Add team indicator badge ("H" or "A") to player cards
+- [ ] Auto-assign home team logic (majority = home, tie = random)
+- [ ] Update wizard Step 3 header/instructions
+- [ ] Update `useMatchWizard` state shape for team assignments
+- [ ] Integrate with attendance API on submit
+
+### 6.5.2 Match Details Consolidation
+**Dependency:** Phase 6 Stream B
+
+- [ ] Remove redundant "Squad" card from match details
+- [ ] Add team indicator column to `MatchStatsOverview`
+- [ ] Group players by team in stats list (Home section, Away section)
+- [ ] Update empty state for pending submissions
+- [ ] Add mini pitch placeholder (nice-to-have, conditional on all positions submitted)
+
+### 6.5.3 Goal Counter Animation
+**Dependency:** 6.5.0
+
+- [ ] Create `GoalpostSvg` component (teal frame, diamond net pattern)
+- [ ] Create `FootballSvg` component (bronze/orange colors from asset)
+- [ ] Create `GoalAnimation` component (ball trajectory + net interaction)
+- [ ] Create `GoalCounter` organism (goalpost + ball + count display)
+- [ ] Implement hat-trick milestone system (special animation at 3, 6, 9... goals)
+  - [ ] Particle burst animation
+  - [ ] Number color progression (white -> bronze-400 -> bronze-500 -> bronze-600)
+  - [ ] Scale + glow celebration effect
+- [ ] Integrate into stats wizard Screen 2 (replace plain counter for goals)
+- [ ] Add haptic feedback on goal (optional)
+- [ ] Add net ripple effect (nice-to-have)
 
 ---
 

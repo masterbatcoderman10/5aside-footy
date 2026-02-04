@@ -89,10 +89,11 @@ function StatsSummaryCard({
           />
 
           {/* Stats Display */}
-          <div className="flex-1 flex flex-col items-center justify-center gap-3">
+          <div className="flex-1 grid gap-4">
             {/* Goals */}
             <motion.div
-              className="flex items-center gap-3"
+              className="grid items-center gap-3 w-full"
+              style={{ gridTemplateColumns: "auto 1fr" }}
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3, delay: 0.2 }}
@@ -117,7 +118,8 @@ function StatsSummaryCard({
 
             {/* Assists */}
             <motion.div
-              className="flex items-center gap-3"
+              className="grid items-center gap-3 w-full"
+              style={{ gridTemplateColumns: "auto 1fr" }}
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3, delay: 0.3 }}

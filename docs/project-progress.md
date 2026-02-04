@@ -6,17 +6,23 @@
 
 ## Current Status
 
-**Date:** 2026-02-02
-**Current Phase:** Phase 6 - Stats Logging (Stream A In Review, Stream B Done)
+**Date:** 2026-02-04
+**Current Phase:** Phase 6.5 - UI & QoL Improvements (Planned)
 **Blockers:** None
 
 ### Next Up
-- Review Phase 6 Stream A (Stats Wizard)
-- Phase 6.5: UI & QoL Improvements (Planned - see docs/phase-6.5-ui-qol.md)
+- Phase 6.5 Gate 6.5.0 (Theme + DB foundation)
+- Phase 6.5 Stream A (Squad allocation UI)
+- Phase 6.5 Stream B (Match details consolidation)
 
 ---
 
 ## Recent Updates
+
+### 2026-02-04 - Phase 6 Stream A Review Complete
+- Stream A (Stats Wizard) reviewed and approved
+- Summary alignment and swipe-to-submit layout polished
+- Phase 6.5 planning now active (see docs/phase-6.5-ui-qol.md)
 
 ### 2026-02-04 - Stats Wizard Summary Polish + Build Fix
 - Fixed stats summary alignment (Goals/Assists) and cleaned Swipe-to-Confirm layout to use flex-based structure

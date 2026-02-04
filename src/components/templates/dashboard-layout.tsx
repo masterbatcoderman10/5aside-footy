@@ -2,20 +2,22 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
-import { PlusCircle, CalendarDays } from "lucide-react"
+import { PlusCircle, CalendarDays, BarChart3 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Sidebar } from "@/components/organisms/sidebar"
 import type { NavigationItem } from "@/types/navigation"
+import type { NotchActionItem } from "@/types/notch"
 import { BottomTabBar } from "@/components/organisms/bottom-tab-bar"
 import { DynamicNotch } from "@/components/organisms/dynamic-notch"
-import { RoleAwareNotchContent, type NotchActionItem } from "@/components/organisms/notch-content"
+import { RoleAwareNotchContent } from "@/components/organisms/notch-content"
 import { DesktopOnly, MobileOnly } from "@/components/templates/responsive-only"
 import { ActionWidgetTemplate, type ActionWidgetTemplateProps } from "@/components/templates/action-widget-template"
 import { getAdminNavItems } from "@/lib/navigation"
 import { useCurrentUser } from "@/hooks/use-current-user"
 import { isAdmin } from "@/lib/roles"
 import { Icon } from "@/components/atoms/icon"
+import { usePendingStats } from "@/hooks/use-pending-stats"
 
 interface DashboardLayoutProps {
   children: React.ReactNode
@@ -54,12 +56,13 @@ export function DashboardLayout({
   const router = useRouter()
   const { user } = useCurrentUser()
   const [internalNotchExpanded, setInternalNotchExpanded] = React.useState(false)
-  
+  const { data: pendingStats } = usePendingStats()
+
   const resolvedAdminItems = adminItems ?? getAdminNavItems(user?.role)
   const resolvedShowAdminSection = showAdminSection ?? resolvedAdminItems.length > 0
   const userIsAdmin = isAdmin(user)
-  
-  // Default admin actions for the notch
+
+  // Default admin actions for notch
   const defaultAdminActions: NotchActionItem[] = React.useMemo(() => [
     {
       id: "record-match",
@@ -71,10 +74,25 @@ export function DashboardLayout({
       role: "admin",
     },
   ], [router])
-  
-  // Default player actions (empty - shows "no pending actions" state)
-  const defaultPlayerActions: NotchActionItem[] = React.useMemo(() => [], [])
-  
+
+  // Default player actions with pending stats
+  const defaultPlayerActions: NotchActionItem[] = React.useMemo(() => {
+    if (!pendingStats || pendingStats.length === 0) return []
+
+    const latestMatch = pendingStats[0]
+    return [
+      {
+        id: `submit-stats-${latestMatch.id}`,
+        label: "Submit your stats",
+        icon: BarChart3,
+        onClick: () => router.push(`/matches/${latestMatch.id}/stats/submit`),
+        priority: 10,
+        variant: "primary",
+        role: "player",
+      },
+    ]
+  }, [pendingStats, router])
+
   // Use provided actions or fall back to defaults
   const resolvedAdminActions = adminNotchActions ?? defaultAdminActions
   const resolvedPlayerActions = playerNotchActions ?? defaultPlayerActions

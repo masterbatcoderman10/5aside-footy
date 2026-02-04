@@ -77,12 +77,13 @@ function SummaryStep({
       />
 
       {/* Swipe to Confirm */}
-      <div className="pt-4">
+      <div className="pt-4 flex justify-center">
         <SwipeToConfirm
           onConfirm={onConfirm}
           isLoading={isSubmitting}
           isSuccess={isSuccess}
           label="Swipe to submit"
+          className="w-full max-w-md"
         />
       </div>
     </div>

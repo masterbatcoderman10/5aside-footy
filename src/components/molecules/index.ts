@@ -1,3 +1,4 @@
+export * from "./animated-counter"
 export * from "./approval-status-pill"
 export * from "./admin-list-item"
 export * from "./avatar-picker"

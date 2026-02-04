@@ -23,6 +23,7 @@ interface WizardLayoutProps {
   backLabel?: string
   isLoading?: boolean
   showProgress?: boolean
+  hideFooter?: boolean
   className?: string
 }
 
@@ -40,6 +41,7 @@ export function WizardLayout({
   backLabel = "Back",
   isLoading = false,
   showProgress = true,
+  hideFooter = false,
   className,
 }: WizardLayoutProps) {
   const progressPercentage =
@@ -92,7 +94,7 @@ export function WizardLayout({
       </header>
 
       {/* Content */}
-      <main className="flex-1 container mx-auto max-w-md p-4">
+      <main className="flex-1 flex flex-col container mx-auto max-w-md p-4 min-h-0 overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentStep}
@@ -100,7 +102,7 @@ export function WizardLayout({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -10 }}
             transition={{ duration: 0.2 }}
-            className="h-full"
+            className="flex-1 flex flex-col min-h-0"
           >
             {children}
           </motion.div>
@@ -108,25 +110,27 @@ export function WizardLayout({
       </main>
 
       {/* Footer */}
-      <footer className="sticky bottom-0 border-t bg-background p-4 pb-8">
-        <div className="container mx-auto max-w-md">
-          <Button
-            className="w-full"
-            size="lg"
-            onClick={onNext}
-            disabled={isNextDisabled || isLoading}
-          >
-            {isLoading ? (
-               <span className="flex items-center gap-2">
-                 <Icon icon={Loader2} className="animate-spin" />
-                 Processing...
-               </span>
-            ) : (
-               nextLabel
-            )}
-          </Button>
-        </div>
-      </footer>
+      {!hideFooter && (
+        <footer className="sticky bottom-0 border-t bg-background p-4 pb-8">
+          <div className="container mx-auto max-w-md">
+            <Button
+              className="w-full"
+              size="lg"
+              onClick={onNext}
+              disabled={isNextDisabled || isLoading}
+            >
+              {isLoading ? (
+                 <span className="flex items-center gap-2">
+                   <Icon icon={Loader2} className="animate-spin" />
+                   Processing...
+                 </span>
+              ) : (
+                 nextLabel
+              )}
+            </Button>
+          </div>
+        </footer>
+      )}
     </div>
   )
 }

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { createSupabaseRouteClient } from "@/lib/supabase/server"
+import { createBulkNotifications } from "@/lib/notifications"
 
 interface RecordAttendanceRequest {
   player_ids: string[]
@@ -129,7 +130,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     }
 
     // Upsert attendance records for the new list (using composite key conflict resolution)
-    let upsertedRecords: typeof uniquePlayerIds = []
+    let upsertedRecords: Array<{ id: string; player_id: string }> = []
     if (uniquePlayerIds.length > 0) {
       const attendanceRecords = uniquePlayerIds.map((playerId) => ({
         match_id: matchId,
@@ -154,6 +155,47 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       }
 
       upsertedRecords = upsertData ?? []
+
+      // Create notifications for attending players
+      const { data: matchWithVenue, error: matchError } = await supabase
+        .from("matches")
+        .select(`
+          match_date,
+          venue:venues(name)
+        `)
+        .eq("id", matchId)
+        .single()
+
+      if (matchError) {
+        console.error("Failed to fetch match details for notifications:", matchError)
+      } else if (matchWithVenue) {
+        // Get user_ids from users table by player_id
+        const { data: users, error: usersError } = await supabase
+          .from("users")
+          .select("id")
+          .in("player_id", uniquePlayerIds)
+
+        if (!usersError && users) {
+          const notifications = users
+            .map((user) => user.id)
+            .filter((userId): userId is string => userId !== null)
+            .map((userId) => ({
+              userId,
+              type: "match_recorded",
+              title: "New match recorded!",
+              message: `Match at ${matchWithVenue.venue?.name || "Unknown venue"} - Submit your stats`,
+              matchId,
+              link: `/matches/${matchId}/stats/submit`,
+            }))
+
+          if (notifications.length > 0) {
+            const result = await createBulkNotifications(supabase, notifications)
+            if (!result.success) {
+              console.error("Failed to create notifications:", result.error)
+            }
+          }
+        }
+      }
     }
 
     const response = NextResponse.json({

@@ -134,9 +134,13 @@ export interface RoleAwareNotchContentProps {
 
 /**
  * Role-aware notch content that shows different actions based on user role.
- * Falls back to player content for non-admin users.
- * 
- * Part of Stream C - Dynamic Notch Integration (Phase 5).
+ *
+ * For admins who also have player actions (e.g., pending stats):
+ * - Player actions shown first (higher priority)
+ * - Admin actions shown below in separate section
+ * - Scrollable when content overflows
+ *
+ * Part of Stream C - Dynamic Notch Integration (Phase 5/6).
  */
 export function RoleAwareNotchContent({
   userRole,
@@ -145,8 +149,78 @@ export function RoleAwareNotchContent({
   className,
 }: RoleAwareNotchContentProps) {
   const isAdminUser = userRole === "admin" || userRole === "super_admin"
+  const hasPlayerActions = playerActions.length > 0
+  const hasAdminActions = adminActions.length > 0
 
-  if (isAdminUser) {
+  // Sort actions by priority (higher = first)
+  const sortedPlayerActions = React.useMemo(() => {
+    return [...playerActions].sort((a, b) => b.priority - a.priority)
+  }, [playerActions])
+
+  const sortedAdminActions = React.useMemo(() => {
+    return [...adminActions].sort((a, b) => b.priority - a.priority)
+  }, [adminActions])
+
+  // Admin with player actions: show both sections (player first, admin below)
+  if (isAdminUser && hasPlayerActions) {
+    return (
+      <div className={cn("flex flex-col gap-4 text-left max-h-64 overflow-y-auto", className)}>
+        {/* Player actions section (priority) */}
+        <div className="space-y-1">
+          <Typography variant="h3" className="text-foreground">
+            Quick Actions
+          </Typography>
+          <Typography variant="caption" className="text-muted-foreground">
+            Things you can do now
+          </Typography>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          {sortedPlayerActions.map((action) => (
+            <Button
+              key={action.id}
+              size="sm"
+              onClick={action.onClick}
+              variant={action.variant === "primary" ? "default" : action.variant === "secondary" ? "secondary" : "default"}
+              className="w-full justify-start gap-2"
+            >
+              <Icon icon={action.icon} size="sm" />
+              {action.label}
+            </Button>
+          ))}
+        </div>
+
+        {/* Divider */}
+        {hasAdminActions && (
+          <>
+            <div className="border-t border-border/50 pt-3">
+              <Typography variant="caption" className="text-muted-foreground">
+                Admin Tools
+              </Typography>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              {sortedAdminActions.map((action) => (
+                <Button
+                  key={action.id}
+                  size="sm"
+                  onClick={action.onClick}
+                  variant="secondary"
+                  className="w-full justify-start gap-2"
+                >
+                  <Icon icon={action.icon} size="sm" />
+                  {action.label}
+                </Button>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    )
+  }
+
+  // Admin without player actions: show admin actions only
+  if (isAdminUser && hasAdminActions) {
     return (
       <ExtensibleNotchContent
         title="Admin Quick Actions"
@@ -157,8 +231,8 @@ export function RoleAwareNotchContent({
     )
   }
 
-  // Player-facing content
-  if (playerActions.length > 0) {
+  // Player with actions
+  if (hasPlayerActions) {
     return (
       <ExtensibleNotchContent
         title="Quick Actions"
@@ -169,7 +243,7 @@ export function RoleAwareNotchContent({
     )
   }
 
-  // Default player content when no actions provided
+  // Default content when no actions provided
   return (
     <div className={cn("flex flex-col gap-3 text-left", className)}>
       <div className="space-y-1">

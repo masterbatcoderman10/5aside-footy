@@ -82,7 +82,7 @@ export default function MatchesPage() {
                 </Typography>
                 <Select
                   options={seasonOptions}
-                  value={effectiveSeasonId ?? undefined}
+                  value={effectiveSeasonId ?? ""}
                   placeholder="Select season"
                   onChange={setSelectedSeasonId}
                 />
