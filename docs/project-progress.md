@@ -6,16 +6,43 @@
 
 ## Current Status
 
-**Date:** 2026-01-30
-**Current Phase:** Phase 6 - Stats Logging (Not Started)
+**Date:** 2026-02-02
+**Current Phase:** Phase 6 - Stats Logging (Stream A In Review, Stream B Done)
 **Blockers:** None
 
 ### Next Up
-- Phase 6: Stats Logging (API + Player Flow)
+- Review Phase 6 Stream A (Stats Wizard)
+- Phase 6.5: UI & QoL Improvements (Planned - see docs/phase-6.5-ui-qol.md)
 
 ---
 
 ## Recent Updates
+
+### 2026-02-04 - Stats Wizard Summary Polish + Build Fix
+- Fixed stats summary alignment (Goals/Assists) and cleaned Swipe-to-Confirm layout to use flex-based structure
+- Centered swipe control while preserving label alignment during drag
+- Production build succeeded after disabling Next.js workerThreads (workaround for DataCloneError); build now uses standard worker processes
+
+### 2026-02-02 - Phase 6.5 Planning Updated
+- Added hat-trick milestone system to goal counter animation
+- Special celebration + color change at 3, 6, 9... goals
+- Color progression: white -> bronze-400 -> bronze-500 -> bronze-600 -> bronze-700
+
+### 2026-02-01 - Phase 6.5 Planned
+- Phase 6.5 planning document created (docs/phase-6.5-ui-qol.md)
+- Scope: Squad allocation (Home/Away teams), match details consolidation, goal counter animation
+- New secondary color: Bronze palette (extracted from ball asset)
+- DB migration planned: `team` column on `match_attendance`
+
+### 2026-02-01 - Phase 6 Stream B Review Complete
+- Match Detail & Entry Point stream reviewed and approved
+- Stream B marked Done
+
+### 2026-02-01 - Phase 6 Implementation Complete (Pending Review)
+- Gate 6.0 (Stats API) completed: POST/PATCH/GET endpoints for match stats
+- Stream A (Stats Wizard) implemented - 4-screen flow for player self-reporting
+- Stream A pending code review before marking as Done
+- Phase 6 Streams B & C status to be confirmed
 
 ### 2026-01-30 - Phase 5 Complete - Match Recording
 - Stream C Dynamic Notch integration completed (admin quick action to record match)
@@ -112,6 +139,8 @@
 | 3.4 | Profile Management | Partial (settings page pending) |
 | 4 | Admin Foundation | Done |
 | 5 | Match Recording | Done |
+| 6 | Stats Logging | In Progress (Stream A In Review) |
+| 6.5 | UI & QoL Improvements | Planned |
 
 ### Phase 5 Breakdown
 | Stream | Name | Status |
@@ -120,6 +149,22 @@
 | Stream A | Wizard UI | Done |
 | Stream B | Match List | Done |
 | Stream C | Notch Integration | Done |
+
+### Phase 6 Breakdown
+| Stream | Name | Status |
+|--------|------|--------|
+| Gate 6.0 | Stats API | Done |
+| Stream A | Stats Wizard | In Review |
+| Stream B | Match Detail & Entry Point | Done |
+| Stream C | Stats Notifications | TBD |
+
+### Phase 6.5 Breakdown
+| Stream | Name | Status |
+|--------|------|--------|
+| Gate 6.5.0 | Foundation (Theme + DB) | Not Started |
+| Stream A | Squad Allocation UI | Not Started |
+| Stream B | Match Details Consolidation | Not Started |
+| Stream C | Goal Counter Animation | Not Started |
 
 ### Design System Remediation (project-plan.md)
 
@@ -142,4 +187,4 @@
 
 ---
 
-*Last Updated: 2026-01-30 22:13*
+*Last Updated: 2026-02-02*

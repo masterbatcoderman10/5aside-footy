@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   description: "Track match stats, ratings, and voting for your 5-a-side crew.",
 }
 
+export const dynamic = "force-dynamic"
+
 export default function RootLayout({
   children,
 }: Readonly<{

@@ -77,9 +77,12 @@ interface MatchDetailResponse {
 
 async function fetchMatchDetail(matchId: string): Promise<MatchDetail> {
   const response = await fetch(`/api/matches/${matchId}`)
-  const payload = (await response.json().catch(() => null)) as
-    | MatchDetailResponse
-    | null
+  let payload: MatchDetailResponse | null = null
+  try {
+    payload = (await response.json()) as MatchDetailResponse
+  } catch {
+    payload = null
+  }
 
   if (!response.ok || !payload?.success) {
     const message = payload?.error || "Failed to fetch match details"
@@ -89,7 +92,8 @@ async function fetchMatchDetail(matchId: string): Promise<MatchDetail> {
   return payload.data
 }
 
-const parseDateOnly = (dateString: string) => {
+const parseDateOnly = (dateString: string | undefined) => {
+  if (!dateString) return new Date()
   const [year, month, day] = dateString.split("-").map(Number)
   if (!year || !month || !day) {
     return new Date(dateString)
@@ -97,15 +101,18 @@ const parseDateOnly = (dateString: string) => {
   return new Date(year, month - 1, day)
 }
 
-const formatMatchDate = (dateString: string) =>
-  new Intl.DateTimeFormat("en-US", {
+const formatMatchDate = (dateString: string | undefined) => {
+  if (!dateString) return "—"
+  return new Intl.DateTimeFormat("en-US", {
     weekday: "long",
     month: "long",
     day: "numeric",
     year: "numeric",
   }).format(parseDateOnly(dateString))
+}
 
-const formatMatchTime = (timeString: string) => {
+const formatMatchTime = (timeString: string | undefined) => {
+  if (!timeString) return "—"
   const [hours, minutes] = timeString.split(":")
   const date = new Date()
   date.setHours(parseInt(hours, 10), parseInt(minutes, 10))
@@ -145,13 +152,17 @@ export default function MatchDetailPage() {
   })
 
   // Fetch match stats to check if user has submitted
-  const { stats: matchStats } = useMatchStats({
+  const {
+    stats: matchStats,
+    isLoading: isStatsLoading,
+    error: statsError,
+  } = useMatchStats({
     matchId,
     enabled: Boolean(matchId) && Boolean(currentUser?.playerId),
   })
 
   // Check if current user is an attendee
-  const isAttendee = match?.attendees.some(
+  const isAttendee = match?.attendees?.some(
     (a) => a.player.id === currentUser?.playerId
   )
 
@@ -161,8 +172,8 @@ export default function MatchDetailPage() {
   )
   const hasSubmitted = userStats?.hasSubmitted ?? false
 
-  // Show CTA if user is attendee and hasn't submitted
-  const showSubmitCTA = isAttendee && !hasSubmitted
+  // Show CTA if user is attendee and hasn't submitted (and stats have loaded)
+  const showSubmitCTA = isAttendee && !isStatsLoading && !hasSubmitted && !statsError
 
   return (
     <DashboardLayout navItems={NAV_ITEMS} activeNavKey="matches">
@@ -438,7 +449,7 @@ export default function MatchDetailPage() {
                   </div>
                 </div>
 
-                {match.attendees.length === 0 ? (
+                {(match.attendees?.length ?? 0) === 0 ? (
                   <div className="rounded-xl border border-dashed border-teal-200/70 bg-teal-50/40 px-6 py-8 text-center">
                     <Typography
                       variant="body"
@@ -449,7 +460,7 @@ export default function MatchDetailPage() {
                   </div>
                 ) : (
                   <div className="grid gap-2 sm:grid-cols-2">
-                    {match.attendees.map((attendee) => (
+                    {(match.attendees ?? []).map((attendee) => (
                       <AttendeeItem
                         key={attendee.id}
                         name={attendee.player.name}

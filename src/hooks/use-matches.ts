@@ -119,7 +119,12 @@ async function fetchMatches(options: UseMatchesOptions): Promise<{
 
   const queryString = params.toString()
   const response = await fetch(`/api/matches${queryString ? `?${queryString}` : ""}`)
-  const payload = (await response.json().catch(() => null)) as MatchesResponse | null
+  let payload: MatchesResponse | null = null
+  try {
+    payload = (await response.json()) as MatchesResponse
+  } catch {
+    payload = null
+  }
 
   if (!response.ok || !payload?.success) {
     const message = payload?.error || "Failed to fetch matches"
@@ -163,7 +168,7 @@ export function useMatches(options?: UseMatchesOptions): UseMatchesReturn {
   return {
     matches: query.data?.matches ?? [],
     pagination: query.data?.pagination ?? null,
-    seasonId: query.data?.seasonId ?? resolvedOptions.seasonId,
+    seasonId: query.data?.seasonId ?? resolvedOptions.seasonId ?? null,
     isLoading: query.isLoading,
     error: query.error,
     refetch: query.refetch,
