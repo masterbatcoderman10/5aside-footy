@@ -21,6 +21,7 @@ interface PlayerStatRowProps extends React.HTMLAttributes<HTMLDivElement> {
   onApprove?: () => void
   onEdit?: () => void
   onAddStats?: () => void
+  team?: "home" | "away" | null
 }
 
 function PlayerStatRow({
@@ -34,6 +35,7 @@ function PlayerStatRow({
   onApprove,
   onEdit,
   onAddStats,
+  team,
   className,
   ...props
 }: PlayerStatRowProps) {
@@ -53,6 +55,18 @@ function PlayerStatRow({
           <Typography variant="body" className="font-medium truncate">
             {playerName}
           </Typography>
+          {team && (
+            <Badge 
+              variant="outline" 
+              size="sm" 
+              className={cn(
+                "ml-2 shrink-0 border-0", 
+                team === "home" ? "bg-teal-100 text-teal-700" : "bg-bronze-100 text-bronze-700"
+              )}
+            >
+              {team === "home" ? "H" : "A"}
+            </Badge>
+          )}
           {hasSubmitted ? (
             <div className="flex items-center gap-3 mt-1">
               <div className="flex items-center gap-1.5">

@@ -124,6 +124,7 @@ export type Database = {
           id: string
           match_id: string
           player_id: string
+          team: 'home' | 'away' | null
           updated_at: string | null
         }
         Insert: {
@@ -132,6 +133,7 @@ export type Database = {
           id?: string
           match_id: string
           player_id: string
+          team?: 'home' | 'away' | null
           updated_at?: string | null
         }
         Update: {
@@ -140,6 +142,7 @@ export type Database = {
           id?: string
           match_id?: string
           player_id?: string
+          team?: 'home' | 'away' | null
           updated_at?: string | null
         }
         Relationships: [

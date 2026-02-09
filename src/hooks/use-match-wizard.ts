@@ -5,6 +5,7 @@ import { useQueryClient } from "@tanstack/react-query"
 
 type MatchFormat = "5-a-side" | "6-a-side" | "7-a-side"
 type WizardStep = 1 | 2 | 3 | 4
+type TeamAssignment = "home" | "away"
 
 interface MatchWizardData {
   // Step 1: The Event
@@ -19,7 +20,7 @@ interface MatchWizardData {
   oppositionLevel: number
 
   // Step 3: The Roster
-  attendingPlayerIds: string[]
+  teamAssignments: Record<string, TeamAssignment>
 
   // Step 4: The Outcome
   homeScore: number
@@ -45,7 +46,10 @@ interface CreateMatchRequest {
 }
 
 interface RecordAttendanceRequest {
-  player_ids: string[]
+  attendance: Array<{
+    playerId: string
+    team: TeamAssignment
+  }>
 }
 
 export interface UseMatchWizardReturn {
@@ -72,7 +76,7 @@ export interface UseMatchWizardReturn {
   setFormat: (format: MatchFormat) => void
   setIntensityLevel: (level: number) => void
   setOppositionLevel: (level: number) => void
-  togglePlayerAttendance: (playerId: string) => void
+  cyclePlayerTeam: (playerId: string) => void
   selectAllPlayers: (playerIds: string[]) => void
   clearAllPlayers: () => void
   setHomeScore: (score: number) => void
@@ -152,7 +156,7 @@ const DEFAULT_STATE: MatchWizardState = {
     format: "5-a-side",
     intensityLevel: 3,
     oppositionLevel: 3,
-    attendingPlayerIds: [],
+    teamAssignments: {},
     homeScore: 0,
     awayScore: 0,
   },
@@ -177,7 +181,7 @@ export function useMatchWizard(): UseMatchWizardReturn {
       case 2:
         return true // Always true (has defaults)
       case 3:
-        return state.data.attendingPlayerIds.length > 0
+        return Object.keys(state.data.teamAssignments).length > 0
       case 4:
         return true // Always true (scores default to 0)
       default:
@@ -277,30 +281,48 @@ export function useMatchWizard(): UseMatchWizardReturn {
     }))
   }, [])
 
-  const togglePlayerAttendance = useCallback((playerId: string) => {
+  const cyclePlayerTeam = useCallback((playerId: string) => {
     setState((prev) => {
-      const currentIds = prev.data.attendingPlayerIds
-      const newIds = currentIds.includes(playerId)
-        ? currentIds.filter((id) => id !== playerId)
-        : [...currentIds, playerId]
+      const currentAssignments = prev.data.teamAssignments
+      const currentTeam = currentAssignments[playerId]
+      let nextAssignments = { ...currentAssignments }
+
+      if (!currentTeam) {
+        nextAssignments[playerId] = "home"
+      } else if (currentTeam === "home") {
+        nextAssignments[playerId] = "away"
+      } else {
+        const { [playerId]: removed, ...rest } = currentAssignments
+        void removed
+        nextAssignments = rest
+      }
+
       return {
         ...prev,
-        data: { ...prev.data, attendingPlayerIds: newIds },
+        data: { ...prev.data, teamAssignments: nextAssignments },
       }
     })
   }, [])
 
   const selectAllPlayers = useCallback((playerIds: string[]) => {
+    const assignments = playerIds.reduce<Record<string, TeamAssignment>>(
+      (acc, playerId) => {
+        acc[playerId] = "home"
+        return acc
+      },
+      {}
+    )
+
     setState((prev) => ({
       ...prev,
-      data: { ...prev.data, attendingPlayerIds: playerIds },
+      data: { ...prev.data, teamAssignments: assignments },
     }))
   }, [])
 
   const clearAllPlayers = useCallback(() => {
     setState((prev) => ({
       ...prev,
-      data: { ...prev.data, attendingPlayerIds: [] },
+      data: { ...prev.data, teamAssignments: {} },
     }))
   }, [])
 
@@ -317,6 +339,28 @@ export function useMatchWizard(): UseMatchWizardReturn {
       data: { ...prev.data, awayScore: score },
     }))
   }, [])
+
+  const normalizeTeamAssignments = useCallback(
+    (assignments: Record<string, TeamAssignment>) => {
+      const entries = Object.entries(assignments)
+      if (entries.length === 0) return assignments
+
+      const homeCount = entries.filter(([, team]) => team === "home").length
+      const awayCount = entries.filter(([, team]) => team === "away").length
+
+      const shouldSwap =
+        awayCount > homeCount ||
+        (homeCount === awayCount && homeCount > 0 && Math.random() > 0.5)
+
+      if (!shouldSwap) return assignments
+
+      return entries.reduce<Record<string, TeamAssignment>>((acc, [playerId, team]) => {
+        acc[playerId] = team === "home" ? "away" : "home"
+        return acc
+      }, {})
+    },
+    []
+  )
 
   // Submission
   const submitMatch = useCallback(async (): Promise<boolean> => {
@@ -358,9 +402,15 @@ export function useMatchWizard(): UseMatchWizardReturn {
       const matchId = matchData.data.id
 
       // Step 2: Record attendance if there are attending players
-      if (state.data.attendingPlayerIds.length > 0) {
+      const normalizedAssignments = normalizeTeamAssignments(state.data.teamAssignments)
+      const attendanceEntries = Object.entries(normalizedAssignments)
+
+      if (attendanceEntries.length > 0) {
         const attendanceRequest: RecordAttendanceRequest = {
-          player_ids: state.data.attendingPlayerIds,
+          attendance: attendanceEntries.map(([playerId, team]) => ({
+            playerId,
+            team,
+          })),
         }
 
         const attendanceResponse = await fetch(
@@ -391,7 +441,7 @@ export function useMatchWizard(): UseMatchWizardReturn {
       }))
       return false
     }
-  }, [state.data, queryClient])
+  }, [state.data, queryClient, normalizeTeamAssignments])
 
   return {
     currentStep: state.currentStep,
@@ -410,7 +460,7 @@ export function useMatchWizard(): UseMatchWizardReturn {
     setFormat,
     setIntensityLevel,
     setOppositionLevel,
-    togglePlayerAttendance,
+    cyclePlayerTeam,
     selectAllPlayers,
     clearAllPlayers,
     setHomeScore,

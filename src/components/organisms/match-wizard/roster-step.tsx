@@ -8,15 +8,15 @@ import { usePlayers } from "@/hooks/use-players"
 import { cn } from "@/lib/utils"
 
 interface RosterStepProps {
-  attendingPlayerIds: string[]
-  onTogglePlayer: (playerId: string) => void
+  teamAssignments: Record<string, "home" | "away">
+  onCyclePlayer: (playerId: string) => void
   onSelectAll: (playerIds: string[]) => void
   onClearAll: () => void
 }
 
 export function RosterStep({
-  attendingPlayerIds,
-  onTogglePlayer,
+  teamAssignments,
+  onCyclePlayer,
   onSelectAll,
   onClearAll,
 }: RosterStepProps) {
@@ -47,8 +47,8 @@ export function RosterStep({
     <div className="h-full">
       <PlayerSelectGrid
         players={players}
-        selectedPlayerIds={attendingPlayerIds}
-        onTogglePlayer={onTogglePlayer}
+        teamAssignments={teamAssignments}
+        onCyclePlayer={onCyclePlayer}
         onSelectAll={() => onSelectAll(players.map((p) => p.id))}
         onClearAll={onClearAll}
         isLoading={isLoading}

@@ -309,13 +309,13 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 ### 6.5.1 Squad Allocation UI
 **Dependency:** 6.5.0
 
-- [ ] Update `PlayerSelectCard` with team color variants (teal=Home, bronze=Away)
-- [ ] Implement tap-cycle logic (Home -> Away -> Not attending -> Home)
-- [ ] Add team indicator badge ("H" or "A") to player cards
-- [ ] Auto-assign home team logic (majority = home, tie = random)
-- [ ] Update wizard Step 3 header/instructions
-- [ ] Update `useMatchWizard` state shape for team assignments
-- [ ] Integrate with attendance API on submit
+- [x] Update `PlayerSelectCard` with team color variants (teal=Home, bronze=Away)
+- [x] Implement tap-cycle logic (Home -> Away -> Not attending -> Home)
+- [x] Add team indicator badge ("H" or "A") to player cards
+- [x] Auto-assign home team logic (majority = home, tie = random)
+- [x] Update wizard Step 3 header/instructions
+- [x] Update `useMatchWizard` state shape for team assignments
+- [x] Integrate with attendance API on submit
 
 ### 6.5.2 Match Details Consolidation
 **Dependency:** Phase 6 Stream B
@@ -329,17 +329,17 @@ This document outlines the complete development roadmap for the 5Aside Footy app
 ### 6.5.3 Goal Counter Animation
 **Dependency:** 6.5.0
 
-- [ ] Create `GoalpostSvg` component (teal frame, diamond net pattern)
-- [ ] Create `FootballSvg` component (bronze/orange colors from asset)
-- [ ] Create `GoalAnimation` component (ball trajectory + net interaction)
-- [ ] Create `GoalCounter` organism (goalpost + ball + count display)
-- [ ] Implement hat-trick milestone system (special animation at 3, 6, 9... goals)
-  - [ ] Particle burst animation
-  - [ ] Number color progression (white -> bronze-400 -> bronze-500 -> bronze-600)
-  - [ ] Scale + glow celebration effect
-- [ ] Integrate into stats wizard Screen 2 (replace plain counter for goals)
+- [x] Create `GoalpostSvg` component (teal frame, diamond net pattern)
+- [x] Create `FootballSvg` component (bronze/orange colors from asset)
+- [x] Create `GoalAnimation` component (ball trajectory + net interaction)
+- [x] Create `GoalCounter` organism (goalpost + ball + count display)
+- [x] Implement hat-trick milestone system (special animation at 3, 6, 9... goals)
+  - [x] Particle burst animation
+  - [x] Number color progression (white -> bronze-400 -> bronze-500 -> bronze-600)
+  - [x] Scale + glow celebration effect
+- [x] Integrate into stats wizard Screen 2 (replace plain counter for goals)
 - [ ] Add haptic feedback on goal (optional)
-- [ ] Add net ripple effect (nice-to-have)
+- [x] Add net ripple effect (nice-to-have)
 
 ---
 

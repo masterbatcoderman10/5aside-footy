@@ -4,13 +4,12 @@ import { SupabaseClient } from "@supabase/supabase-js"
  * Goal validation error structure
  */
 export interface GoalValidationError {
-  code: "GOALS_EXCEED_MATCH_SCORE"
+  code: "HOME_GOALS_EXCEED_SCORE" | "AWAY_GOALS_EXCEED_SCORE"
   message: string
   details: {
-    totalReportedGoals: number
-    matchHomeScore: number
-    yourGoals: number
-    remainingGoalsToReport: number
+    team: "home" | "away"
+    reportedGoals: number
+    maxAllowed: number
   }
 }
 
@@ -20,9 +19,10 @@ export interface GoalValidationError {
 export interface GoalValidationResult {
   valid: boolean
   error?: GoalValidationError
-  totalReportedGoals: number
-  remainingGoalsToReport: number
-  matchHomeScore: number
+  homeTeamGoals: number
+  awayTeamGoals: number
+  homeScore: number
+  awayScore: number
 }
 
 /**
@@ -78,13 +78,55 @@ export function validatePositions(positions: unknown): { valid: boolean; error?:
 }
 
 /**
- * Get the total reported goals for a match
+ * Get player team assignments for a match
  */
-export async function getTotalReportedGoals(
+export async function getPlayerTeamAssignments(
+  supabase: SupabaseClient,
+  matchId: string
+): Promise<{ assignments: Map<string, "home" | "away">; error?: string }> {
+  const { data: attendance, error } = await supabase
+    .from("match_attendance")
+    .select("player_id, team")
+    .eq("match_id", matchId)
+
+  if (error) {
+    console.error("Error fetching match attendance:", error)
+    return { assignments: new Map(), error: "Failed to fetch player team assignments" }
+  }
+
+  const assignments = new Map<string, "home" | "away">()
+  attendance?.forEach((a) => {
+    if (a.team === "home" || a.team === "away") {
+      assignments.set(a.player_id, a.team)
+    }
+  })
+
+  return { assignments }
+}
+
+/**
+ * Get per-team reported goals for a match
+ */
+export async function getPerTeamReportedGoals(
   supabase: SupabaseClient,
   matchId: string,
   excludePlayerId?: string
-): Promise<{ total: number; error?: string }> {
+): Promise<{
+  homeTeamGoals: number
+  awayTeamGoals: number
+  error?: string
+}> {
+  // Get player team assignments
+  const { assignments, error: assignmentsError } = await getPlayerTeamAssignments(
+    supabase,
+    matchId
+  )
+
+  if (assignmentsError) {
+    return { homeTeamGoals: 0, awayTeamGoals: 0, error: assignmentsError }
+  }
+
+  // Get stats with goals
   const { data: stats, error } = await supabase
     .from("match_stats")
     .select("goals, player_id")
@@ -92,14 +134,25 @@ export async function getTotalReportedGoals(
 
   if (error) {
     console.error("Error fetching match stats:", error)
-    return { total: 0, error: "Failed to fetch match stats" }
+    return { homeTeamGoals: 0, awayTeamGoals: 0, error: "Failed to fetch match stats" }
   }
 
-  const total = (stats || [])
-    .filter((s) => !excludePlayerId || s.player_id !== excludePlayerId)
-    .reduce((sum, s) => sum + (s.goals || 0), 0)
+  let homeTeamGoals = 0
+  let awayTeamGoals = 0
 
-  return { total }
+  stats?.forEach((stat) => {
+    if (excludePlayerId && stat.player_id === excludePlayerId) {
+      return
+    }
+    const team = assignments.get(stat.player_id)
+    if (team === "home") {
+      homeTeamGoals += stat.goals || 0
+    } else if (team === "away") {
+      awayTeamGoals += stat.goals || 0
+    }
+  })
+
+  return { homeTeamGoals, awayTeamGoals }
 }
 
 /**
@@ -108,18 +161,20 @@ export async function getTotalReportedGoals(
  * @param supabase - Supabase client
  * @param matchId - Match ID to validate against
  * @param newGoals - Number of goals being added
+ * @param playerTeam - Team of the player submitting stats ('home' or 'away')
  * @param excludePlayerId - Optional player ID to exclude from current total (for updates)
  */
 export async function validateGoalCount(
   supabase: SupabaseClient,
   matchId: string,
   newGoals: number,
+  playerTeam: "home" | "away",
   excludePlayerId?: string
 ): Promise<GoalValidationResult> {
-  // Get match details
+  // Get match details including both scores
   const { data: match, error: matchError } = await supabase
     .from("matches")
-    .select("home_score")
+    .select("home_score, away_score")
     .eq("id", matchId)
     .is("deleted_at", null)
     .single()
@@ -128,77 +183,100 @@ export async function validateGoalCount(
     return {
       valid: false,
       error: {
-        code: "GOALS_EXCEED_MATCH_SCORE",
+        code: "HOME_GOALS_EXCEED_SCORE",
         message: "Match not found",
         details: {
-          totalReportedGoals: 0,
-          matchHomeScore: 0,
-          yourGoals: newGoals,
-          remainingGoalsToReport: 0,
+          team: "home",
+          reportedGoals: newGoals,
+          maxAllowed: 0,
         },
       },
-      totalReportedGoals: 0,
-      remainingGoalsToReport: 0,
-      matchHomeScore: 0,
+      homeTeamGoals: 0,
+      awayTeamGoals: 0,
+      homeScore: 0,
+      awayScore: 0,
     }
   }
 
-  const matchHomeScore = match.home_score || 0
+  const homeScore = match.home_score || 0
+  const awayScore = match.away_score || 0
 
-  // Get current total goals
-  const { total: currentTotal, error: totalError } = await getTotalReportedGoals(
-    supabase,
-    matchId,
-    excludePlayerId
-  )
+  // Get current per-team goals
+  const {
+    homeTeamGoals: currentHomeGoals,
+    awayTeamGoals: currentAwayGoals,
+    error: goalsError,
+  } = await getPerTeamReportedGoals(supabase, matchId, excludePlayerId)
 
-  if (totalError) {
+  if (goalsError) {
     return {
       valid: false,
       error: {
-        code: "GOALS_EXCEED_MATCH_SCORE",
-        message: totalError,
+        code: playerTeam === "home" ? "HOME_GOALS_EXCEED_SCORE" : "AWAY_GOALS_EXCEED_SCORE",
+        message: goalsError,
         details: {
-          totalReportedGoals: currentTotal,
-          matchHomeScore,
-          yourGoals: newGoals,
-          remainingGoalsToReport: Math.max(0, matchHomeScore - currentTotal),
+          team: playerTeam,
+          reportedGoals: newGoals,
+          maxAllowed: playerTeam === "home" ? homeScore : awayScore,
         },
       },
-      totalReportedGoals: currentTotal,
-      remainingGoalsToReport: Math.max(0, matchHomeScore - currentTotal),
-      matchHomeScore,
+      homeTeamGoals: currentHomeGoals,
+      awayTeamGoals: currentAwayGoals,
+      homeScore,
+      awayScore,
     }
   }
 
-  const newTotalGoals = currentTotal + newGoals
-  const remainingGoalsToReport = Math.max(0, matchHomeScore - currentTotal)
+  // Calculate new totals based on player's team
+  const newHomeTeamGoals = playerTeam === "home" ? currentHomeGoals + newGoals : currentHomeGoals
+  const newAwayTeamGoals = playerTeam === "away" ? currentAwayGoals + newGoals : currentAwayGoals
 
-  // Check if new total would exceed match score
-  if (newTotalGoals > matchHomeScore) {
+  // Validate home team goals
+  if (newHomeTeamGoals > homeScore) {
     return {
       valid: false,
       error: {
-        code: "GOALS_EXCEED_MATCH_SCORE",
-        message: `Total reported goals (${newTotalGoals}) would exceed match score (${matchHomeScore}). Please adjust your goal count.`,
+        code: "HOME_GOALS_EXCEED_SCORE",
+        message: `Home team reported goals (${newHomeTeamGoals}) would exceed home score (${homeScore}). Please adjust your goal count.`,
         details: {
-          totalReportedGoals: currentTotal,
-          matchHomeScore,
-          yourGoals: newGoals,
-          remainingGoalsToReport,
+          team: "home",
+          reportedGoals: newHomeTeamGoals,
+          maxAllowed: homeScore,
         },
       },
-      totalReportedGoals: currentTotal,
-      remainingGoalsToReport,
-      matchHomeScore,
+      homeTeamGoals: currentHomeGoals,
+      awayTeamGoals: currentAwayGoals,
+      homeScore,
+      awayScore,
+    }
+  }
+
+  // Validate away team goals
+  if (newAwayTeamGoals > awayScore) {
+    return {
+      valid: false,
+      error: {
+        code: "AWAY_GOALS_EXCEED_SCORE",
+        message: `Away team reported goals (${newAwayTeamGoals}) would exceed away score (${awayScore}). Please adjust your goal count.`,
+        details: {
+          team: "away",
+          reportedGoals: newAwayTeamGoals,
+          maxAllowed: awayScore,
+        },
+      },
+      homeTeamGoals: currentHomeGoals,
+      awayTeamGoals: currentAwayGoals,
+      homeScore,
+      awayScore,
     }
   }
 
   return {
     valid: true,
-    totalReportedGoals: currentTotal,
-    remainingGoalsToReport: Math.max(0, matchHomeScore - newTotalGoals),
-    matchHomeScore,
+    homeTeamGoals: newHomeTeamGoals,
+    awayTeamGoals: newAwayTeamGoals,
+    homeScore,
+    awayScore,
   }
 }
 

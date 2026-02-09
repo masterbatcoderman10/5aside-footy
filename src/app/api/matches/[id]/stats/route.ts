@@ -52,6 +52,59 @@ function validatePositions(positions: unknown): { valid: boolean; error?: string
 }
 
 /**
+ * Get player team assignments for a match
+ */
+async function getPlayerTeamAssignments(
+  supabase: ReturnType<typeof createSupabaseRouteClient>["supabase"],
+  matchId: string
+): Promise<Map<string, "home" | "away">> {
+  const { data: attendance, error } = await supabase
+    .from("match_attendance")
+    .select("player_id, team")
+    .eq("match_id", matchId)
+
+  if (error) {
+    console.error("Error fetching match attendance:", error)
+    return new Map()
+  }
+
+  const assignments = new Map<string, "home" | "away">()
+  attendance?.forEach((a) => {
+    if (a.team === "home" || a.team === "away") {
+      assignments.set(a.player_id, a.team)
+    }
+  })
+
+  return assignments
+}
+
+/**
+ * Calculate per-team reported goals
+ */
+function calculatePerTeamGoals(
+  stats: { goals: number | null; player_id: string }[],
+  teamAssignments: Map<string, "home" | "away">,
+  excludePlayerId?: string
+): { homeTeamGoals: number; awayTeamGoals: number } {
+  let homeTeamGoals = 0
+  let awayTeamGoals = 0
+
+  stats.forEach((stat) => {
+    if (excludePlayerId && stat.player_id === excludePlayerId) {
+      return
+    }
+    const team = teamAssignments.get(stat.player_id)
+    if (team === "home") {
+      homeTeamGoals += stat.goals || 0
+    } else if (team === "away") {
+      awayTeamGoals += stat.goals || 0
+    }
+  })
+
+  return { homeTeamGoals, awayTeamGoals }
+}
+
+/**
  * POST /api/matches/[id]/stats
  * Submit player's own stats for a match they attended
  */
@@ -92,10 +145,10 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     const playerId = userRecord.player_id
 
-    // Check if player attended the match
+    // Check if player attended the match and get their team
     const { data: attendance, error: attendanceError } = await supabase
       .from("match_attendance")
-      .select("id")
+      .select("id, team")
       .eq("match_id", matchId)
       .eq("player_id", playerId)
       .eq("attended", true)
@@ -113,6 +166,22 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
         { status: 403 }
       )
     }
+
+    // Validate player team assignment
+    if (!attendance.team || (attendance.team !== "home" && attendance.team !== "away")) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: {
+            code: "NO_TEAM_ASSIGNMENT",
+            message: "You are not assigned to a team for this match",
+          },
+        },
+        { status: 403 }
+      )
+    }
+
+    const playerTeam = attendance.team as "home" | "away"
 
     // Check if player already submitted stats
     const { data: existingStats } = await supabase
@@ -234,10 +303,13 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       }
     }
 
-    // Get current total reported goals for this match
+    // Get player team assignments for per-team goal validation
+    const teamAssignments = await getPlayerTeamAssignments(supabase, matchId)
+
+    // Get current stats for per-team goal calculation
     const { data: currentStats, error: statsQueryError } = await supabase
       .from("match_stats")
-      .select("goals")
+      .select("goals, player_id")
       .eq("match_id", matchId)
 
     if (statsQueryError) {
@@ -248,22 +320,50 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       )
     }
 
-    const currentTotalGoals = (currentStats || []).reduce((sum, s) => sum + (s.goals || 0), 0)
-    const newTotalGoals = currentTotalGoals + body.goals
-    const matchHomeScore = match.home_score || 0
+    // Calculate current per-team goals
+    const { homeTeamGoals: currentHomeGoals, awayTeamGoals: currentAwayGoals } = calculatePerTeamGoals(
+      currentStats || [],
+      teamAssignments
+    )
 
-    // BLOCKING: Reject if total goals exceed match score
-    if (newTotalGoals > matchHomeScore) {
+    const homeScore = match.home_score || 0
+    const awayScore = match.away_score || 0
+
+    // Calculate new totals based on player's team
+    const newHomeTeamGoals = playerTeam === "home" ? currentHomeGoals + body.goals : currentHomeGoals
+    const newAwayTeamGoals = playerTeam === "away" ? currentAwayGoals + body.goals : currentAwayGoals
+
+    // Validate home team goals don't exceed home score
+    if (newHomeTeamGoals > homeScore) {
       return NextResponse.json(
         {
           success: false,
           error: {
-            code: "GOALS_EXCEED_MATCH_SCORE",
-            message: `Total reported goals (${newTotalGoals}) would exceed match score (${matchHomeScore}). Please adjust your goal count.`,
+            code: "HOME_GOALS_EXCEED_SCORE",
+            message: `Home team reported goals (${newHomeTeamGoals}) would exceed home score (${homeScore}). Please adjust your goal count.`,
             details: {
-              totalReportedGoals: currentTotalGoals,
-              matchHomeScore,
-              yourGoals: body.goals,
+              team: "home",
+              reportedGoals: newHomeTeamGoals,
+              maxAllowed: homeScore,
+            },
+          },
+        },
+        { status: 400 }
+      )
+    }
+
+    // Validate away team goals don't exceed away score
+    if (newAwayTeamGoals > awayScore) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: {
+            code: "AWAY_GOALS_EXCEED_SCORE",
+            message: `Away team reported goals (${newAwayTeamGoals}) would exceed away score (${awayScore}). Please adjust your goal count.`,
+            details: {
+              team: "away",
+              reportedGoals: newAwayTeamGoals,
+              maxAllowed: awayScore,
             },
           },
         },
@@ -358,11 +458,12 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       return NextResponse.json({ error: "Match not found" }, { status: 404 })
     }
 
-    // Get all attending players
+    // Get all attending players with their team assignments
     const { data: attendees, error: attendeesError } = await supabase
       .from("match_attendance")
       .select(`
         player_id,
+        team,
         player:players(id, name, nickname, profile_picture)
       `)
       .eq("match_id", matchId)
@@ -405,10 +506,23 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     // Build stats map for quick lookup
     const statsMap = new Map(stats?.map((s) => [s.player_id, s]) || [])
 
-    // Calculate totals
-    const totalReportedGoals = (stats || []).reduce((sum, s) => sum + (s.goals || 0), 0)
-    const matchHomeScore = match.home_score || 0
-    const remainingGoalsToReport = Math.max(0, matchHomeScore - totalReportedGoals)
+    // Calculate per-team totals
+    let homeTeamGoals = 0
+    let awayTeamGoals = 0
+
+    attendees?.forEach((attendee) => {
+      const stat = statsMap.get(attendee.player_id)
+      if (stat) {
+        if (attendee.team === "home") {
+          homeTeamGoals += stat.goals || 0
+        } else if (attendee.team === "away") {
+          awayTeamGoals += stat.goals || 0
+        }
+      }
+    })
+
+    const homeScore = match.home_score || 0
+    const awayScore = match.away_score || 0
 
     // Build response with all attendees and their stats
     const playerStats = (attendees || []).map((a) => {
@@ -420,6 +534,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
         playerId: a.player_id,
         playerName: playerData?.nickname || playerData?.name || "Unknown",
         playerAvatar: playerData?.profile_picture || null,
+        team: a.team,
         goals: stat?.goals || 0,
         assists: stat?.assists || 0,
         positions: stat?.positions || [],
@@ -439,8 +554,10 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       matchId,
       homeScore: match.home_score,
       awayScore: match.away_score,
-      totalReportedGoals,
-      remainingGoalsToReport,
+      homeTeamGoals,
+      awayTeamGoals,
+      homeGoalsRemaining: Math.max(0, homeScore - homeTeamGoals),
+      awayGoalsRemaining: Math.max(0, awayScore - awayTeamGoals),
       stats: playerStats,
     })
 

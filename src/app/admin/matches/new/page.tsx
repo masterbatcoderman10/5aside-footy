@@ -55,8 +55,8 @@ function renderStepContent(wizard: ReturnType<typeof useMatchWizard>) {
     case 3:
       return (
         <RosterStep
-          attendingPlayerIds={wizard.data.attendingPlayerIds}
-          onTogglePlayer={wizard.togglePlayerAttendance}
+          teamAssignments={wizard.data.teamAssignments}
+          onCyclePlayer={wizard.cyclePlayerTeam}
           onSelectAll={wizard.selectAllPlayers}
           onClearAll={wizard.clearAllPlayers}
         />
@@ -66,7 +66,7 @@ function renderStepContent(wizard: ReturnType<typeof useMatchWizard>) {
         <OutcomeStep
           homeScore={wizard.data.homeScore}
           awayScore={wizard.data.awayScore}
-          attendingCount={wizard.data.attendingPlayerIds.length}
+          attendingCount={Object.keys(wizard.data.teamAssignments).length}
           onHomeScoreChange={wizard.setHomeScore}
           onAwayScoreChange={wizard.setAwayScore}
         />

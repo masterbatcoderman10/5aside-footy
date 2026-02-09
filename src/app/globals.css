@@ -43,6 +43,18 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Bronze Color Palette */
+  --color-bronze-50: var(--bronze-50);
+  --color-bronze-100: var(--bronze-100);
+  --color-bronze-200: var(--bronze-200);
+  --color-bronze-300: var(--bronze-300);
+  --color-bronze-400: var(--bronze-400);
+  --color-bronze-500: var(--bronze-500);
+  --color-bronze-600: var(--bronze-600);
+  --color-bronze-700: var(--bronze-700);
+  --color-bronze-800: var(--bronze-800);
+  --color-bronze-900: var(--bronze-900);
 }
 
 :root {
@@ -87,6 +99,18 @@
   --sidebar-accent-foreground: #0f766e;
   --sidebar-border: #99f6e4;
   --sidebar-ring: #14b8a6;
+
+  /* Bronze/Orange Secondary Palette */
+  --bronze-50: #fef7ed;
+  --bronze-100: #fdecd6;
+  --bronze-200: #fad5ac;
+  --bronze-300: #f6b878;
+  --bronze-400: #f19141;
+  --bronze-500: #ed7520;
+  --bronze-600: #de5a16;
+  --bronze-700: #b84315;
+  --bronze-800: #933619;
+  --bronze-900: #772f18;
 }
 
 @layer base {

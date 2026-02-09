@@ -91,38 +91,136 @@ export function MatchStatsOverview({
             <GoalValidationAlert
               totalReported={stats.totalReportedGoals}
               matchScore={stats.homeScore}
-              remaining={stats.remainingGoalsToReport}
+              remaining={stats.homeScore - stats.totalReportedGoals}
             />
           )}
         </div>
       </CardHeader>
-      <CardContent className="space-y-3">
-        {stats.stats.map((playerStat) => (
-          <PlayerStatRow
-            key={playerStat.playerId}
-            playerName={playerStat.playerName}
-            avatarSrc={playerStat.playerAvatar}
-            goals={playerStat.goals}
-            assists={playerStat.assists}
-            positions={playerStat.positions}
-            hasSubmitted={playerStat.hasSubmitted}
-            isApproved={false} // TODO: Update when approval API is ready
-            onAddStats={
-              !playerStat.hasSubmitted && onAddStats
-                ? () => onAddStats(playerStat.playerId)
-                : undefined
-            }
-            onClick={
-              onPlayerClick
-                ? () => onPlayerClick(playerStat.playerId)
-                : undefined
-            }
-            className={cn(
-              playerStat.playerId === currentPlayerId &&
-                "ring-2 ring-teal-500/30"
+      <CardContent className="space-y-6">
+        <div className="grid gap-6 md:grid-cols-2">
+          {/* Home Team */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 pb-2 border-b border-teal-100">
+              <Typography variant="h4" className="text-teal-800">
+                Home Team
+              </Typography>
+              <div className="px-2 py-0.5 rounded-full bg-teal-100 text-teal-700 text-xs font-semibold">
+                {stats.stats.filter(s => s.team === 'home').length}
+              </div>
+            </div>
+            {stats.stats.filter(s => s.team === 'home').map((playerStat) => (
+              <PlayerStatRow
+                key={playerStat.playerId}
+                playerName={playerStat.playerName}
+                avatarSrc={playerStat.playerAvatar}
+                goals={playerStat.goals}
+                assists={playerStat.assists}
+                positions={playerStat.positions}
+                hasSubmitted={playerStat.hasSubmitted}
+                team="home"
+                isApproved={false}
+                onAddStats={
+                  !playerStat.hasSubmitted && onAddStats
+                    ? () => onAddStats(playerStat.playerId)
+                    : undefined
+                }
+                onClick={
+                  onPlayerClick
+                    ? () => onPlayerClick(playerStat.playerId)
+                    : undefined
+                }
+                className={cn(
+                  playerStat.playerId === currentPlayerId &&
+                    "ring-2 ring-teal-500/30"
+                )}
+              />
+            ))}
+            {stats.stats.filter(s => s.team === 'home').length === 0 && (
+              <Typography variant="caption" className="text-muted-foreground italic pl-2">
+                No players assigned to home team
+              </Typography>
             )}
-          />
-        ))}
+          </div>
+
+          {/* Away Team */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 pb-2 border-b border-bronze-200">
+              <Typography variant="h4" className="text-bronze-800">
+                Away Team
+              </Typography>
+              <div className="px-2 py-0.5 rounded-full bg-bronze-100 text-bronze-700 text-xs font-semibold">
+                {stats.stats.filter(s => s.team === 'away').length}
+              </div>
+            </div>
+            {stats.stats.filter(s => s.team === 'away').map((playerStat) => (
+              <PlayerStatRow
+                key={playerStat.playerId}
+                playerName={playerStat.playerName}
+                avatarSrc={playerStat.playerAvatar}
+                goals={playerStat.goals}
+                assists={playerStat.assists}
+                positions={playerStat.positions}
+                hasSubmitted={playerStat.hasSubmitted}
+                team="away"
+                isApproved={false}
+                onAddStats={
+                  !playerStat.hasSubmitted && onAddStats
+                    ? () => onAddStats(playerStat.playerId)
+                    : undefined
+                }
+                onClick={
+                  onPlayerClick
+                    ? () => onPlayerClick(playerStat.playerId)
+                    : undefined
+                }
+                className={cn(
+                  playerStat.playerId === currentPlayerId &&
+                    "ring-2 ring-bronze-500/30"
+                )}
+              />
+            ))}
+             {stats.stats.filter(s => s.team === 'away').length === 0 && (
+              <Typography variant="caption" className="text-muted-foreground italic pl-2">
+                No players assigned to away team
+              </Typography>
+            )}
+          </div>
+        </div>
+
+        {/* Unassigned Players (fallback) */}
+        {stats.stats.filter(s => !s.team).length > 0 && (
+           <div className="space-y-3 mt-6 pt-4 border-t border-slate-100">
+            <Typography variant="h4" className="text-slate-600">
+              Unassigned
+            </Typography>
+            {stats.stats.filter(s => !s.team).map((playerStat) => (
+              <PlayerStatRow
+                key={playerStat.playerId}
+                playerName={playerStat.playerName}
+                avatarSrc={playerStat.playerAvatar}
+                goals={playerStat.goals}
+                assists={playerStat.assists}
+                positions={playerStat.positions}
+                hasSubmitted={playerStat.hasSubmitted}
+                isApproved={false}
+                onAddStats={
+                  !playerStat.hasSubmitted && onAddStats
+                    ? () => onAddStats(playerStat.playerId)
+                    : undefined
+                }
+                onClick={
+                  onPlayerClick
+                    ? () => onPlayerClick(playerStat.playerId)
+                    : undefined
+                }
+                className={cn(
+                  playerStat.playerId === currentPlayerId &&
+                    "ring-2 ring-slate-500/30"
+                )}
+              />
+             ))}
+           </div>
+        )}
       </CardContent>
     </Card>
   )

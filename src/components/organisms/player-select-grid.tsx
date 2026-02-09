@@ -13,10 +13,12 @@ interface Player {
   profilePicture: string | null
 }
 
+type TeamAssignment = "home" | "away"
+
 interface PlayerSelectGridProps {
   players: Player[]
-  selectedPlayerIds: string[]
-  onTogglePlayer: (playerId: string) => void
+  teamAssignments: Record<string, TeamAssignment>
+  onCyclePlayer: (playerId: string) => void
   onSelectAll: () => void
   onClearAll: () => void
   isLoading?: boolean
@@ -42,8 +44,8 @@ function PlayerCardSkeleton() {
 
 export function PlayerSelectGrid({
   players,
-  selectedPlayerIds,
-  onTogglePlayer,
+  teamAssignments,
+  onCyclePlayer,
   onSelectAll,
   onClearAll,
   isLoading = false,
@@ -54,40 +56,60 @@ export function PlayerSelectGrid({
     return [...players].sort((a, b) => a.name.localeCompare(b.name))
   }, [players])
 
+  const teamValues = Object.values(teamAssignments)
+  const homeCount = teamValues.filter((team) => team === "home").length
+  const awayCount = teamValues.filter((team) => team === "away").length
+  const assignedCount = homeCount + awayCount
+  const notPlayingCount = Math.max(0, players.length - assignedCount)
+
   // Determine button states
-  const allSelected = players.length > 0 && selectedPlayerIds.length === players.length
-  const noneSelected = selectedPlayerIds.length === 0
+  const allSelected = players.length > 0 && assignedCount === players.length
+  const noneSelected = assignedCount === 0
 
   return (
     <div className={cn("space-y-4", className)}>
       {/* Header Row */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col gap-2">
         {/* Title with selected count */}
-        <div className="flex items-center gap-2">
-          <Typography variant="h3">Roster</Typography>
-          <Typography variant="body" className="text-muted-foreground">
-            ({selectedPlayerIds.length} selected)
-          </Typography>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Typography variant="h3">Squad Allocation</Typography>
+            <Typography variant="body" className="text-muted-foreground">
+              ({assignedCount} selected)
+            </Typography>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onSelectAll}
+              disabled={allSelected || isLoading}
+            >
+              Select All
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onClearAll}
+              disabled={noneSelected || isLoading}
+            >
+              Clear
+            </Button>
+          </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex items-center gap-1">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onSelectAll}
-            disabled={allSelected || isLoading}
-          >
-            Select All
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onClearAll}
-            disabled={noneSelected || isLoading}
-          >
-            Clear
-          </Button>
+        <div className="flex flex-wrap items-center gap-3">
+          <Typography variant="caption" className="text-muted-foreground">
+            Tap to assign:{" "}
+            <span className="text-primary font-semibold">Home</span> /{" "}
+            <span className="text-bronze-500 font-semibold">Away</span>. Tap
+            again to clear.
+          </Typography>
+          <Typography variant="caption" className="text-muted-foreground">
+            Home {homeCount} · Away {awayCount} · Not Playing {notPlayingCount}
+          </Typography>
         </div>
       </div>
 
@@ -113,8 +135,8 @@ export function PlayerSelectGrid({
             <PlayerSelectCard
               key={player.id}
               player={player}
-              isSelected={selectedPlayerIds.includes(player.id)}
-              onToggle={() => onTogglePlayer(player.id)}
+              team={teamAssignments[player.id] ?? null}
+              onToggle={() => onCyclePlayer(player.id)}
             />
           ))}
         </div>

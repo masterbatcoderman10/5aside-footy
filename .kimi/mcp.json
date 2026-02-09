@@ -1,14 +1,5 @@
 {
   "mcpServers": {
-    "pencil": {
-      "command": "c:\\Users\\Mohammed Ali\\.antigravity\\extensions\\highagency.pencildev-0.6.20-universal\\out\\mcp-server-windows-x64.exe",
-      "args": [
-        "--ws-port",
-        "64883"
-      ],
-      "env": {},
-      "type": "stdio"
-    },
     "vibe_kanban": {
       "command": "npx",
       "args": [

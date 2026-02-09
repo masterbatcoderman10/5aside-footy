@@ -17,6 +17,7 @@ export interface PlayerMatchStat {
   positions: string[]
   hasSubmitted: boolean
   submittedAt: string | null
+  team: "home" | "away" | null
   bestGoal?: PlayerBestGoal
 }
 

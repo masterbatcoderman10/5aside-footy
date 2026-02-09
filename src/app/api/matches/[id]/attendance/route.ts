@@ -2,12 +2,27 @@ import { NextRequest, NextResponse } from "next/server"
 import { createSupabaseRouteClient } from "@/lib/supabase/server"
 import { createBulkNotifications } from "@/lib/notifications"
 
+interface AttendanceItem {
+  playerId: string
+  team: "home" | "away"
+}
+
 interface RecordAttendanceRequest {
-  player_ids: string[]
+  player_ids?: string[] // Old format (backward compatible)
+  attendance?: AttendanceItem[] // New format with team assignment
 }
 
 interface RouteParams {
   params: Promise<{ id: string }>
+}
+
+// Valid team values
+const VALID_TEAMS = ["home", "away"] as const
+
+type ValidTeam = (typeof VALID_TEAMS)[number]
+
+function isValidTeam(team: string): team is ValidTeam {
+  return VALID_TEAMS.includes(team as ValidTeam)
 }
 
 export async function POST(request: NextRequest, { params }: RouteParams) {
@@ -57,17 +72,70 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     // Parse request body
     const body: RecordAttendanceRequest = await request.json()
-    const { player_ids } = body
 
-    if (!player_ids || !Array.isArray(player_ids)) {
+    // Handle both old and new formats
+    let attendanceItems: AttendanceItem[] = []
+
+    // New format: attendance array with team assignments
+    if (body.attendance !== undefined) {
+      if (!Array.isArray(body.attendance)) {
+        return NextResponse.json(
+          { error: "attendance must be an array" },
+          { status: 400 }
+        )
+      }
+
+      // Validate team values
+      for (const item of body.attendance) {
+        if (!item.playerId || typeof item.playerId !== "string") {
+          return NextResponse.json(
+            { error: "Each attendance item must have a valid playerId" },
+            { status: 400 }
+          )
+        }
+
+        if (item.team !== undefined && !isValidTeam(item.team)) {
+          return NextResponse.json(
+            { error: `Invalid team value: ${item.team}. Must be 'home' or 'away'` },
+            { status: 400 }
+          )
+        }
+      }
+
+      attendanceItems = body.attendance
+    }
+    // Old format: player_ids array (backward compatible)
+    else if (body.player_ids !== undefined) {
+      if (!Array.isArray(body.player_ids)) {
+        return NextResponse.json(
+          { error: "player_ids must be an array" },
+          { status: 400 }
+        )
+      }
+
+      // Convert old format to new format (no team assignment)
+      attendanceItems = body.player_ids.map((playerId) => ({
+        playerId,
+        team: null as unknown as "home" | "away", // No team in old format
+      }))
+    } else {
       return NextResponse.json(
-        { error: "player_ids must be an array" },
+        { error: "Request must include either 'attendance' or 'player_ids'" },
         { status: 400 }
       )
     }
 
-    // Remove duplicates
-    const uniquePlayerIds = [...new Set(player_ids)]
+    // Remove duplicates (keep first occurrence)
+    const seenPlayerIds = new Set<string>()
+    const uniqueAttendanceItems = attendanceItems.filter((item) => {
+      if (seenPlayerIds.has(item.playerId)) {
+        return false
+      }
+      seenPlayerIds.add(item.playerId)
+      return true
+    })
+
+    const uniquePlayerIds = uniqueAttendanceItems.map((item) => item.playerId)
 
     // Validate all player_ids exist and are not archived (even for empty array)
     if (uniquePlayerIds.length > 0) {
@@ -131,11 +199,12 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     // Upsert attendance records for the new list (using composite key conflict resolution)
     let upsertedRecords: Array<{ id: string; player_id: string }> = []
-    if (uniquePlayerIds.length > 0) {
-      const attendanceRecords = uniquePlayerIds.map((playerId) => ({
+    if (uniqueAttendanceItems.length > 0) {
+      const attendanceRecords = uniqueAttendanceItems.map((item) => ({
         match_id: matchId,
-        player_id: playerId,
+        player_id: item.playerId,
         attended: true,
+        team: item.team, // NEW: Include team assignment
       }))
 
       const { data: upsertData, error: upsertError } = await supabase
@@ -181,7 +250,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
             .filter((userId): userId is string => userId !== null)
             .map((userId) => ({
               userId,
-              type: "match_recorded",
+              type: "match_recorded" as const,
               title: "New match recorded!",
               message: `Match at ${matchWithVenue.venue?.name || "Unknown venue"} - Submit your stats`,
               matchId,
@@ -200,10 +269,11 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
 
     const response = NextResponse.json({
       success: true,
-      message: uniquePlayerIds.length === 0 ? "Attendance cleared" : "Attendance recorded successfully",
+      message: uniqueAttendanceItems.length === 0 ? "Attendance cleared" : "Attendance recorded successfully",
       data: {
         count: upsertedRecords.length,
         player_ids: uniquePlayerIds,
+        attendance: uniqueAttendanceItems,
       },
     })
 
@@ -250,6 +320,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
       .select(`
         id,
         attended,
+        team,
         player:players(id, name, nickname, profile_picture)
       `)
       .eq("match_id", matchId)

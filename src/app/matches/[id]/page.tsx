@@ -289,7 +289,7 @@ export default function MatchDetailPage() {
                         {match.home_score ?? 0}
                       </Typography>
                       <Typography variant="caption" className="text-teal-100">
-                        Us
+                        Home
                       </Typography>
                     </div>
                     <Typography
@@ -306,7 +306,7 @@ export default function MatchDetailPage() {
                         {match.away_score ?? 0}
                       </Typography>
                       <Typography variant="caption" className="text-teal-100">
-                        Them
+                        Away
                       </Typography>
                     </div>
                   </div>
@@ -437,43 +437,6 @@ export default function MatchDetailPage() {
               </CardContent>
             </Card>
 
-            {/* Attendees Section */}
-            <Card>
-              <CardContent className="p-6">
-                <div className="mb-4 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Icon icon={Users} size="sm" className="text-teal-600" />
-                    <Typography variant="h3" className="text-teal-950">
-                      Squad ({match.attendance_count})
-                    </Typography>
-                  </div>
-                </div>
-
-                {(match.attendees?.length ?? 0) === 0 ? (
-                  <div className="rounded-xl border border-dashed border-teal-200/70 bg-teal-50/40 px-6 py-8 text-center">
-                    <Typography
-                      variant="body"
-                      className="text-teal-700/70 italic"
-                    >
-                      No attendance recorded for this match.
-                    </Typography>
-                  </div>
-                ) : (
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    {(match.attendees ?? []).map((attendee) => (
-                      <AttendeeItem
-                        key={attendee.id}
-                        name={attendee.player.name}
-                        nickname={attendee.player.nickname}
-                        avatarSrc={attendee.player.profile_picture}
-                        isCurrentUser={attendee.player.id === currentUser?.playerId}
-                      />
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-
             {/* Match Stats Overview */}
             <MatchStatsOverview
               matchId={matchId}
@@ -486,62 +449,7 @@ export default function MatchDetailPage() {
   )
 }
 
-interface AttendeeItemProps {
-  name: string
-  nickname: string | null
-  avatarSrc: string | null
-  isCurrentUser?: boolean
-}
 
-function AttendeeItem({ name, nickname, avatarSrc, isCurrentUser }: AttendeeItemProps) {
-  const displayName = nickname || name
-  const initials = displayName
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase()
-
-  return (
-    <div
-      className={`flex items-center gap-3 rounded-lg border p-3 ${
-        isCurrentUser
-          ? "border-teal-500/50 bg-teal-50/50"
-          : "border-teal-100/60 bg-white"
-      }`}
-    >
-      {avatarSrc ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={avatarSrc}
-          alt={displayName}
-          className="h-10 w-10 rounded-full object-cover"
-        />
-      ) : (
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-100 text-sm font-semibold text-teal-700">
-          {initials}
-        </div>
-      )}
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-2">
-          <Typography variant="body" className="truncate font-medium">
-            {displayName}
-          </Typography>
-          {isCurrentUser && (
-            <Badge variant="outline" size="sm" className="shrink-0">
-              You
-            </Badge>
-          )}
-        </div>
-        {nickname && (
-          <Typography variant="micro" className="text-teal-700/70 truncate">
-            {name}
-          </Typography>
-        )}
-      </div>
-    </div>
-  )
-}
 
 function MatchDetailSkeleton() {
   return (
@@ -577,21 +485,7 @@ function MatchDetailSkeleton() {
         </div>
       </div>
 
-      {/* Attendees Skeleton */}
-      <div className="rounded-2xl border border-teal-100/60 bg-white/80 p-6 shadow-md">
-        <Skeleton className="mb-4 h-5 w-32" />
-        <div className="grid gap-2 sm:grid-cols-2">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div
-              key={i}
-              className="flex items-center gap-3 rounded-lg border border-teal-100/60 p-3"
-            >
-              <Skeleton className="h-10 w-10 rounded-full" />
-              <Skeleton className="h-4 w-24" />
-            </div>
-          ))}
-        </div>
-      </div>
+
 
       {/* Stats Skeleton */}
       <div className="rounded-2xl border border-teal-100/60 bg-white/80 p-6 shadow-md">

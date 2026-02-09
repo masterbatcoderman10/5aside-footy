@@ -9,9 +9,9 @@ import { Icon } from "@/components/atoms/icon"
 import { Typography } from "@/components/atoms/typography"
 
 interface ScoreDisplayProps {
-  /** "Us" score (home) */
+  /** Home score */
   homeScore: number
-  /** "Them" score (away) */
+  /** Away score */
   awayScore: number
   /** Callback when home score changes */
   onHomeScoreChange: (score: number) => void
@@ -65,13 +65,13 @@ export function ScoreDisplay({
         className
       )}
     >
-      {/* Home Side (Us) */}
+      {/* Home Side */}
       <div className="flex flex-col items-center gap-3">
         <Typography
           variant="caption"
           className="text-sm uppercase tracking-wider text-muted-foreground"
         >
-          Us
+          Home
         </Typography>
         <div className="flex items-center gap-4">
           <div className="flex flex-col gap-2">
@@ -117,13 +117,13 @@ export function ScoreDisplay({
         VS
       </Typography>
 
-      {/* Away Side (Them) */}
+      {/* Away Side */}
       <div className="flex flex-col items-center gap-3">
         <Typography
           variant="caption"
           className="text-sm uppercase tracking-wider text-muted-foreground"
         >
-          Them
+          Away
         </Typography>
         <div className="flex items-center gap-4">
           <Typography
